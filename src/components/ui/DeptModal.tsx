@@ -43,7 +43,7 @@ export default function DeptModal() {
             >
               <div className="relative z-10 flex flex-col justify-between gap-5 md:flex-row md:items-end">
                 <div className="max-w-2xl">
-                  <div className="flex items-center gap-2 font-display text-[9px] font-bold tracking-[0.16em] text-white/65">
+                  <div className="flex items-center gap-2 font-display text-[11px] font-bold tracking-[0.16em] text-white/65">
                     <span className="h-1.5 w-1.5 rounded-full bg-white/65" />
                     COLLEGE GUILD · {college.english.toUpperCase()}
                   </div>
@@ -51,7 +51,7 @@ export default function DeptModal() {
                     {college.name}
                   </h2>
                   <p className="mt-2 text-[13px] font-semibold text-white/80">{college.tagline}</p>
-                  <p className="mt-2 max-w-xl text-[11px] leading-relaxed text-white/65">
+                  <p className="mt-2 max-w-xl text-[12px] leading-relaxed text-white/65">
                     {college.description}
                   </p>
                 </div>
@@ -60,12 +60,12 @@ export default function DeptModal() {
                     <div className="font-display text-[25px] font-black leading-none">
                       {college.departments.length}
                     </div>
-                    <div className="mt-1 text-[8px] font-semibold tracking-[0.1em] text-white/55">
+                    <div className="mt-1 text-[10px] font-semibold tracking-[0.1em] text-white/55">
                       {college.id === "science" ? "系所 + 學程" : "學系單位"}
                     </div>
                   </div>
                   <div className="hidden rounded-2xl bg-white/13 px-4 py-3 backdrop-blur sm:block">
-                    <div className="text-[9px] font-semibold text-white/55">公會守護者</div>
+                    <div className="text-[11px] font-semibold text-white/55">公會守護者</div>
                     <div className="mt-1 text-[13px] font-black">
                       {college.npc.emoji} {college.npc.name}
                     </div>
@@ -90,17 +90,17 @@ export default function DeptModal() {
               {college.npc.emoji}
             </span>
             <div className="min-w-0 flex-1">
-              <div className="text-[10px] font-black">
+              <div className="text-[12px] font-black">
                 {college.npc.name}
                 <span className="ml-1.5 font-medium opacity-40">{college.npc.title}</span>
               </div>
-              <p className="mt-0.5 text-[11px] leading-relaxed opacity-60">
+              <p className="mt-0.5 text-[12px] leading-relaxed opacity-60">
                 「{college.npc.quote}」
               </p>
             </div>
             <button
               type="button"
-              className="btn-secondary !min-h-8 flex-none !px-3 text-[10px]"
+              className="btn-secondary !min-h-8 flex-none !px-3 text-[12px]"
               onClick={() => startTrial(college.id)}
             >
               <Sparkles size={12} />
@@ -133,9 +133,9 @@ export default function DeptModal() {
                     <div>
                       <div className="flex flex-wrap items-center gap-1.5">
                         <h4 className="text-[14px] font-black leading-tight">{department.name}</h4>
-                        <span className="chip !px-2 !py-0.5 !text-[8px]">{department.degree}</span>
+                        <span className="chip !px-2 !py-0.5 !text-[10px]">{department.degree}</span>
                       </div>
-                      <div className="mt-1 font-display text-[8px] font-semibold tracking-[0.04em] opacity-35">
+                      <div className="mt-1 font-display text-[10px] font-semibold tracking-[0.04em] opacity-35">
                         {department.english}
                       </div>
                     </div>
@@ -153,11 +153,11 @@ export default function DeptModal() {
                     </button>
                   </div>
 
-                  <p className="mt-2.5 text-[10.5px] leading-relaxed opacity-62">{department.summary}</p>
+                  <p className="mt-2.5 text-[12px] leading-relaxed opacity-62">{department.summary}</p>
 
                   <div className="mt-2.5 flex flex-wrap gap-1.5">
                     {department.tags.map((tag) => (
-                      <span key={tag} className="chip !bg-white/70 !px-2 !py-0.5 !text-[8px]">
+                      <span key={tag} className="chip !bg-white/70 !px-2 !py-0.5 !text-[10px]">
                         {tag}
                       </span>
                     ))}
@@ -166,10 +166,10 @@ export default function DeptModal() {
                   <div className="mt-3 flex items-start gap-2 rounded-xl bg-[#173b34]/[0.035] p-2.5">
                     <Target size={12} className="mt-0.5 flex-none opacity-45" />
                     <div>
-                      <span className="text-[8px] font-black uppercase tracking-wider opacity-40">
+                      <span className="text-[10px] font-black uppercase tracking-wider opacity-40">
                         未來出路
                       </span>
-                      <div className="mt-0.5 text-[9.5px] font-semibold leading-relaxed opacity-70">
+                      <div className="mt-0.5 text-[11px] font-semibold leading-relaxed opacity-70">
                         {department.careers.join(" · ")}
                       </div>
                     </div>
@@ -177,7 +177,7 @@ export default function DeptModal() {
 
                   <button
                     type="button"
-                    className="mt-2.5 flex w-full items-center justify-between rounded-lg px-1 py-1 text-[9px] font-bold opacity-55 transition hover:opacity-100"
+                    className="mt-2.5 flex w-full items-center justify-between rounded-lg px-1 py-1 text-[11px] font-bold opacity-55 transition hover:opacity-100"
                     onClick={() => setExpanded(isExpanded ? null : department.id)}
                     aria-expanded={isExpanded}
                   >
@@ -194,22 +194,22 @@ export default function DeptModal() {
                   {isExpanded ? (
                     <div className="mt-2 grid gap-2 rounded-xl bg-white/55 p-2.5 sm:grid-cols-2">
                       <div>
-                        <div className="text-[8px] font-black uppercase tracking-wider opacity-40">
+                        <div className="text-[10px] font-black uppercase tracking-wider opacity-40">
                           核心課程
                         </div>
                         <div className="mt-1 flex flex-wrap gap-1">
                           {department.keyCourses.map((course) => (
-                            <span key={course} className="chip !bg-[#fff3dc] !px-2 !py-0.5 !text-[8px]">
+                            <span key={course} className="chip !bg-[#fff3dc] !px-2 !py-0.5 !text-[10px]">
                               {course}
                             </span>
                           ))}
                         </div>
                       </div>
                       <div>
-                        <div className="text-[8px] font-black uppercase tracking-wider opacity-40">
+                        <div className="text-[10px] font-black uppercase tracking-wider opacity-40">
                           適合這樣的你
                         </div>
-                        <div className="mt-1 text-[9px] font-medium leading-relaxed opacity-60">
+                        <div className="mt-1 text-[11px] font-medium leading-relaxed opacity-60">
                           {department.traits.join("、")}
                         </div>
                       </div>
@@ -226,15 +226,15 @@ export default function DeptModal() {
                 <Award size={16} />
               </span>
               <div>
-                <div className="text-[11px] font-black">南大新生獎學金與助學資源</div>
-                <p className="mt-0.5 text-[9.5px] leading-relaxed opacity-55">
+                <div className="text-[12px] font-black">南大新生獎學金與助學資源</div>
+                <p className="mt-0.5 text-[11px] leading-relaxed opacity-55">
                   依入學管道與成績設有多項獎助，實際名額與資格請以當年度招生簡章為準。
                 </p>
               </div>
             </div>
             <button
               type="button"
-              className="btn-primary !min-h-9 !bg-[#8B651A] !px-4 text-[10px]"
+              className="btn-primary !min-h-9 !bg-[#8B651A] !px-4 text-[12px]"
               onClick={() => {
                 closePanel();
                 startTrial(college.id);

@@ -131,14 +131,14 @@ export default function TrialGame() {
               >
                 {college.emoji}
                 <span
-                  className="absolute -bottom-2 rounded-full px-3 py-1 text-[9px] font-black text-white"
+                  className="absolute -bottom-2 rounded-full px-3 py-1 text-[11px] font-black text-white"
                   style={{ background: college.color }}
                 >
                   30 秒挑戰
                 </span>
               </div>
               <h3 className="mt-5 text-[20px] font-black">{college.name}迷你試煉</h3>
-              <p className="mt-2 max-w-sm text-[11px] leading-relaxed opacity-55">
+              <p className="mt-2 max-w-sm text-[12px] leading-relaxed opacity-55">
                 {college.trial.subtitle} 答對 2 題以上，即可獲得專屬學院徽章。
               </p>
               <div className="mt-4 flex flex-wrap justify-center gap-1.5">
@@ -153,7 +153,7 @@ export default function TrialGame() {
               </button>
               <button
                 type="button"
-                className="mt-3 text-[10px] font-semibold opacity-40 transition hover:opacity-70"
+                className="mt-3 text-[12px] font-semibold opacity-40 transition hover:opacity-70"
                 onClick={closePanel}
               >
                 先回島上晃晃
@@ -168,7 +168,7 @@ export default function TrialGame() {
                   {questions.map((_, index) => (
                     <span
                       key={index}
-                      className={`grid h-6 w-6 place-items-center rounded-full text-[9px] font-black ${
+                      className={`grid h-6 w-6 place-items-center rounded-full text-[11px] font-black ${
                         index < questionIndex
                           ? "bg-[#2E7D6E] text-white"
                           : index === questionIndex
@@ -225,7 +225,7 @@ export default function TrialGame() {
                         onClick={() => chooseAnswer(index)}
                       >
                         <span className="quiz-letter">{String.fromCharCode(65 + index)}</span>
-                        <span className="flex-1 text-[11px] font-semibold leading-relaxed">{option}</span>
+                        <span className="flex-1 text-[12px] font-semibold leading-relaxed">{option}</span>
                         {showState && isCorrect ? (
                           <span className="mt-0.5 text-[#2E7D6E]">
                             <Check size={14} />
@@ -240,16 +240,16 @@ export default function TrialGame() {
               {selected !== null ? (
                 <div className="mt-3 flex flex-col gap-3 rounded-2xl bg-[#173b34] p-3.5 text-[#fff8ea] sm:flex-row sm:items-center">
                   <div className="flex-1">
-                    <div className="text-[9px] font-black tracking-wider text-[#F4C95D]">
+                    <div className="text-[11px] font-black tracking-wider text-[#F4C95D]">
                       {selected === question.answer ? "答對了！" : "沒關係，記住這個線索"}
                     </div>
-                    <p className="mt-1 text-[9.5px] leading-relaxed text-white/55">
+                    <p className="mt-1 text-[11px] leading-relaxed text-white/55">
                       {question.explain}
                     </p>
                   </div>
                   <button
                     type="button"
-                    className="btn-primary flex-none !min-h-8 !bg-[#F4C95D] !px-3.5 text-[9px] !text-[#173b34]"
+                    className="btn-primary flex-none !min-h-8 !bg-[#F4C95D] !px-3.5 text-[11px] !text-[#173b34]"
                     onClick={goNext}
                   >
                     {questionIndex === questions.length - 1 ? "查看成績" : "下一題"}
@@ -257,7 +257,7 @@ export default function TrialGame() {
                   </button>
                 </div>
               ) : (
-                <p className="mt-3 text-center text-[9px] font-medium opacity-30">
+                <p className="mt-3 text-center text-[11px] font-medium opacity-30">
                   選一個最接近的答案，計時不會暫停喔
                 </p>
               )}
@@ -288,7 +288,7 @@ export default function TrialGame() {
               <h3 className="mt-1 text-[23px] font-black">
                 {passed ? "學院徽章解鎖！" : "再試一次就會更靠近"}
               </h3>
-              <p className="mt-1.5 max-w-sm text-[10.5px] leading-relaxed opacity-50">
+              <p className="mt-1.5 max-w-sm text-[12px] leading-relaxed opacity-50">
                 {passed
                   ? `你完成了「${college.trial.title}」，${college.name}徽章已放進背包。`
                   : "別擔心，這只是一場探索。看看解析，再挑戰一次吧！"}
@@ -299,15 +299,15 @@ export default function TrialGame() {
                   <div className="mini-stat-value" style={{ color: college.color }}>
                     {score}
                   </div>
-                  <div className="mt-1 text-[8px] font-semibold opacity-40">答對題數</div>
+                  <div className="mt-1 text-[10px] font-semibold opacity-40">答對題數</div>
                 </div>
                 <div className="mini-stat">
                   <div className="mini-stat-value">{usedSeconds}s</div>
-                  <div className="mt-1 text-[8px] font-semibold opacity-40">完成時間</div>
+                  <div className="mt-1 text-[10px] font-semibold opacity-40">完成時間</div>
                 </div>
                 <div className="mini-stat">
                   <div className="mini-stat-value">{passed ? "1" : "0"}</div>
-                  <div className="mt-1 text-[8px] font-semibold opacity-40">獲得徽章</div>
+                  <div className="mt-1 text-[10px] font-semibold opacity-40">獲得徽章</div>
                 </div>
               </div>
 

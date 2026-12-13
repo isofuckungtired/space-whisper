@@ -111,7 +111,7 @@ export default function WishingWall() {
               <h2 id="wish-title" className="mt-1 text-[22px] font-black tracking-tight">
                 紅樓許願牆
               </h2>
-              <p className="mt-0.5 text-[10px] opacity-45">
+              <p className="mt-0.5 text-[12px] opacity-45">
                 把想對南大說的話，留在這面牆上。非同步留言，學長姐會看見。
               </p>
             </div>
@@ -125,16 +125,16 @@ export default function WishingWall() {
           <div className="relative overflow-hidden rounded-2xl border border-[#A34C3A]/15 bg-[#FFF4DA] p-4">
             <div className="pointer-events-none absolute -right-6 -top-9 text-[88px] opacity-10">🏮</div>
             <div className="relative flex items-start gap-3">
-              <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-[#A34C3A] text-[12px] font-black text-white">
+              <span className="grid h-9 w-9 flex-none place-items-center rounded-full bg-[#A34C3A] text-[13px] font-black text-white">
                 {profile.name.slice(0, 1)}
               </span>
               <div className="min-w-0 flex-1">
                 <div className="flex flex-wrap items-center gap-1.5">
-                  <span className="text-[11px] font-black">{profile.name}</span>
-                  <span className="chip coral !py-0.5 !text-[8px]">#{profile.tag}</span>
+                  <span className="text-[12px] font-black">{profile.name}</span>
+                  <span className="chip coral !py-0.5 !text-[10px]">#{profile.tag}</span>
                 </div>
                 <textarea
-                  className="mt-2 w-full resize-none border-0 bg-transparent text-[12px] leading-relaxed text-[#173b34] outline-none placeholder:text-[#173b34]/30"
+                  className="mt-2 w-full resize-none border-0 bg-transparent text-[13px] leading-relaxed text-[#173b34] outline-none placeholder:text-[#173b34]/30"
                   rows={3}
                   value={message}
                   maxLength={120}
@@ -142,10 +142,10 @@ export default function WishingWall() {
                   onChange={(event) => setMessage(event.target.value)}
                 />
                 <div className="mt-1 flex items-center justify-between gap-2">
-                  <span className="text-[8px] font-medium opacity-35">{message.length} / 120 字</span>
+                  <span className="text-[10px] font-medium opacity-35">{message.length} / 120 字</span>
                   <button
                     type="button"
-                    className="btn-primary !min-h-8 !bg-[#A34C3A] !px-3.5 text-[10px]"
+                    className="btn-primary !min-h-8 !bg-[#A34C3A] !px-3.5 text-[12px]"
                     onClick={submitWish}
                     disabled={!message.trim()}
                   >
@@ -162,7 +162,7 @@ export default function WishingWall() {
               <MessageCircle size={11} />
               島民心願 · {wishes.length}
             </div>
-            <span className="text-[8px] font-medium opacity-30">本機 Demo 儲存</span>
+            <span className="text-[10px] font-medium opacity-30">本機 Demo 儲存</span>
           </div>
 
           <div className="mt-2 space-y-2.5">
@@ -171,22 +171,22 @@ export default function WishingWall() {
               return (
                 <article key={wish.id} className="wish-card">
                   <div className="flex items-start gap-3">
-                    <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-[#173b34]/7 text-[11px] font-black">
+                    <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-[#173b34]/7 text-[12px] font-black">
                       {wish.name.slice(0, 1)}
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex flex-wrap items-center gap-1.5">
-                        <span className="text-[10.5px] font-black">{wish.name}</span>
-                        <span className="chip !py-0.5 !text-[7.5px]">#{wish.tag}</span>
-                        <span className="ml-auto text-[8px] font-medium opacity-30">
+                        <span className="text-[12px] font-black">{wish.name}</span>
+                        <span className="chip !py-0.5 !text-[10px]">#{wish.tag}</span>
+                        <span className="ml-auto text-[10px] font-medium opacity-30">
                           {formatWhen(wish.createdAt)}
                         </span>
                       </div>
-                      <p className="mt-1.5 text-[11px] leading-relaxed opacity-70">{wish.message}</p>
+                      <p className="mt-1.5 text-[12px] leading-relaxed opacity-70">{wish.message}</p>
                       <div className="mt-2 flex items-center gap-3">
                         <button
                           type="button"
-                          className={`flex items-center gap-1 text-[9px] font-bold transition ${
+                          className={`flex items-center gap-1 text-[11px] font-bold transition ${
                             liked ? "text-[#C45743]" : "opacity-40 hover:opacity-80"
                           }`}
                           onClick={() => likeWish(wish.id)}
@@ -195,7 +195,7 @@ export default function WishingWall() {
                           <Heart size={12} fill={liked ? "currentColor" : "none"} />
                           {wish.likes}
                         </button>
-                        <span className="flex items-center gap-1 text-[9px] font-medium opacity-30">
+                        <span className="flex items-center gap-1 text-[11px] font-medium opacity-30">
                           <MessageCircle size={11} />
                           紅樓牆上
                         </span>
@@ -207,7 +207,7 @@ export default function WishingWall() {
             })}
           </div>
 
-          <p className="mt-4 text-center text-[8px] leading-relaxed opacity-30">
+          <p className="mt-4 text-center text-[10px] leading-relaxed opacity-30">
             許願牆為非同步公開留言。正式版將以 Firebase Firestore 儲存並提供檢舉機制。
           </p>
         </div>

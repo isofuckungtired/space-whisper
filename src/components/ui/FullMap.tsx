@@ -41,7 +41,7 @@ export default function FullMap() {
               <h2 id="map-title" className="mt-1 text-[22px] font-black tracking-tight">
                 全島地圖
               </h2>
-              <p className="mt-0.5 text-[10px] opacity-45">
+              <p className="mt-0.5 text-[12px] opacity-45">
                 點選任一島嶼分區，即刻傳送到該區入口。
               </p>
             </div>
@@ -149,7 +149,7 @@ export default function FullMap() {
                 <circle cx={playerPoint.x} cy={playerPoint.y} r="9" fill="#FFF9E8" opacity="0.9" />
                 <circle cx={playerPoint.x} cy={playerPoint.y} r="5.5" fill="#F2785C" stroke="#173B34" strokeWidth="2" />
               </svg>
-              <div className="flex items-center justify-between border-t border-[#173b34]/8 bg-white/40 px-3.5 py-2.5 text-[9px] font-semibold">
+              <div className="flex items-center justify-between border-t border-[#173b34]/8 bg-white/40 px-3.5 py-2.5 text-[11px] font-semibold">
                 <span className="flex items-center gap-1.5">
                   <span className="h-2 w-2 rounded-full bg-[#F2785C]" />
                   你的位置
@@ -180,19 +180,19 @@ export default function FullMap() {
                     </span>
                     <div className="min-w-0 flex-1">
                       <div className="flex items-center gap-1.5">
-                        <span className="truncate text-[11px] font-black">{item.name}</span>
+                        <span className="truncate text-[12px] font-black">{item.name}</span>
                         {isActive ? (
-                          <span className="rounded-full bg-white/15 px-1.5 py-0.5 text-[7px] font-bold">
+                          <span className="rounded-full bg-white/15 px-1.5 py-0.5 text-[10px] font-bold">
                             目前位置
                           </span>
                         ) : null}
                       </div>
-                      <div className={`mt-0.5 truncate text-[8.5px] font-medium ${isActive ? "text-white/45" : "opacity-40"}`}>
+                      <div className={`mt-0.5 truncate text-[10px] font-medium ${isActive ? "text-white/45" : "opacity-40"}`}>
                         {item.realWorld}
                       </div>
                     </div>
                     <span
-                      className={`flex-none rounded-lg px-2 py-1 text-[8px] font-black ${
+                      className={`flex-none rounded-lg px-2 py-1 text-[10px] font-black ${
                         isActive ? "bg-white/15" : "bg-[#173b34]/6"
                       }`}
                     >
@@ -209,7 +209,7 @@ export default function FullMap() {
               <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-white text-[13px]">
                 💡
               </span>
-              <p className="text-[9.5px] leading-relaxed opacity-50">
+              <p className="text-[11px] leading-relaxed opacity-50">
                 走近學院 NPC 或地標時，畫面下方會出現互動提示。按 <b className="font-black">E</b>{" "}
                 開啟系所圖鑑或實景導覽；完成學院試煉可獲得徽章，收集六個地標印章則能完成島嶼護照。
               </p>

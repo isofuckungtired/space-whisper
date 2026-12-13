@@ -49,7 +49,7 @@ export default function QuestPanel() {
             今日探索
           </div>
           <div className="section-title mt-2">島民冒險手冊</div>
-          <p className="mt-1 text-[10px] leading-relaxed opacity-50">
+          <p className="mt-1 text-[12px] leading-relaxed opacity-50">
             冬日學期 · 招生探索週
           </p>
         </div>
@@ -72,13 +72,13 @@ export default function QuestPanel() {
               </span>
               <div className="min-w-0 flex-1">
                 <div
-                  className={`text-[11px] font-bold leading-tight ${
+                  className={`text-[12px] font-bold leading-tight ${
                     task.done ? "opacity-40 line-through" : ""
                   }`}
                 >
                   {task.label}
                 </div>
-                <div className="mt-0.5 text-[9px] font-medium opacity-40">{task.detail}</div>
+                <div className="mt-0.5 text-[11px] font-medium opacity-40">{task.detail}</div>
               </div>
             </div>
           );
@@ -88,13 +88,13 @@ export default function QuestPanel() {
       <button
         type="button"
         onClick={() => openPanel("backpack")}
-        className="mt-3 flex w-full items-center justify-between rounded-xl bg-[#173b34] px-3 py-2.5 text-[10px] font-bold text-[#fff8ea] transition hover:-translate-y-0.5"
+        className="mt-3 flex w-full items-center justify-between rounded-xl bg-[#173b34] px-3 py-2.5 text-[12px] font-bold text-[#fff8ea] transition hover:-translate-y-0.5"
       >
         <span className="flex items-center gap-2">
           <BookMarked size={13} />
           打開升學背包
         </span>
-        <span className="font-display text-[9px] opacity-50">B</span>
+        <span className="font-display text-[11px] opacity-50">B</span>
       </button>
     </aside>
   );

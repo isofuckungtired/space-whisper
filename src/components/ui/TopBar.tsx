@@ -49,11 +49,11 @@ export default function TopBar() {
         <div className="min-w-0">
           <div className="flex items-center gap-1.5">
             <MapPin size={10} className="opacity-45" />
-            <span className="text-[9px] font-bold uppercase tracking-[0.14em] opacity-45">
+            <span className="text-[11px] font-bold uppercase tracking-[0.14em] opacity-45">
               Current Zone
             </span>
           </div>
-          <div className="mt-0.5 truncate text-[12px] font-black leading-none">
+          <div className="mt-0.5 truncate text-[13px] font-black leading-none">
             {activeZone.name}
           </div>
         </div>
@@ -62,8 +62,8 @@ export default function TopBar() {
       <div className="flex items-center gap-2.5">
         <div className="glass hidden items-center gap-2 rounded-full px-3.5 py-2.5 sm:flex">
           <span className="status-dot" />
-          <span className="font-display text-[11px] font-bold tabular-nums">{online}</span>
-          <span className="text-[10px] font-semibold opacity-45">島民在線</span>
+          <span className="font-display text-[12px] font-bold tabular-nums">{online}</span>
+          <span className="text-[12px] font-semibold opacity-45">島民在線</span>
         </div>
         <button
           type="button"
@@ -73,10 +73,10 @@ export default function TopBar() {
         >
           <AvatarPreview profile={profile} />
           <span className="avatar-chip-name pr-1 text-left">
-            <span className="block text-[8px] font-medium leading-none opacity-50">
+            <span className="block text-[10px] font-medium leading-none opacity-50">
               {profile.tag}
             </span>
-            <span className="mt-1 block max-w-[90px] truncate text-[11px] font-extrabold leading-none">
+            <span className="mt-1 block max-w-[90px] truncate text-[12px] font-extrabold leading-none">
               {profile.name}
             </span>
           </span>

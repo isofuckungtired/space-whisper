@@ -148,7 +148,7 @@ export default function Player() {
     const moving = moveVector.lengthSq() > 0.001;
     if (moving) {
       moveVector.normalize();
-      const speed = controlState.sprint ? 6.9 : 4.35;
+      const speed = controlState.sprint ? 8 : 5.1;
       const nextX = currentPosition.current.x + moveVector.x * speed * delta;
       const nextZ = currentPosition.current.z + moveVector.z * speed * delta;
 

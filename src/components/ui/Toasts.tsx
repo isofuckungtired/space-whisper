@@ -23,9 +23,9 @@ export default function Toasts() {
             {toast.tone === "success" ? <Check size={14} /> : <Sparkles size={14} />}
           </span>
           <div className="min-w-0 flex-1">
-            <div className="text-[11px] font-extrabold leading-tight">{toast.title}</div>
+            <div className="text-[12px] font-extrabold leading-tight">{toast.title}</div>
             {toast.detail ? (
-              <div className="mt-0.5 text-[9px] leading-relaxed opacity-60">{toast.detail}</div>
+              <div className="mt-0.5 text-[11px] leading-relaxed opacity-60">{toast.detail}</div>
             ) : null}
           </div>
           <button

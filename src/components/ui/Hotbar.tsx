@@ -77,7 +77,7 @@ export default function Hotbar() {
   return (
     <div className="hotbar-wrap">
       <div className="quick-chat-row glass" aria-label="快速喊話">
-        <span className="pl-2 pr-1 text-[9px] font-black uppercase tracking-[0.12em] opacity-35">
+        <span className="pl-2 pr-1 text-[11px] font-black uppercase tracking-[0.12em] opacity-35">
           喊話
         </span>
         {QUICK_CHATS.slice(0, 5).map((message) => (

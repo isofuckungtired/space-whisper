@@ -30,7 +30,7 @@ export default function NearPrompt() {
   return (
     <button type="button" className="near-prompt" onClick={handleOpen}>
       <span className="keycap">E</span>
-      <span className="text-left text-[11px] font-semibold">{label}</span>
+      <span className="text-left text-[12px] font-semibold">{label}</span>
       <ChevronRight size={14} className="opacity-45" />
     </button>
   );

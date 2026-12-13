@@ -285,7 +285,7 @@ export default function AiAdvisor() {
                   ONLINE
                 </span>
               </div>
-              <p className="mt-0.5 text-[10px] opacity-45">南大招生知識庫 × Gemini · 24 小時在島</p>
+              <p className="mt-0.5 text-[12px] opacity-45">南大招生知識庫 × Gemini · 24 小時在島</p>
             </div>
           </div>
           <button type="button" className="close-button" onClick={closePanel} aria-label="關閉">
@@ -293,10 +293,10 @@ export default function AiAdvisor() {
           </button>
         </div>
 
-        <div className="grid min-h-0 flex-1 overflow-hidden md:grid-cols-[238px_1fr]">
+        <div className="grid min-h-0 min-w-0 flex-1 overflow-hidden md:grid-cols-[238px_1fr]">
           <aside className="hidden flex-col border-r border-[#173b34]/8 bg-[#173b34]/[0.025] p-4 md:flex">
             <div className="rounded-2xl bg-[#173b34] p-4 text-[#fff8ea]">
-              <div className="flex items-center gap-2 text-[9px] font-bold tracking-[0.12em] text-white/45">
+              <div className="flex items-center gap-2 text-[11px] font-bold tracking-[0.12em] text-white/45">
                 <Sparkles size={11} />
                 ISLAND GUIDE
               </div>
@@ -305,10 +305,10 @@ export default function AiAdvisor() {
                 <br />
                 更看見你的可能性。
               </p>
-              <p className="mt-2 text-[9.5px] leading-relaxed text-white/50">
+              <p className="mt-2 text-[11px] leading-relaxed text-white/50">
                 根據興趣、課程與出路，幫你找到值得親自走一趟的系館。
               </p>
-              <div className="mt-3 flex items-center gap-2 rounded-xl bg-white/8 px-2.5 py-2 text-[9px]">
+              <div className="mt-3 flex items-center gap-2 rounded-xl bg-white/8 px-2.5 py-2 text-[11px]">
                 <span className="status-dot" />
                 目前在線：小南學姐
               </div>
@@ -324,7 +324,7 @@ export default function AiAdvisor() {
                   <button
                     key={prompt}
                     type="button"
-                    className="flex w-full items-start gap-1.5 rounded-lg px-2 py-2 text-left text-[9.5px] font-semibold leading-relaxed opacity-60 transition hover:bg-white hover:opacity-100"
+                    className="flex w-full items-start gap-1.5 rounded-lg px-2 py-2 text-left text-[11px] font-semibold leading-relaxed opacity-60 transition hover:bg-white hover:opacity-100"
                     onClick={() => {
                       setTab("chat");
                       void sendMessage(prompt);
@@ -337,12 +337,12 @@ export default function AiAdvisor() {
               </div>
             </div>
 
-            <div className="mt-auto rounded-xl border border-[#D5A23C]/20 bg-[#FFF7DF] p-2.5 text-[8.5px] leading-relaxed text-[#725419]">
+            <div className="mt-auto rounded-xl border border-[#D5A23C]/20 bg-[#FFF7DF] p-2.5 text-[10px] leading-relaxed text-[#725419]">
               招生名額、日期與錄取標準請以當年度官方簡章為準。
             </div>
           </aside>
 
-          <section className="flex min-h-0 flex-col">
+          <section className="flex min-h-0 min-w-0 flex-col">
             <div className="flex items-center gap-5 border-b border-[#173b34]/8 px-4">
               <button
                 type="button"
@@ -401,7 +401,7 @@ export default function AiAdvisor() {
                         </div>
                       ) : null}
                       {message.source ? (
-                        <div className="ml-9 mt-1.5 text-[8px] font-medium uppercase tracking-wider opacity-30">
+                        <div className="ml-9 mt-1.5 text-[10px] font-medium uppercase tracking-wider opacity-30">
                           {message.source === "gemini" ? "Gemini 即時生成" : "南大招生知識庫"}
                         </div>
                       ) : null}
@@ -476,7 +476,7 @@ export default function AiAdvisor() {
                           Aptitude Trial
                         </div>
                         <h3 className="mt-1 text-[18px] font-black">轉職神殿</h3>
-                        <p className="mt-0.5 text-[10px] opacity-45">
+                        <p className="mt-0.5 text-[12px] opacity-45">
                           5 道情境題，找出最適合你的南大學系。
                         </p>
                       </div>
@@ -484,7 +484,7 @@ export default function AiAdvisor() {
                         <span className="font-display text-[17px] font-black leading-none">
                           {questionIndex + 1}
                         </span>
-                        <span className="mt-0.5 text-[8px] font-bold opacity-50">/ 5</span>
+                        <span className="mt-0.5 text-[10px] font-bold opacity-50">/ 5</span>
                       </div>
                     </div>
 
@@ -507,7 +507,7 @@ export default function AiAdvisor() {
                       <h4 className="text-[16px] font-black leading-snug">
                         {APTITUDE_QUESTIONS[questionIndex].prompt}
                       </h4>
-                      <p className="mt-1 text-[9.5px] opacity-40">
+                      <p className="mt-1 text-[11px] opacity-40">
                         {APTITUDE_QUESTIONS[questionIndex].hint}
                       </p>
                       <div className="mt-3 space-y-2">
@@ -521,7 +521,7 @@ export default function AiAdvisor() {
                             <span className="grid h-7 w-7 flex-none place-items-center rounded-lg bg-[#173b34]/6 text-[14px]">
                               {option.emoji}
                             </span>
-                            <span className="flex-1 text-[11px] font-bold leading-relaxed">
+                            <span className="flex-1 text-[12px] font-bold leading-relaxed">
                               {option.label}
                             </span>
                             <span
@@ -539,7 +539,7 @@ export default function AiAdvisor() {
                     </div>
 
                     <div className="mt-4 flex items-center justify-between gap-3">
-                      <span className="text-[9px] opacity-35">
+                      <span className="text-[11px] opacity-35">
                         {questionIndex === 4 ? "完成後將顯示最適合的 3 個學系" : "選好後按下一題"}
                       </span>
                       <button
@@ -561,7 +561,7 @@ export default function AiAdvisor() {
                       </div>
                       <div className="eyebrow mt-3 justify-center text-[#6941B0]">Your Guild Path</div>
                       <h3 className="mt-1 text-[22px] font-black">神殿為你指向這三座系館</h3>
-                      <p className="mt-1 text-[10px] opacity-45">
+                      <p className="mt-1 text-[12px] opacity-45">
                         這不是命運的終點，而是下一趟探索的起點。
                       </p>
                     </div>
@@ -584,19 +584,19 @@ export default function AiAdvisor() {
                             <div className="min-w-0 flex-1">
                               <div className="flex flex-wrap items-center gap-1.5">
                                 <span className="text-[13px] font-black">{department.name}</span>
-                                <span className="chip !py-0.5 !text-[8px]">{college?.name}</span>
-                                <span className="chip green !py-0.5 !text-[8px]">
+                                <span className="chip !py-0.5 !text-[10px]">{college?.name}</span>
+                                <span className="chip green !py-0.5 !text-[10px]">
                                   契合度 {department.match}%
                                 </span>
                               </div>
-                              <p className="mt-1 line-clamp-2 text-[9.5px] leading-relaxed opacity-55">
+                              <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed opacity-55">
                                 {department.summary}
                               </p>
                             </div>
                             <div className="flex flex-none gap-1.5">
                               <button
                                 type="button"
-                                className={`btn-secondary !min-h-8 !px-2.5 text-[9px] ${
+                                className={`btn-secondary !min-h-8 !px-2.5 text-[11px] ${
                                   isFavorite ? "!border-[#2E7D6E] !text-[#2E7D6E]" : ""
                                 }`}
                                 onClick={() => toggleFavorite(department.id)}
@@ -606,7 +606,7 @@ export default function AiAdvisor() {
                               </button>
                               <button
                                 type="button"
-                                className="btn-primary !min-h-8 !px-3 text-[9px]"
+                                className="btn-primary !min-h-8 !px-3 text-[11px]"
                                 onClick={() => travelToDepartment(department.id)}
                               >
                                 <MapPin size={11} />

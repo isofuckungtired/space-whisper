@@ -74,12 +74,12 @@ export default function IntroScreen() {
         <aside className="passport-card">
           <div className="flex items-center justify-between gap-3">
             <div>
-              <div className="font-display text-[9px] font-bold tracking-[0.16em] opacity-40">
+              <div className="font-display text-[11px] font-bold tracking-[0.16em] opacity-40">
                 ISLAND PASSPORT
               </div>
               <div className="mt-1 text-[19px] font-black leading-none">島民通行證</div>
             </div>
-            <span className="rounded-full bg-[#173b34] px-2.5 py-1 font-display text-[8px] font-bold tracking-[0.12em] text-[#fff8ea]">
+            <span className="rounded-full bg-[#173b34] px-2.5 py-1 font-display text-[10px] font-bold tracking-[0.12em] text-[#fff8ea]">
               DEMO ACCESS
             </span>
           </div>
@@ -89,7 +89,7 @@ export default function IntroScreen() {
             <div className="min-w-0 flex-1">
               <label
                 htmlFor="island-name"
-                className="font-display text-[9px] font-bold tracking-[0.1em] opacity-40"
+                className="font-display text-[11px] font-bold tracking-[0.1em] opacity-40"
               >
                 YOUR ISLAND NAME
               </label>
@@ -102,7 +102,7 @@ export default function IntroScreen() {
                 placeholder="取一個島民名字"
                 autoComplete="off"
               />
-              <div className="mt-2 flex items-center gap-1.5 text-[9px] font-medium opacity-45">
+              <div className="mt-2 flex items-center gap-1.5 text-[11px] font-medium opacity-45">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#4FA477]" />
                 訪客模式 · 進度儲存在你的裝置
               </div>
@@ -110,7 +110,7 @@ export default function IntroScreen() {
           </div>
 
           <div>
-            <div className="font-display text-[9px] font-bold tracking-[0.1em] opacity-40">
+            <div className="font-display text-[11px] font-bold tracking-[0.1em] opacity-40">
               CHOOSE YOUR TAG
             </div>
             <div className="mt-2 flex flex-wrap gap-1.5">
@@ -127,7 +127,7 @@ export default function IntroScreen() {
             </div>
           </div>
 
-          <div className="mt-5 space-y-2.5 border-t border-dashed border-[#173b34]/12 pt-4 text-[10px]">
+          <div className="mt-5 space-y-2.5 border-t border-dashed border-[#173b34]/12 pt-4 text-[12px]">
             <div className="passport-row !border-0 !py-0">
               <span className="passport-label">今日島況</span>
               <span className="flex items-center gap-1.5 font-bold">
@@ -149,7 +149,7 @@ export default function IntroScreen() {
             開始島嶼冒險
             <ArrowRight size={16} />
           </button>
-          <p className="mt-2.5 text-center text-[9px] leading-relaxed opacity-40">
+          <p className="mt-2.5 text-center text-[11px] leading-relaxed opacity-40">
             使用 WASD／方向鍵移動，靠近系館按 E 互動
           </p>
         </aside>

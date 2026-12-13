@@ -123,7 +123,7 @@ export default function Backpack() {
               <h2 id="backpack-title" className="mt-1 text-[22px] font-black tracking-tight">
                 我的升學背包
               </h2>
-              <p className="mt-0.5 text-[10px] opacity-45">
+              <p className="mt-0.5 text-[12px] opacity-45">
                 把心動的學系、徽章與印章一起帶走。
               </p>
             </div>
@@ -131,7 +131,7 @@ export default function Backpack() {
           <div className="flex items-center gap-2">
             <button
               type="button"
-              className="btn-primary hidden !min-h-9 !px-3.5 text-[10px] sm:inline-flex"
+              className="btn-primary hidden !min-h-9 !px-3.5 text-[12px] sm:inline-flex"
               onClick={exportGuide}
             >
               <Download size={13} />
@@ -147,19 +147,19 @@ export default function Backpack() {
           <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
             <div className="mini-stat">
               <div className="mini-stat-value text-[#F2785C]">{favorites.length}</div>
-              <div className="mt-1 text-[9px] font-semibold opacity-45">收藏學系</div>
+              <div className="mt-1 text-[11px] font-semibold opacity-45">收藏學系</div>
             </div>
             <div className="mini-stat">
               <div className="mini-stat-value text-[#4F8DDF]">{badges.length}</div>
-              <div className="mt-1 text-[9px] font-semibold opacity-45">學院徽章</div>
+              <div className="mt-1 text-[11px] font-semibold opacity-45">學院徽章</div>
             </div>
             <div className="mini-stat">
               <div className="mini-stat-value text-[#D5A23C]">{stamps.length}</div>
-              <div className="mt-1 text-[9px] font-semibold opacity-45">校園印章</div>
+              <div className="mt-1 text-[11px] font-semibold opacity-45">校園印章</div>
             </div>
             <div className="mini-stat">
               <div className="mini-stat-value text-[#4FA477]">{visitedZones.length}</div>
-              <div className="mt-1 text-[9px] font-semibold opacity-45">探索分區</div>
+              <div className="mt-1 text-[11px] font-semibold opacity-45">探索分區</div>
             </div>
           </div>
 
@@ -203,9 +203,9 @@ export default function Backpack() {
                           <div>
                             <div className="flex flex-wrap items-center gap-1.5">
                               <h3 className="text-[13px] font-black">{department.name}</h3>
-                              <span className="chip !py-0.5 !text-[8px]">{college?.name}</span>
+                              <span className="chip !py-0.5 !text-[10px]">{college?.name}</span>
                             </div>
-                            <div className="mt-1 text-[9px] font-medium opacity-45">
+                            <div className="mt-1 text-[11px] font-medium opacity-45">
                               {department.tags.join(" · ")}
                             </div>
                           </div>
@@ -218,19 +218,19 @@ export default function Backpack() {
                             <Trash2 size={13} />
                           </button>
                         </div>
-                        <p className="mt-2 text-[10px] leading-relaxed opacity-60">
+                        <p className="mt-2 text-[12px] leading-relaxed opacity-60">
                           {department.summary}
                         </p>
-                        <div className="mt-2 text-[9px] font-semibold opacity-50">
+                        <div className="mt-2 text-[11px] font-semibold opacity-50">
                           出路：{department.careers.join(" · ")}
                         </div>
                         <div className="mt-3 flex items-center justify-between gap-2">
-                          <span className="text-[8px] font-semibold opacity-35">
+                          <span className="text-[10px] font-semibold opacity-35">
                             {ZONE_BY_ID[college?.zone ?? "zone1"].name}
                           </span>
                           <button
                             type="button"
-                            className="btn-secondary !min-h-7 !px-2.5 text-[9px]"
+                            className="btn-secondary !min-h-7 !px-2.5 text-[11px]"
                             onClick={() => {
                               if (!college) return;
                               teleportTo(college.zone);
@@ -251,12 +251,12 @@ export default function Backpack() {
                     <GraduationCap size={23} />
                   </span>
                   <div className="text-[13px] font-black">背包裡還沒有學系</div>
-                  <p className="max-w-sm text-[10px] leading-relaxed opacity-50">
+                  <p className="max-w-sm text-[12px] leading-relaxed opacity-50">
                     走進系所圖鑑收藏感興趣的學系，或讓 AI 學長姐依你的興趣推薦。所有收藏都能匯出成升學攻略。
                   </p>
                   <button
                     type="button"
-                    className="btn-primary mt-2 !min-h-9 !px-4 text-[10px]"
+                    className="btn-primary mt-2 !min-h-9 !px-4 text-[12px]"
                     onClick={() => openAdvisor("chat")}
                   >
                     <Sparkles size={12} />
@@ -288,20 +288,20 @@ export default function Backpack() {
                         {college.emoji}
                       </span>
                       {unlocked ? (
-                        <span className="rounded-full bg-white/20 px-2 py-1 text-[8px] font-black tracking-wider">
+                        <span className="rounded-full bg-white/20 px-2 py-1 text-[10px] font-black tracking-wider">
                           UNLOCKED
                         </span>
                       ) : (
-                        <span className="chip !text-[8px]">尚未解鎖</span>
+                        <span className="chip !text-[10px]">尚未解鎖</span>
                       )}
                     </div>
                     <div className="mt-3 text-[13px] font-black">{college.name}</div>
-                    <div className={`mt-0.5 text-[9px] font-medium ${unlocked ? "text-white/55" : "opacity-45"}`}>
+                    <div className={`mt-0.5 text-[11px] font-medium ${unlocked ? "text-white/55" : "opacity-45"}`}>
                       {college.trial.title}
                     </div>
                     <button
                       type="button"
-                      className={`mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg py-2 text-[9px] font-bold transition ${
+                      className={`mt-3 flex w-full items-center justify-center gap-1.5 rounded-lg py-2 text-[11px] font-bold transition ${
                         unlocked
                           ? "bg-white/15 hover:bg-white/25"
                           : "border border-[#173b34]/10 bg-white/50 hover:bg-white"
@@ -329,18 +329,18 @@ export default function Backpack() {
                   <article key={landmark.id} className={`stamp-card ${collected ? "collected" : ""}`}>
                     <div className="flex items-start justify-between gap-2">
                       <div>
-                        <div className="text-[11px] font-black">{landmark.name}</div>
-                        <div className="mt-0.5 text-[8px] font-semibold opacity-40">{zone.name}</div>
+                        <div className="text-[12px] font-black">{landmark.name}</div>
+                        <div className="mt-0.5 text-[10px] font-semibold opacity-40">{zone.name}</div>
                       </div>
                       <span className="stamp-mark">{collected ? landmark.icon : "?"}</span>
                     </div>
                     <div className="mt-2 flex items-center justify-between gap-2">
-                      <span className="text-[8px] font-medium leading-relaxed opacity-45">
+                      <span className="text-[10px] font-medium leading-relaxed opacity-45">
                         {collected ? "數位印章已收藏" : "靠近地標按 E 收集"}
                       </span>
                       <button
                         type="button"
-                        className="text-[8px] font-black underline decoration-current underline-offset-2 opacity-55 transition hover:opacity-100"
+                        className="text-[10px] font-black underline decoration-current underline-offset-2 opacity-55 transition hover:opacity-100"
                         onClick={() => teleportTo(landmark.zone)}
                       >
                         前往分區

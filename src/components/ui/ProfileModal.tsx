@@ -69,7 +69,7 @@ export default function ProfileModal() {
             <h2 id="profile-title" className="mt-1.5 text-[23px] font-black tracking-tight">
               我的島民名片
             </h2>
-            <p className="mt-1 text-[11px] opacity-50">
+            <p className="mt-1 text-[12px] opacity-50">
               紙娃娃外觀會即時同步到 3D 角色，名片可複製分享。
             </p>
           </div>
@@ -84,25 +84,25 @@ export default function ProfileModal() {
               <div className="flex flex-col items-center text-center">
                 <AvatarPreview profile={profile} size="large" />
                 <div className="mt-3 text-[19px] font-black leading-none">{profile.name}</div>
-                <div className="mt-1.5 text-[10px] font-semibold opacity-55">#{profile.tag}</div>
+                <div className="mt-1.5 text-[12px] font-semibold opacity-55">#{profile.tag}</div>
                 <div className="mt-4 grid w-full grid-cols-3 gap-1.5">
                   <div className="rounded-xl bg-white/6 px-1 py-2">
                     <div className="font-display text-[17px] font-black">{visitedZones.length}</div>
-                    <div className="text-[8px] opacity-45">分區</div>
+                    <div className="text-[10px] opacity-45">分區</div>
                   </div>
                   <div className="rounded-xl bg-white/6 px-1 py-2">
                     <div className="font-display text-[17px] font-black">{badges.length}</div>
-                    <div className="text-[8px] opacity-45">徽章</div>
+                    <div className="text-[10px] opacity-45">徽章</div>
                   </div>
                   <div className="rounded-xl bg-white/6 px-1 py-2">
                     <div className="font-display text-[17px] font-black">{stamps.length}</div>
-                    <div className="text-[8px] opacity-45">印章</div>
+                    <div className="text-[10px] opacity-45">印章</div>
                   </div>
                 </div>
               </div>
               <button
                 type="button"
-                className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 py-2.5 text-[10px] font-bold transition hover:bg-white/8"
+                className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl border border-white/15 py-2.5 text-[12px] font-bold transition hover:bg-white/8"
                 onClick={copyCard}
               >
                 <Copy size={12} />
@@ -148,7 +148,7 @@ export default function ProfileModal() {
                     <button
                       key={style.id}
                       type="button"
-                      className={`rounded-xl border px-3 py-2 text-[10px] font-bold transition ${
+                      className={`rounded-xl border px-3 py-2 text-[12px] font-bold transition ${
                         profile.hairStyle === style.id
                           ? "border-[#173b34] bg-[#173b34] text-[#fff8ea]"
                           : "border-[#173b34]/12 bg-white/50 hover:bg-white"
@@ -194,11 +194,11 @@ export default function ProfileModal() {
                     <Check size={15} />
                   </span>
                   <div>
-                    <div className="text-[11px] font-extrabold">造型即時套用</div>
-                    <div className="text-[9px] opacity-45">回到島上就能看見新造型</div>
+                    <div className="text-[12px] font-extrabold">造型即時套用</div>
+                    <div className="text-[11px] opacity-45">回到島上就能看見新造型</div>
                   </div>
                 </div>
-                <button type="button" className="btn-primary !min-h-9 !px-4 text-[10px]" onClick={closePanel}>
+                <button type="button" className="btn-primary !min-h-9 !px-4 text-[12px]" onClick={closePanel}>
                   完成
                 </button>
               </div>

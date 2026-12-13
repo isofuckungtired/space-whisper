@@ -178,11 +178,11 @@ export default function MiniMap() {
       </div>
 
       <div className="mt-2.5 flex items-center justify-between gap-2">
-        <div className="flex items-center gap-1.5 text-[9px] font-semibold opacity-50">
+        <div className="flex items-center gap-1.5 text-[11px] font-semibold opacity-50">
           <span className="inline-block h-1.5 w-1.5 rounded-full bg-[#F2785C]" />
           你的位置
         </div>
-        <div className="text-[9px] font-semibold opacity-40">點地標快速傳送</div>
+        <div className="text-[11px] font-semibold opacity-40">點地標快速傳送</div>
       </div>
     </aside>
   );
