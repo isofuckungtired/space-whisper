@@ -1,0 +1,37 @@
+"use client";
+
+import { ChevronRight } from "lucide-react";
+import { COLLEGES } from "@/lib/knowledge";
+import { LANDMARK_BY_ID } from "@/data/world";
+import { useGameStore } from "@/store/useGameStore";
+
+export default function NearPrompt() {
+  const near = useGameStore((state) => state.nearInteraction);
+  const activePanel = useGameStore((state) => state.activePanel);
+  const openCollege = useGameStore((state) => state.openCollege);
+  const openLandmark = useGameStore((state) => state.openLandmark);
+
+  if (!near || activePanel) return null;
+
+  const college = near.type === "npc" ? COLLEGES.find((item) => item.id === near.id) : null;
+  const landmark = near.type === "landmark" ? LANDMARK_BY_ID[near.id] : null;
+
+  if (!college && !landmark) return null;
+
+  const label = college
+    ? `與 ${college.npc.name} 聊聊 ${college.name}`
+    : `查看「${landmark?.name}」實景導覽`;
+
+  const handleOpen = () => {
+    if (college) openCollege(college.id);
+    if (landmark) openLandmark(landmark.id);
+  };
+
+  return (
+    <button type="button" className="near-prompt" onClick={handleOpen}>
+      <span className="keycap">E</span>
+      <span className="text-left text-[11px] font-semibold">{label}</span>
+      <ChevronRight size={14} className="opacity-45" />
+    </button>
+  );
+}
