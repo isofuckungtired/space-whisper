@@ -14,6 +14,7 @@ import Hotbar, { MobileMapButton } from "./ui/Hotbar";
 import NearPrompt from "./ui/NearPrompt";
 import VirtualJoystick from "./ui/VirtualJoystick";
 import Toasts from "./ui/Toasts";
+import GuideOverlay from "./ui/GuideOverlay";
 import DeptModal from "./ui/DeptModal";
 import AiAdvisor from "./ui/AiAdvisor";
 import Backpack from "./ui/Backpack";
@@ -177,8 +178,11 @@ export default function IslandApp() {
         if (near.type === "npc") {
           const college = COLLEGES.find((item) => item.id === near.id);
           if (college) state.openCollege(college.id);
-        } else {
+        } else if (near.type === "landmark") {
           state.openLandmark(near.id);
+        } else if (near.type === "collectible") {
+          state.collectItem(near.id);
+          state.setNearInteraction(null);
         }
         return;
       }
@@ -248,6 +252,7 @@ export default function IslandApp() {
           <ZoomControls />
           <VirtualJoystick />
           <MobileMapButton />
+          <GuideOverlay />
           <Toasts />
         </>
       ) : null}

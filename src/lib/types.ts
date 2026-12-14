@@ -27,6 +27,12 @@ export type IdentityTag =
   | "學長姐"
   | "家長旅人";
 
+export interface DepartmentLink {
+  label: string;
+  url: string;
+  kind?: "official" | "admissions" | "social" | "contact";
+}
+
 export interface Department {
   id: string;
   name: string;
@@ -37,6 +43,8 @@ export interface Department {
   careers: string[];
   traits: string[];
   keyCourses: string[];
+  highlights?: string[];
+  links?: DepartmentLink[];
 }
 
 export interface TrialQuestion {

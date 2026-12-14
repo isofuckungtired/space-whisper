@@ -273,3 +273,24 @@ export const SEED_WISHES = [
     likes: 18,
   },
 ];
+
+
+export interface Collectible {
+  id: string;
+  name: string;
+  emoji: string;
+  position: [number, number];
+  zone: WorldZone["id"];
+  description: string;
+}
+
+export const COLLECTIBLES: Collectible[] = [
+  { id: "bell-sticker", name: "紅樓銅鐘貼紙", emoji: "🔔", position: [2.8, -1.2], zone: "zone1", description: "紅樓鐘聲的紀念貼紙，代表南大人的共同記憶。" },
+  { id: "library-bookmark", name: "圖書館書籤", emoji: "🔖", position: [-4.5, 5.8], zone: "zone1", description: "在圖書館借到一本好書時順手拿到的書籤。" },
+  { id: "confucius-charm", name: "孔廟祈福小籤", emoji: "🎐", position: [-8.2, -8.8], zone: "zone1", description: "來自府城孔廟的祈福小籤，祝你考運順利。" },
+  { id: "humanities-postcard", name: "人文小鎮明信片", emoji: "💌", position: [-15.5, -1.5], zone: "zone2", description: "一張寫著『在府城慢慢讀書』的明信片。" },
+  { id: "lab-goggles", name: "實驗室護目鏡", emoji: "🥽", position: [15.2, -1.8], zone: "zone3", description: "進實驗室前的必備裝備，安全第一！" },
+  { id: "eco-leaf", name: "綠能小葉子", emoji: "🍃", position: [-13.5, 13.2], zone: "zone4", description: "生態秘境裡飄下來的一片幸運葉。" },
+  { id: "art-ticket", name: "藝術展票根", emoji: "🎫", position: [13.8, 13.5], zone: "zone5", description: "一場在雅音樓看完展的票根。" },
+  { id: "sports-whistle", name: "球場哨子", emoji: "📣", position: [-1.5, -15.5], zone: "zone6", description: "操場邊撿到的哨子，彷彿聽見加油聲。" },
+];

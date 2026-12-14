@@ -8,6 +8,7 @@ import {
   BookOpen,
   Check,
   ChevronDown,
+  ExternalLink,
   GraduationCap,
   Sparkles,
   Target,
@@ -212,7 +213,31 @@ export default function DeptModal() {
                         <div className="mt-1 text-[11px] font-medium leading-relaxed opacity-60">
                           {department.traits.join("、")}
                         </div>
+                        {department.highlights?.length ? (
+                          <div className="mt-2 text-[10px] leading-relaxed opacity-50">
+                            {department.highlights.map((h) => <div key={h}>• {h}</div>)}
+                          </div>
+                        ) : null}
                       </div>
+                      {department.links?.length ? (
+                        <div className="sm:col-span-2 border-t border-[#173b34]/8 pt-2 mt-1">
+                          <div className="text-[10px] font-black uppercase tracking-wider opacity-40 mb-1.5">官方連結</div>
+                          <div className="flex flex-wrap gap-1.5">
+                            {department.links.map((link) => (
+                              <a
+                                key={link.url + link.label}
+                                href={link.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1 rounded-full border border-[#173b34]/12 bg-white/70 px-2.5 py-1 text-[10px] font-bold text-[#173b34] transition hover:bg-white"
+                              >
+                                <ExternalLink size={10} />
+                                {link.label}
+                              </a>
+                            ))}
+                          </div>
+                        </div>
+                      ) : null}
                     </div>
                   ) : null}
                 </article>

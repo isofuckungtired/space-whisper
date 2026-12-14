@@ -11,7 +11,7 @@ import type {
 import { FAST_TRAVEL_POSITIONS, ZONES } from "@/data/world";
 
 export interface NearInteraction {
-  type: "npc" | "landmark";
+  type: "npc" | "landmark" | "collectible";
   id: string;
 }
 
@@ -41,6 +41,8 @@ interface GameState {
   visitedZones: ZoneId[];
   talkedColleges: CollegeId[];
   advisorMessages: number;
+  collectedItems: string[];
+  hasSeenGuide: boolean;
   toasts: Toast[];
   enterIsland: () => void;
   leaveIsland: () => void;
@@ -60,6 +62,8 @@ interface GameState {
   isFavorite: (departmentId: string) => boolean;
   awardBadge: (collegeId: CollegeId) => void;
   collectStamp: (landmarkId: string) => void;
+  collectItem: (itemId: string) => void;
+  markGuideSeen: () => void;
   updateProfile: (profile: Partial<AvatarProfile>) => void;
   bumpAdvisor: () => void;
   addToast: (toast: Omit<Toast, "id">) => void;
@@ -95,6 +99,8 @@ export const useGameStore = create<GameState>()(
       visitedZones: ["zone1"],
       talkedColleges: [],
       advisorMessages: 0,
+      collectedItems: [],
+      hasSeenGuide: false,
       toasts: [],
 
       enterIsland: () => set({ hasEntered: true }),
@@ -223,6 +229,24 @@ export const useGameStore = create<GameState>()(
         });
       },
 
+      collectItem: (itemId) => {
+        if (get().collectedItems.includes(itemId)) return;
+        set((state) => ({
+          collectedItems: [...state.collectedItems, itemId],
+          nearInteraction:
+            state.nearInteraction?.type === "collectible" && state.nearInteraction.id === itemId
+              ? null
+              : state.nearInteraction,
+        }));
+        get().addToast({
+          title: "發現校園彩蛋！",
+          detail: "你收集到一個南大島小物件，冒險紀錄 +1",
+          tone: "success",
+        });
+      },
+
+      markGuideSeen: () => set({ hasSeenGuide: true }),
+
       updateProfile: (profile) =>
         set((state) => ({ profile: { ...state.profile, ...profile } })),
 
@@ -249,6 +273,8 @@ export const useGameStore = create<GameState>()(
         visitedZones: state.visitedZones,
         talkedColleges: state.talkedColleges,
         cameraZoom: state.cameraZoom,
+        collectedItems: state.collectedItems,
+        hasSeenGuide: state.hasSeenGuide,
       }),
     },
   ),

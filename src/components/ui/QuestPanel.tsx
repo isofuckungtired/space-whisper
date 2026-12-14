@@ -1,6 +1,6 @@
 "use client";
 
-import { BookMarked, Check, MessageCircle, Sparkles, Stamp } from "lucide-react";
+import { BookMarked, Check, Gem, MessageCircle, Sparkles, Stamp } from "lucide-react";
 import { useGameStore } from "@/store/useGameStore";
 
 export default function QuestPanel() {
@@ -8,6 +8,7 @@ export default function QuestPanel() {
   const advisorMessages = useGameStore((state) => state.advisorMessages);
   const stamps = useGameStore((state) => state.stamps);
   const favorites = useGameStore((state) => state.favorites);
+  const collectedItems = useGameStore((state) => state.collectedItems);
   const openPanel = useGameStore((state) => state.openPanel);
 
   const tasks = [
@@ -34,6 +35,12 @@ export default function QuestPanel() {
       label: "收藏第一個感興趣的學系",
       detail: favorites.length ? `${favorites.length} 個收藏` : "從系所圖鑑開始",
       done: favorites.length > 0,
+    },
+    {
+      icon: Gem,
+      label: "收集 3 個校園彩蛋",
+      detail: `${Math.min(collectedItems.length, 3)} / 3`,
+      done: collectedItems.length >= 3,
     },
   ];
 

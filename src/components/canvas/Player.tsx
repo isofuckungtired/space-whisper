@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import * as THREE from "three";
-import { LANDMARKS, NPC_POSITIONS, getZoneAt, isBlocked } from "@/data/world";
+import { COLLECTIBLES, LANDMARKS, NPC_POSITIONS, getZoneAt, isBlocked } from "@/data/world";
 import { controlState, isTypingTarget } from "@/lib/controls";
 import { useGameStore, type NearInteraction } from "@/store/useGameStore";
 import ChibiAvatar from "./ChibiAvatar";
@@ -32,6 +32,16 @@ function getNearestInteraction(x: number, z: number): NearInteraction | null {
     if (distance < bestDistance) {
       bestDistance = distance;
       nearest = { type: "landmark", id: landmark.id };
+    }
+  }
+
+  const collected = useGameStore.getState().collectedItems;
+  for (const item of COLLECTIBLES) {
+    if (collected.includes(item.id)) continue;
+    const distance = Math.hypot(x - item.position[0], z - item.position[1]);
+    if (distance < 1.7 && distance < bestDistance) {
+      bestDistance = distance;
+      nearest = { type: "collectible", id: item.id };
     }
   }
 

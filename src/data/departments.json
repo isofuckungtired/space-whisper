@@ -24,55 +24,245 @@
           "name": "教育學系",
           "english": "Department of Education",
           "degree": "學士班",
-          "tags": ["課程設計", "教育心理", "教育政策"],
+          "tags": [
+            "課程設計",
+            "教育心理",
+            "教育政策"
+          ],
           "summary": "從教育哲學、心理學到班級經營，培養能讀懂學習者、設計課程並回應教育現場需求的未來教育人才。",
-          "careers": ["國小教師", "教育行政人員", "課程設計師"],
-          "traits": ["喜歡分享知識", "擅長觀察與傾聽", "對社會議題有感"],
-          "keyCourses": ["教育心理學", "課程發展與設計", "教學原理", "教育社會學"]
+          "careers": [
+            "國小教師",
+            "教育行政人員",
+            "課程設計師"
+          ],
+          "traits": [
+            "喜歡分享知識",
+            "擅長觀察與傾聽",
+            "對社會議題有感"
+          ],
+          "keyCourses": [
+            "教育心理學",
+            "課程發展與設計",
+            "教學原理",
+            "教育社會學"
+          ],
+          "links": [
+            {
+              "label": "招生資訊網",
+              "url": "https://admissions.nutn.edu.tw/",
+              "kind": "admissions"
+            },
+            {
+              "label": "南大官網",
+              "url": "https://www.nutn.edu.tw/",
+              "kind": "official"
+            },
+            {
+              "label": "南大 IG",
+              "url": "https://www.instagram.com/nutn1899/",
+              "kind": "social"
+            }
+          ],
+          "highlights": [
+            "核心課程：教育心理學、課程發展與設計",
+            "適合特質：喜歡分享知識、擅長觀察與傾聽"
+          ]
         },
         {
           "id": "sped",
           "name": "特殊教育學系",
           "english": "Department of Special Education",
           "degree": "學士班",
-          "tags": ["融合教育", "輔助科技", "個別化教育"],
+          "tags": [
+            "融合教育",
+            "輔助科技",
+            "個別化教育"
+          ],
           "summary": "認識身心障礙與資賦優異學生的學習需求，學習鑑定、課程調整與輔助科技，讓每個孩子都能被好好接住。",
-          "careers": ["特教教師", "早療機構教保員", "輔具評估人員"],
-          "traits": ["有耐心與同理心", "重視公平", "喜歡解決個別差異"],
-          "keyCourses": ["特殊教育導論", "身心障礙學生教材教法", "輔助科技", "行為改變技術"]
+          "careers": [
+            "特教教師",
+            "早療機構教保員",
+            "輔具評估人員"
+          ],
+          "traits": [
+            "有耐心與同理心",
+            "重視公平",
+            "喜歡解決個別差異"
+          ],
+          "keyCourses": [
+            "特殊教育導論",
+            "身心障礙學生教材教法",
+            "輔助科技",
+            "行為改變技術"
+          ],
+          "links": [
+            {
+              "label": "招生資訊網",
+              "url": "https://admissions.nutn.edu.tw/",
+              "kind": "admissions"
+            },
+            {
+              "label": "南大官網",
+              "url": "https://www.nutn.edu.tw/",
+              "kind": "official"
+            },
+            {
+              "label": "南大 IG",
+              "url": "https://www.instagram.com/nutn1899/",
+              "kind": "social"
+            }
+          ],
+          "highlights": [
+            "核心課程：特殊教育導論、身心障礙學生教材教法",
+            "適合特質：有耐心與同理心、重視公平"
+          ]
         },
         {
           "id": "ece",
           "name": "幼兒教育學系",
           "english": "Department of Early Childhood Education",
           "degree": "學士班",
-          "tags": ["幼兒發展", "教保實務", "繪本創作"],
+          "tags": [
+            "幼兒發展",
+            "教保實務",
+            "繪本創作"
+          ],
           "summary": "以幼兒為中心，從發展、遊戲、環境規劃到家長溝通，培養兼具溫柔與專業的幼教與教保人才。",
-          "careers": ["幼兒園教師", "教保員", "童書與教材企劃"],
-          "traits": ["喜歡小朋友", "富有創意", "擅長說故事"],
-          "keyCourses": ["幼兒發展", "幼兒課程設計", "遊戲理論與應用", "幼兒園教保實務"]
+          "careers": [
+            "幼兒園教師",
+            "教保員",
+            "童書與教材企劃"
+          ],
+          "traits": [
+            "喜歡小朋友",
+            "富有創意",
+            "擅長說故事"
+          ],
+          "keyCourses": [
+            "幼兒發展",
+            "幼兒課程設計",
+            "遊戲理論與應用",
+            "幼兒園教保實務"
+          ],
+          "links": [
+            {
+              "label": "招生資訊網",
+              "url": "https://admissions.nutn.edu.tw/",
+              "kind": "admissions"
+            },
+            {
+              "label": "南大官網",
+              "url": "https://www.nutn.edu.tw/",
+              "kind": "official"
+            },
+            {
+              "label": "南大 IG",
+              "url": "https://www.instagram.com/nutn1899/",
+              "kind": "social"
+            }
+          ],
+          "highlights": [
+            "核心課程：幼兒發展、幼兒課程設計",
+            "適合特質：喜歡小朋友、富有創意"
+          ]
         },
         {
           "id": "pe",
           "name": "體育學系",
           "english": "Department of Physical Education",
           "degree": "學士班",
-          "tags": ["運動科學", "體育教學", "運動訓練"],
+          "tags": [
+            "運動科學",
+            "體育教學",
+            "運動訓練"
+          ],
           "summary": "結合運動生理、技能學習與體育教學，培養能帶動身體素養、規劃訓練與推廣健康生活的專業人才。",
-          "careers": ["體育教師", "運動教練", "體能訓練師"],
-          "traits": ["熱愛運動", "具團隊精神", "喜歡帶領他人"],
-          "keyCourses": ["運動生理學", "體育教學法", "運動心理學", "運動訓練學"]
+          "careers": [
+            "體育教師",
+            "運動教練",
+            "體能訓練師"
+          ],
+          "traits": [
+            "熱愛運動",
+            "具團隊精神",
+            "喜歡帶領他人"
+          ],
+          "keyCourses": [
+            "運動生理學",
+            "體育教學法",
+            "運動心理學",
+            "運動訓練學"
+          ],
+          "links": [
+            {
+              "label": "招生資訊網",
+              "url": "https://admissions.nutn.edu.tw/",
+              "kind": "admissions"
+            },
+            {
+              "label": "南大官網",
+              "url": "https://www.nutn.edu.tw/",
+              "kind": "official"
+            },
+            {
+              "label": "南大 IG",
+              "url": "https://www.instagram.com/nutn1899/",
+              "kind": "social"
+            }
+          ],
+          "highlights": [
+            "核心課程：運動生理學、體育教學法",
+            "適合特質：熱愛運動、具團隊精神"
+          ]
         },
         {
           "id": "cg",
           "name": "諮商與輔導學系",
           "english": "Department of Counseling and Guidance",
           "degree": "學士班",
-          "tags": ["諮商理論", "心理衡鑑", "學校輔導"],
+          "tags": [
+            "諮商理論",
+            "心理衡鑑",
+            "學校輔導"
+          ],
           "summary": "學習理解人的情緒、關係與生命議題，透過諮商演練與實習，培養具倫理意識與助人專業的輔導人才。",
-          "careers": ["諮商心理師", "學校輔導教師", "企業員工協助顧問"],
-          "traits": ["善於傾聽", "情緒敏銳", "願意陪伴他人成長"],
-          "keyCourses": ["諮商理論", "人格心理學", "助人技巧", "心理測驗與衡鑑"]
+          "careers": [
+            "諮商心理師",
+            "學校輔導教師",
+            "企業員工協助顧問"
+          ],
+          "traits": [
+            "善於傾聽",
+            "情緒敏銳",
+            "願意陪伴他人成長"
+          ],
+          "keyCourses": [
+            "諮商理論",
+            "人格心理學",
+            "助人技巧",
+            "心理測驗與衡鑑"
+          ],
+          "links": [
+            {
+              "label": "招生資訊網",
+              "url": "https://admissions.nutn.edu.tw/",
+              "kind": "admissions"
+            },
+            {
+              "label": "南大官網",
+              "url": "https://www.nutn.edu.tw/",
+              "kind": "official"
+            },
+            {
+              "label": "南大 IG",
+              "url": "https://www.instagram.com/nutn1899/",
+              "kind": "social"
+            }
+          ],
+          "highlights": [
+            "核心課程：諮商理論、人格心理學",
+            "適合特質：善於傾聽、情緒敏銳"
+          ]
         }
       ],
       "trial": {
@@ -81,19 +271,34 @@
         "questions": [
           {
             "question": "班上兩位同學因分組報告吵架，最適合作為第一步的是？",
-            "options": ["直接各打五十大板", "分別傾聽並釐清衝突事實", "讓整組取消報告", "公開投票決定誰對"],
+            "options": [
+              "直接各打五十大板",
+              "分別傾聽並釐清衝突事實",
+              "讓整組取消報告",
+              "公開投票決定誰對"
+            ],
             "answer": 1,
             "explain": "先傾聽、再釐清，是修復關係與進行班級經營的基礎。"
           },
           {
             "question": "想讓學生更投入課程，哪個設計最符合「以學習者為中心」？",
-            "options": ["老師全程講述", "設計與生活情境連結的任務", "只考課本背誦", "增加抄寫作業量"],
+            "options": [
+              "老師全程講述",
+              "設計與生活情境連結的任務",
+              "只考課本背誦",
+              "增加抄寫作業量"
+            ],
             "answer": 1,
             "explain": "把學習連結真實情境，能提升動機與意義感。"
           },
           {
             "question": "面對學習落後的學生，較合宜的作法為？",
-            "options": ["公開比較成績", "分析困難並調整學習支持", "請他自行想辦法", "直接降低所有評量標準"],
+            "options": [
+              "公開比較成績",
+              "分析困難並調整學習支持",
+              "請他自行想辦法",
+              "直接降低所有評量標準"
+            ],
             "answer": 1,
             "explain": "找出學習卡點並提供適性支持，才是有效的教學回應。"
           }
@@ -124,33 +329,152 @@
           "name": "文化與自然資源學系",
           "english": "Department of Culture and Natural Resources",
           "degree": "學士班",
-          "tags": ["文化資產", "自然保育", "文化觀光"],
+          "tags": [
+            "文化資產",
+            "自然保育",
+            "文化觀光"
+          ],
           "summary": "跨越文化與自然，從田野調查、策展到永續觀光，培養能為地方說故事、保存記憶與規劃環境的行動者。",
-          "careers": ["文化資產規劃師", "策展企劃", "地方創生工作者"],
-          "traits": ["喜歡走讀土地", "擅長田野觀察", "對地方故事好奇"],
-          "keyCourses": ["文化資產概論", "生態旅遊", "田野調查方法", "地方創生實作"]
+          "careers": [
+            "文化資產規劃師",
+            "策展企劃",
+            "地方創生工作者"
+          ],
+          "traits": [
+            "喜歡走讀土地",
+            "擅長田野觀察",
+            "對地方故事好奇"
+          ],
+          "keyCourses": [
+            "文化資產概論",
+            "生態旅遊",
+            "田野調查方法",
+            "地方創生實作"
+          ],
+          "links": [
+            {
+              "label": "招生資訊網",
+              "url": "https://admissions.nutn.edu.tw/",
+              "kind": "admissions"
+            },
+            {
+              "label": "南大官網",
+              "url": "https://www.nutn.edu.tw/",
+              "kind": "official"
+            },
+            {
+              "label": "南大 IG",
+              "url": "https://www.instagram.com/nutn1899/",
+              "kind": "social"
+            },
+            {
+              "label": "系所 IG",
+              "url": "https://www.instagram.com/nutn__cnr/",
+              "kind": "social"
+            }
+          ],
+          "highlights": [
+            "核心課程：文化資產概論、生態旅遊",
+            "適合特質：喜歡走讀土地、擅長田野觀察"
+          ]
         },
         {
           "id": "chinese",
           "name": "國語文學系",
           "english": "Department of Chinese Literature",
           "degree": "學士班",
-          "tags": ["文學創作", "華語教學", "文案敘事"],
+          "tags": [
+            "文學創作",
+            "華語教學",
+            "文案敘事"
+          ],
           "summary": "從古典詩文到當代書寫，訓練細膩的閱讀與表達能力，並將文學專業延伸到華語教學、出版與內容創作。",
-          "careers": ["華語教師", "編輯與出版企劃", "品牌文案"],
-          "traits": ["喜歡閱讀與寫作", "文字敏銳", "善於表達想法"],
-          "keyCourses": ["中國文學史", "現代文學", "華語文教學", "創意寫作"]
+          "careers": [
+            "華語教師",
+            "編輯與出版企劃",
+            "品牌文案"
+          ],
+          "traits": [
+            "喜歡閱讀與寫作",
+            "文字敏銳",
+            "善於表達想法"
+          ],
+          "keyCourses": [
+            "中國文學史",
+            "現代文學",
+            "華語文教學",
+            "創意寫作"
+          ],
+          "links": [
+            {
+              "label": "招生資訊網",
+              "url": "https://admissions.nutn.edu.tw/",
+              "kind": "admissions"
+            },
+            {
+              "label": "南大官網",
+              "url": "https://www.nutn.edu.tw/",
+              "kind": "official"
+            },
+            {
+              "label": "南大 IG",
+              "url": "https://www.instagram.com/nutn1899/",
+              "kind": "social"
+            }
+          ],
+          "highlights": [
+            "核心課程：中國文學史、現代文學",
+            "適合特質：喜歡閱讀與寫作、文字敏銳"
+          ]
         },
         {
           "id": "english",
           "name": "英語學系",
           "english": "Department of English",
           "degree": "學士班",
-          "tags": ["英美文學", "語言學", "跨文化溝通"],
+          "tags": [
+            "英美文學",
+            "語言學",
+            "跨文化溝通"
+          ],
           "summary": "以語言能力為基礎，深入文學、語言學與跨文化溝通，培養能在國際現場流暢表達與理解世界的專業人才。",
-          "careers": ["英語教師", "翻譯與口譯", "國際業務"],
-          "traits": ["喜歡語言學習", "樂於接觸異文化", "擅長溝通"],
-          "keyCourses": ["英語會話與寫作", "語言學導論", "英美文學", "跨文化溝通"]
+          "careers": [
+            "英語教師",
+            "翻譯與口譯",
+            "國際業務"
+          ],
+          "traits": [
+            "喜歡語言學習",
+            "樂於接觸異文化",
+            "擅長溝通"
+          ],
+          "keyCourses": [
+            "英語會話與寫作",
+            "語言學導論",
+            "英美文學",
+            "跨文化溝通"
+          ],
+          "links": [
+            {
+              "label": "招生資訊網",
+              "url": "https://admissions.nutn.edu.tw/",
+              "kind": "admissions"
+            },
+            {
+              "label": "南大官網",
+              "url": "https://www.nutn.edu.tw/",
+              "kind": "official"
+            },
+            {
+              "label": "南大 IG",
+              "url": "https://www.instagram.com/nutn1899/",
+              "kind": "social"
+            }
+          ],
+          "highlights": [
+            "核心課程：英語會話與寫作、語言學導論",
+            "適合特質：喜歡語言學習、樂於接觸異文化"
+          ]
         }
       ],
       "trial": {
@@ -159,19 +483,34 @@
         "questions": [
           {
             "question": "要保存一棟老屋的價值，最重要的第一步是？",
-            "options": ["立刻全部翻新", "進行文史調查與價值評估", "拆除重建停車場", "只拍網美照"],
+            "options": [
+              "立刻全部翻新",
+              "進行文史調查與價值評估",
+              "拆除重建停車場",
+              "只拍網美照"
+            ],
             "answer": 1,
             "explain": "先理解歷史脈絡與價值，才能做出合適的保存與再利用策略。"
           },
           {
             "question": "哪一句最適合用來形容「地方創生」？",
-            "options": ["把人潮帶走", "用地方特色創造在地永續發展", "只蓋大型商場", "複製其他城市"],
+            "options": [
+              "把人潮帶走",
+              "用地方特色創造在地永續發展",
+              "只蓋大型商場",
+              "複製其他城市"
+            ],
             "answer": 1,
             "explain": "地方創生重視在地脈絡、居民參與與長期永續。"
           },
           {
             "question": "採訪耆老時，哪個態度最合宜？",
-            "options": ["打斷並糾正", "事先說明用途並尊重意願", "未經同意就公開錄音", "只擷取聳動片段"],
+            "options": [
+              "打斷並糾正",
+              "事先說明用途並尊重意願",
+              "未經同意就公開錄音",
+              "只擷取聳動片段"
+            ],
             "answer": 1,
             "explain": "知情同意與尊重，是田野倫理的核心。"
           }
@@ -202,22 +541,98 @@
           "name": "經營與管理學系",
           "english": "Department of Business and Management",
           "degree": "學士班",
-          "tags": ["行銷策略", "科技管理", "創業實作"],
+          "tags": [
+            "行銷策略",
+            "科技管理",
+            "創業實作"
+          ],
           "summary": "從行銷、財務到科技管理，透過個案分析與專題實作，培養能洞察市場、整合資源並帶領團隊的商業人才。",
-          "careers": ["行銷企劃", "營運管理儲備幹部", "科技業產品經理"],
-          "traits": ["喜歡策略思考", "對商業趨勢敏感", "擅長團隊合作"],
-          "keyCourses": ["行銷管理", "財務管理", "策略管理", "科技創新與創業"]
+          "careers": [
+            "行銷企劃",
+            "營運管理儲備幹部",
+            "科技業產品經理"
+          ],
+          "traits": [
+            "喜歡策略思考",
+            "對商業趨勢敏感",
+            "擅長團隊合作"
+          ],
+          "keyCourses": [
+            "行銷管理",
+            "財務管理",
+            "策略管理",
+            "科技創新與創業"
+          ],
+          "links": [
+            {
+              "label": "招生資訊網",
+              "url": "https://admissions.nutn.edu.tw/",
+              "kind": "admissions"
+            },
+            {
+              "label": "南大官網",
+              "url": "https://www.nutn.edu.tw/",
+              "kind": "official"
+            },
+            {
+              "label": "南大 IG",
+              "url": "https://www.instagram.com/nutn1899/",
+              "kind": "social"
+            }
+          ],
+          "highlights": [
+            "核心課程：行銷管理、財務管理",
+            "適合特質：喜歡策略思考、對商業趨勢敏感"
+          ]
         },
         {
           "id": "pam",
           "name": "行政管理學系",
           "english": "Department of Public Administration",
           "degree": "學士班",
-          "tags": ["公共政策", "地方治理", "行政法"],
+          "tags": [
+            "公共政策",
+            "地方治理",
+            "行政法"
+          ],
           "summary": "關注公共議題與政策如何落地，學習行政法、政策分析與組織管理，培養能在公部門與非營利組織推動改變的人才。",
-          "careers": ["公務人員", "政策研究員", "非營利組織專案經理"],
-          "traits": ["關心公共議題", "擅長邏輯分析", "重視社會公平"],
-          "keyCourses": ["公共政策", "行政法", "公共管理", "地方政府與治理"]
+          "careers": [
+            "公務人員",
+            "政策研究員",
+            "非營利組織專案經理"
+          ],
+          "traits": [
+            "關心公共議題",
+            "擅長邏輯分析",
+            "重視社會公平"
+          ],
+          "keyCourses": [
+            "公共政策",
+            "行政法",
+            "公共管理",
+            "地方政府與治理"
+          ],
+          "links": [
+            {
+              "label": "招生資訊網",
+              "url": "https://admissions.nutn.edu.tw/",
+              "kind": "admissions"
+            },
+            {
+              "label": "南大官網",
+              "url": "https://www.nutn.edu.tw/",
+              "kind": "official"
+            },
+            {
+              "label": "南大 IG",
+              "url": "https://www.instagram.com/nutn1899/",
+              "kind": "social"
+            }
+          ],
+          "highlights": [
+            "核心課程：公共政策、行政法",
+            "適合特質：關心公共議題、擅長邏輯分析"
+          ]
         }
       ],
       "trial": {
@@ -226,19 +641,34 @@
         "questions": [
           {
             "question": "新活動報名踴躍但預算有限，最適合先做什麼？",
-            "options": ["全部免費加開", "盤點目標與資源優先順序", "取消所有活動", "只邀請認識的人"],
+            "options": [
+              "全部免費加開",
+              "盤點目標與資源優先順序",
+              "取消所有活動",
+              "只邀請認識的人"
+            ],
             "answer": 1,
             "explain": "先釐清目標與資源限制，才能做出合理的優先順序。"
           },
           {
             "question": "公共政策評估時，最重要的指標是？",
-            "options": ["新聞曝光量", "是否回應目標族群需求並產生實際效果", "承辦人喜好", "場地漂不漂亮"],
+            "options": [
+              "新聞曝光量",
+              "是否回應目標族群需求並產生實際效果",
+              "承辦人喜好",
+              "場地漂不漂亮"
+            ],
             "answer": 1,
             "explain": "政策應以需求回應與實際效益為核心。"
           },
           {
             "question": "團隊意見分歧時，較好的領導方式是？",
-            "options": ["完全忽略少數", "建立共同目標並讓證據說話", "直接照資歷決定", "無限期延後決策"],
+            "options": [
+              "完全忽略少數",
+              "建立共同目標並讓證據說話",
+              "直接照資歷決定",
+              "無限期延後決策"
+            ],
             "answer": 1,
             "explain": "共同目標與透明討論，有助於形成可執行的共識。"
           }
@@ -269,66 +699,299 @@
           "name": "電機工程學系",
           "english": "Department of Electrical Engineering",
           "degree": "學士班",
-          "tags": ["電力電子", "通訊系統", "嵌入式"],
+          "tags": [
+            "電力電子",
+            "通訊系統",
+            "嵌入式"
+          ],
           "summary": "涵蓋電子電路、通訊、控制與嵌入式系統，透過實作課程訓練學生設計並整合真實世界的電機系統。",
-          "careers": ["半導體工程師", "韌體工程師", "系統整合工程師"],
-          "traits": ["喜歡動手實作", "對電路與訊號好奇", "擅長系統思考"],
-          "keyCourses": ["電路學", "電子學", "訊號與系統", "嵌入式系統"]
+          "careers": [
+            "半導體工程師",
+            "韌體工程師",
+            "系統整合工程師"
+          ],
+          "traits": [
+            "喜歡動手實作",
+            "對電路與訊號好奇",
+            "擅長系統思考"
+          ],
+          "keyCourses": [
+            "電路學",
+            "電子學",
+            "訊號與系統",
+            "嵌入式系統"
+          ],
+          "links": [
+            {
+              "label": "招生資訊網",
+              "url": "https://admissions.nutn.edu.tw/",
+              "kind": "admissions"
+            },
+            {
+              "label": "南大官網",
+              "url": "https://www.nutn.edu.tw/",
+              "kind": "official"
+            },
+            {
+              "label": "南大 IG",
+              "url": "https://www.instagram.com/nutn1899/",
+              "kind": "social"
+            }
+          ],
+          "highlights": [
+            "核心課程：電路學、電子學",
+            "適合特質：喜歡動手實作、對電路與訊號好奇"
+          ]
         },
         {
           "id": "math",
           "name": "應用數學系",
           "english": "Department of Applied Mathematics",
           "degree": "學士班",
-          "tags": ["數據分析", "統計建模", "演算法"],
+          "tags": [
+            "數據分析",
+            "統計建模",
+            "演算法"
+          ],
           "summary": "將數學理論應用於資料、金融、工程與計算領域，培養能把複雜問題轉化為模型與演算法的能力。",
-          "careers": ["數據分析師", "精算師", "演算法工程師"],
-          "traits": ["喜歡邏輯推理", "享受解題", "對數據敏感"],
-          "keyCourses": ["微積分", "線性代數", "機率與統計", "數值分析"]
+          "careers": [
+            "數據分析師",
+            "精算師",
+            "演算法工程師"
+          ],
+          "traits": [
+            "喜歡邏輯推理",
+            "享受解題",
+            "對數據敏感"
+          ],
+          "keyCourses": [
+            "微積分",
+            "線性代數",
+            "機率與統計",
+            "數值分析"
+          ],
+          "links": [
+            {
+              "label": "招生資訊網",
+              "url": "https://admissions.nutn.edu.tw/",
+              "kind": "admissions"
+            },
+            {
+              "label": "南大官網",
+              "url": "https://www.nutn.edu.tw/",
+              "kind": "official"
+            },
+            {
+              "label": "南大 IG",
+              "url": "https://www.instagram.com/nutn1899/",
+              "kind": "social"
+            }
+          ],
+          "highlights": [
+            "核心課程：微積分、線性代數",
+            "適合特質：喜歡邏輯推理、享受解題"
+          ]
         },
         {
           "id": "ilt",
           "name": "數位學習科技學系",
           "english": "Department of Information and Learning Technology",
           "degree": "學士班",
-          "tags": ["AI 教育", "互動媒體", "使用者經驗"],
+          "tags": [
+            "AI 教育",
+            "互動媒體",
+            "使用者經驗"
+          ],
           "summary": "結合學習科學、數位內容與資訊科技，設計更直覺、更有溫度的學習體驗，是教育與科技之間最有趣的橋樑。",
-          "careers": ["數位學習設計師", "UX 研究員", "EdTech 產品經理"],
-          "traits": ["喜歡跨域整合", "對設計與科技都有興趣", "重視使用者感受"],
-          "keyCourses": ["學習科技導論", "互動媒體設計", "使用者經驗研究", "AI 與教育應用"]
+          "careers": [
+            "數位學習設計師",
+            "UX 研究員",
+            "EdTech 產品經理"
+          ],
+          "traits": [
+            "喜歡跨域整合",
+            "對設計與科技都有興趣",
+            "重視使用者感受"
+          ],
+          "keyCourses": [
+            "學習科技導論",
+            "互動媒體設計",
+            "使用者經驗研究",
+            "AI 與教育應用"
+          ],
+          "links": [
+            {
+              "label": "招生資訊網",
+              "url": "https://admissions.nutn.edu.tw/",
+              "kind": "admissions"
+            },
+            {
+              "label": "南大官網",
+              "url": "https://www.nutn.edu.tw/",
+              "kind": "official"
+            },
+            {
+              "label": "南大 IG",
+              "url": "https://www.instagram.com/nutn1899/",
+              "kind": "social"
+            },
+            {
+              "label": "系所 IG",
+              "url": "https://www.instagram.com/nutn_ilt/",
+              "kind": "social"
+            }
+          ],
+          "highlights": [
+            "核心課程：學習科技導論、互動媒體設計",
+            "適合特質：喜歡跨域整合、對設計與科技都有興趣"
+          ]
         },
         {
           "id": "material",
           "name": "材料科學系",
           "english": "Department of Materials Science",
           "degree": "學士班",
-          "tags": ["半導體材料", "能源材料", "奈米科技"],
+          "tags": [
+            "半導體材料",
+            "能源材料",
+            "奈米科技"
+          ],
           "summary": "從原子結構到材料應用，探索半導體、能源與生醫材料的可能性，為下一代科技打造關鍵基礎。",
-          "careers": ["半導體製程工程師", "材料研發工程師", "品保工程師"],
-          "traits": ["喜歡實驗與觀察", "對微觀世界好奇", "重視細節"],
-          "keyCourses": ["材料科學導論", "材料熱力學", "固態物理", "材料分析"]
+          "careers": [
+            "半導體製程工程師",
+            "材料研發工程師",
+            "品保工程師"
+          ],
+          "traits": [
+            "喜歡實驗與觀察",
+            "對微觀世界好奇",
+            "重視細節"
+          ],
+          "keyCourses": [
+            "材料科學導論",
+            "材料熱力學",
+            "固態物理",
+            "材料分析"
+          ],
+          "links": [
+            {
+              "label": "招生資訊網",
+              "url": "https://admissions.nutn.edu.tw/",
+              "kind": "admissions"
+            },
+            {
+              "label": "南大官網",
+              "url": "https://www.nutn.edu.tw/",
+              "kind": "official"
+            },
+            {
+              "label": "南大 IG",
+              "url": "https://www.instagram.com/nutn1899/",
+              "kind": "social"
+            }
+          ],
+          "highlights": [
+            "核心課程：材料科學導論、材料熱力學",
+            "適合特質：喜歡實驗與觀察、對微觀世界好奇"
+          ]
         },
         {
           "id": "csie",
           "name": "資訊工程學系",
           "english": "Department of Computer Science and Information Engineering",
           "degree": "學士班",
-          "tags": ["人工智慧", "軟體工程", "資訊安全"],
+          "tags": [
+            "人工智慧",
+            "軟體工程",
+            "資訊安全"
+          ],
           "summary": "從程式設計、資料結構到 AI 與資安，透過專題與實習累積開發實力，把你腦中的點子變成可用的數位產品。",
-          "careers": ["軟體工程師", "AI 工程師", "資安工程師"],
-          "traits": ["熱愛寫程式", "喜歡拆解問題", "持續自學新技術"],
-          "keyCourses": ["程式設計", "資料結構", "演算法", "人工智慧"]
+          "careers": [
+            "軟體工程師",
+            "AI 工程師",
+            "資安工程師"
+          ],
+          "traits": [
+            "熱愛寫程式",
+            "喜歡拆解問題",
+            "持續自學新技術"
+          ],
+          "keyCourses": [
+            "程式設計",
+            "資料結構",
+            "演算法",
+            "人工智慧"
+          ],
+          "links": [
+            {
+              "label": "招生資訊網",
+              "url": "https://admissions.nutn.edu.tw/",
+              "kind": "admissions"
+            },
+            {
+              "label": "南大官網",
+              "url": "https://www.nutn.edu.tw/",
+              "kind": "official"
+            },
+            {
+              "label": "南大 IG",
+              "url": "https://www.instagram.com/nutn1899/",
+              "kind": "social"
+            }
+          ],
+          "highlights": [
+            "核心課程：程式設計、資料結構",
+            "適合特質：熱愛寫程式、喜歡拆解問題"
+          ]
         },
         {
           "id": "smart-manufacturing",
           "name": "智慧製造在職學位學程",
           "english": "Intelligent Manufacturing Program",
           "degree": "學位學程",
-          "tags": ["工業 4.0", "機電整合", "產線自動化"],
+          "tags": [
+            "工業 4.0",
+            "機電整合",
+            "產線自動化"
+          ],
           "summary": "面向產業在職人士的跨域學位學程，聚焦智慧產線、感測與資料驅動製造，把現場經驗升級為系統整合能力。",
-          "careers": ["智慧製造工程師", "自動化產線規劃", "工業數據分析"],
-          "traits": ["重視實務應用", "喜歡優化流程", "具跨域學習動機"],
-          "keyCourses": ["智慧製造概論", "機電整合", "工業物聯網", "製造數據分析"]
+          "careers": [
+            "智慧製造工程師",
+            "自動化產線規劃",
+            "工業數據分析"
+          ],
+          "traits": [
+            "重視實務應用",
+            "喜歡優化流程",
+            "具跨域學習動機"
+          ],
+          "keyCourses": [
+            "智慧製造概論",
+            "機電整合",
+            "工業物聯網",
+            "製造數據分析"
+          ],
+          "links": [
+            {
+              "label": "招生資訊網",
+              "url": "https://admissions.nutn.edu.tw/",
+              "kind": "admissions"
+            },
+            {
+              "label": "南大官網",
+              "url": "https://www.nutn.edu.tw/",
+              "kind": "official"
+            },
+            {
+              "label": "南大 IG",
+              "url": "https://www.instagram.com/nutn1899/",
+              "kind": "social"
+            }
+          ],
+          "highlights": [
+            "核心課程：智慧製造概論、機電整合",
+            "適合特質：重視實務應用、喜歡優化流程"
+          ]
         }
       ],
       "trial": {
@@ -337,19 +1000,34 @@
         "questions": [
           {
             "question": "程式執行結果不如預期，最有效的除錯第一步是？",
-            "options": ["全部重寫", "重現問題並檢查輸入與錯誤訊息", "隨機改參數", "怪電腦"],
+            "options": [
+              "全部重寫",
+              "重現問題並檢查輸入與錯誤訊息",
+              "隨機改參數",
+              "怪電腦"
+            ],
             "answer": 1,
             "explain": "穩定重現問題並閱讀錯誤訊息，是有效除錯的起點。"
           },
           {
             "question": "想讓 AI 模型在新資料上表現更好，應特別注意？",
-            "options": ["只用訓練資料評估", "資料品質與是否過度擬合", "把模型無限加大", "移除所有測試"],
+            "options": [
+              "只用訓練資料評估",
+              "資料品質與是否過度擬合",
+              "把模型無限加大",
+              "移除所有測試"
+            ],
             "answer": 1,
             "explain": "資料品質與泛化能力，比盲目增加模型規模更重要。"
           },
           {
             "question": "團隊開發新功能時，哪個做法最能降低風險？",
-            "options": ["一次上線全部功能", "切分小版本並持續測試", "不做版本控制", "只靠口頭交接"],
+            "options": [
+              "一次上線全部功能",
+              "切分小版本並持續測試",
+              "不做版本控制",
+              "只靠口頭交接"
+            ],
             "answer": 1,
             "explain": "小步迭代、持續測試與版本控制，能降低系統風險。"
           }
@@ -380,33 +1058,147 @@
           "name": "生態暨環境資源學系",
           "english": "Department of Ecology and Environmental Resources",
           "degree": "學士班",
-          "tags": ["濕地生態", "環境教育", "永續管理"],
+          "tags": [
+            "濕地生態",
+            "環境教育",
+            "永續管理"
+          ],
           "summary": "以田野調查與生態監測為核心，學習保育、環境教育與資源管理，成為能連結人與自然的永續行動者。",
-          "careers": ["生態顧問", "環境教育人員", "保育研究助理"],
-          "traits": ["喜歡親近自然", "擅長觀察紀錄", "關心環境議題"],
-          "keyCourses": ["生態學", "環境教育", "濕地生態學", "自然資源管理"]
+          "careers": [
+            "生態顧問",
+            "環境教育人員",
+            "保育研究助理"
+          ],
+          "traits": [
+            "喜歡親近自然",
+            "擅長觀察紀錄",
+            "關心環境議題"
+          ],
+          "keyCourses": [
+            "生態學",
+            "環境教育",
+            "濕地生態學",
+            "自然資源管理"
+          ],
+          "links": [
+            {
+              "label": "招生資訊網",
+              "url": "https://admissions.nutn.edu.tw/",
+              "kind": "admissions"
+            },
+            {
+              "label": "南大官網",
+              "url": "https://www.nutn.edu.tw/",
+              "kind": "official"
+            },
+            {
+              "label": "南大 IG",
+              "url": "https://www.instagram.com/nutn1899/",
+              "kind": "social"
+            }
+          ],
+          "highlights": [
+            "核心課程：生態學、環境教育",
+            "適合特質：喜歡親近自然、擅長觀察紀錄"
+          ]
         },
         {
           "id": "biotech",
           "name": "生物科技學系",
           "english": "Department of Biotechnology",
           "degree": "學士班",
-          "tags": ["分子生物", "生醫科技", "生物製程"],
+          "tags": [
+            "分子生物",
+            "生醫科技",
+            "生物製程"
+          ],
           "summary": "從分子生物、細胞培養到生物製程，探索生命科學在醫療、農業與永續產業中的應用。",
-          "careers": ["生技研發人員", "臨床研究專員", "生產品質管理"],
-          "traits": ["喜歡做實驗", "對生命科學好奇", "耐心細心"],
-          "keyCourses": ["分子生物學", "生物化學", "微生物學", "生物製程"]
+          "careers": [
+            "生技研發人員",
+            "臨床研究專員",
+            "生產品質管理"
+          ],
+          "traits": [
+            "喜歡做實驗",
+            "對生命科學好奇",
+            "耐心細心"
+          ],
+          "keyCourses": [
+            "分子生物學",
+            "生物化學",
+            "微生物學",
+            "生物製程"
+          ],
+          "links": [
+            {
+              "label": "招生資訊網",
+              "url": "https://admissions.nutn.edu.tw/",
+              "kind": "admissions"
+            },
+            {
+              "label": "南大官網",
+              "url": "https://www.nutn.edu.tw/",
+              "kind": "official"
+            },
+            {
+              "label": "南大 IG",
+              "url": "https://www.instagram.com/nutn1899/",
+              "kind": "social"
+            }
+          ],
+          "highlights": [
+            "核心課程：分子生物學、生物化學",
+            "適合特質：喜歡做實驗、對生命科學好奇"
+          ]
         },
         {
           "id": "green-energy",
           "name": "綠色能源科技學系",
           "english": "Department of Green Energy Technology",
           "degree": "學士班",
-          "tags": ["太陽能", "儲能技術", "淨零轉型"],
+          "tags": [
+            "太陽能",
+            "儲能技術",
+            "淨零轉型"
+          ],
           "summary": "全台少見以綠能為核心的科系，從太陽能、儲能到能源管理，培育能推動淨零轉型的工程與管理人才。",
-          "careers": ["綠能工程師", "能源管理師", "永續顧問"],
-          "traits": ["關心氣候變遷", "喜歡跨域工程", "想解決真實問題"],
-          "keyCourses": ["再生能源概論", "太陽能工程", "儲能技術", "碳管理"]
+          "careers": [
+            "綠能工程師",
+            "能源管理師",
+            "永續顧問"
+          ],
+          "traits": [
+            "關心氣候變遷",
+            "喜歡跨域工程",
+            "想解決真實問題"
+          ],
+          "keyCourses": [
+            "再生能源概論",
+            "太陽能工程",
+            "儲能技術",
+            "碳管理"
+          ],
+          "links": [
+            {
+              "label": "招生資訊網",
+              "url": "https://admissions.nutn.edu.tw/",
+              "kind": "admissions"
+            },
+            {
+              "label": "南大官網",
+              "url": "https://www.nutn.edu.tw/",
+              "kind": "official"
+            },
+            {
+              "label": "南大 IG",
+              "url": "https://www.instagram.com/nutn1899/",
+              "kind": "social"
+            }
+          ],
+          "highlights": [
+            "核心課程：再生能源概論、太陽能工程",
+            "適合特質：關心氣候變遷、喜歡跨域工程"
+          ]
         }
       ],
       "trial": {
@@ -415,19 +1207,34 @@
         "questions": [
           {
             "question": "進行濕地生態調查時，哪個做法最專業？",
-            "options": ["大聲播放音樂吸引鳥類", "保持距離並記錄時間、數量與環境", "任意捕捉標本", "留下食物餵食"],
+            "options": [
+              "大聲播放音樂吸引鳥類",
+              "保持距離並記錄時間、數量與環境",
+              "任意捕捉標本",
+              "留下食物餵食"
+            ],
             "answer": 1,
             "explain": "降低干擾並完整記錄，是負責任的公民科學與生態調查方式。"
           },
           {
             "question": "校園想降低碳排，哪一項屬於「能源轉型」？",
-            "options": ["增加一次性餐具", "裝設太陽能板並改善用電效率", "延長冷氣開放時間", "多辦紙本活動"],
+            "options": [
+              "增加一次性餐具",
+              "裝設太陽能板並改善用電效率",
+              "延長冷氣開放時間",
+              "多辦紙本活動"
+            ],
             "answer": 1,
             "explain": "再生能源與能效改善是能源轉型的核心策略。"
           },
           {
             "question": "生物科技實驗中，最重要的安全原則是？",
-            "options": ["憑感覺操作", "遵守標準流程與廢棄物規範", "把樣本帶回家", "省略滅菌"],
+            "options": [
+              "憑感覺操作",
+              "遵守標準流程與廢棄物規範",
+              "把樣本帶回家",
+              "省略滅菌"
+            ],
             "answer": 1,
             "explain": "標準作業流程與生物安全規範能保護操作者與環境。"
           }
@@ -458,33 +1265,147 @@
           "name": "音樂學系",
           "english": "Department of Music",
           "degree": "學士班",
-          "tags": ["演奏", "音樂創作", "音樂教育"],
+          "tags": [
+            "演奏",
+            "音樂創作",
+            "音樂教育"
+          ],
           "summary": "透過主修樂器、室內樂、音樂理論與教學實務，培養兼具演奏實力、創作視野與藝術教育能力的音樂人。",
-          "careers": ["演奏家", "音樂教師", "藝術行政"],
-          "traits": ["熱愛音樂", "自律練習", "享受舞台"],
-          "keyCourses": ["主修樂器", "音樂理論", "室內樂", "音樂教學法"]
+          "careers": [
+            "演奏家",
+            "音樂教師",
+            "藝術行政"
+          ],
+          "traits": [
+            "熱愛音樂",
+            "自律練習",
+            "享受舞台"
+          ],
+          "keyCourses": [
+            "主修樂器",
+            "音樂理論",
+            "室內樂",
+            "音樂教學法"
+          ],
+          "links": [
+            {
+              "label": "招生資訊網",
+              "url": "https://admissions.nutn.edu.tw/",
+              "kind": "admissions"
+            },
+            {
+              "label": "南大官網",
+              "url": "https://www.nutn.edu.tw/",
+              "kind": "official"
+            },
+            {
+              "label": "南大 IG",
+              "url": "https://www.instagram.com/nutn1899/",
+              "kind": "social"
+            }
+          ],
+          "highlights": [
+            "核心課程：主修樂器、音樂理論",
+            "適合特質：熱愛音樂、自律練習"
+          ]
         },
         {
           "id": "visual",
           "name": "視覺藝術與設計學系",
           "english": "Department of Visual Arts and Design",
           "degree": "學士班",
-          "tags": ["視覺傳達", "數位創作", "展覽企劃"],
+          "tags": [
+            "視覺傳達",
+            "數位創作",
+            "展覽企劃"
+          ],
           "summary": "從素描、繪畫到視覺設計與數位媒體，培養能獨立創作、也能與社會溝通的視覺藝術與設計人才。",
-          "careers": ["視覺設計師", "插畫家", "展覽企劃"],
-          "traits": ["富有創意", "喜歡觀察視覺細節", "樂於實驗媒材"],
-          "keyCourses": ["素描與繪畫", "視覺設計", "數位媒體創作", "藝術史"]
+          "careers": [
+            "視覺設計師",
+            "插畫家",
+            "展覽企劃"
+          ],
+          "traits": [
+            "富有創意",
+            "喜歡觀察視覺細節",
+            "樂於實驗媒材"
+          ],
+          "keyCourses": [
+            "素描與繪畫",
+            "視覺設計",
+            "數位媒體創作",
+            "藝術史"
+          ],
+          "links": [
+            {
+              "label": "招生資訊網",
+              "url": "https://admissions.nutn.edu.tw/",
+              "kind": "admissions"
+            },
+            {
+              "label": "南大官網",
+              "url": "https://www.nutn.edu.tw/",
+              "kind": "official"
+            },
+            {
+              "label": "南大 IG",
+              "url": "https://www.instagram.com/nutn1899/",
+              "kind": "social"
+            }
+          ],
+          "highlights": [
+            "核心課程：素描與繪畫、視覺設計",
+            "適合特質：富有創意、喜歡觀察視覺細節"
+          ]
         },
         {
           "id": "drama",
           "name": "戲劇創作與應用學系",
           "english": "Department of Drama Creation and Application",
           "degree": "學士班",
-          "tags": ["表演藝術", "編導創作", "應用戲劇"],
+          "tags": [
+            "表演藝術",
+            "編導創作",
+            "應用戲劇"
+          ],
           "summary": "從表演、編導、劇場技術到戲劇教育，探索戲劇如何說故事、回應社會，並走進社區與教室。",
-          "careers": ["劇場工作者", "影視表演", "戲劇教育教師"],
-          "traits": ["喜歡表演", "善於表達情感", "享受團隊創作"],
-          "keyCourses": ["表演基礎", "導演與編劇", "劇場技術", "應用戲劇"]
+          "careers": [
+            "劇場工作者",
+            "影視表演",
+            "戲劇教育教師"
+          ],
+          "traits": [
+            "喜歡表演",
+            "善於表達情感",
+            "享受團隊創作"
+          ],
+          "keyCourses": [
+            "表演基礎",
+            "導演與編劇",
+            "劇場技術",
+            "應用戲劇"
+          ],
+          "links": [
+            {
+              "label": "招生資訊網",
+              "url": "https://admissions.nutn.edu.tw/",
+              "kind": "admissions"
+            },
+            {
+              "label": "南大官網",
+              "url": "https://www.nutn.edu.tw/",
+              "kind": "official"
+            },
+            {
+              "label": "南大 IG",
+              "url": "https://www.instagram.com/nutn1899/",
+              "kind": "social"
+            }
+          ],
+          "highlights": [
+            "核心課程：表演基礎、導演與編劇",
+            "適合特質：喜歡表演、善於表達情感"
+          ]
         }
       ],
       "trial": {
@@ -493,19 +1414,34 @@
         "questions": [
           {
             "question": "排練時發現同伴一直忘詞，最好的協助方式是？",
-            "options": ["當眾嘲笑", "一起找出記憶點並給予支持", "直接換角", "假裝沒看到"],
+            "options": [
+              "當眾嘲笑",
+              "一起找出記憶點並給予支持",
+              "直接換角",
+              "假裝沒看到"
+            ],
             "answer": 1,
             "explain": "排練是共同創作的過程，支持與具體回饋能讓團隊一起變好。"
           },
           {
             "question": "策劃一場校園展覽，最先要釐清的是？",
-            "options": ["海報用什麼字體", "展覽主題、觀眾與想傳達的訊息", "便當口味", "燈光品牌"],
+            "options": [
+              "海報用什麼字體",
+              "展覽主題、觀眾與想傳達的訊息",
+              "便當口味",
+              "燈光品牌"
+            ],
             "answer": 1,
             "explain": "先確立主題與觀眾，再發展形式與視覺，展覽才會有清楚的核心。"
           },
           {
             "question": "哪一項最能體現「應用戲劇」的精神？",
-            "options": ["只在大型劇院演出", "用戲劇方法邀請社群討論真實議題", "禁止觀眾參與", "只追求華麗布景"],
+            "options": [
+              "只在大型劇院演出",
+              "用戲劇方法邀請社群討論真實議題",
+              "禁止觀眾參與",
+              "只追求華麗布景"
+            ],
             "answer": 1,
             "explain": "應用戲劇強調透過戲劇促進參與、對話與社會連結。"
           }

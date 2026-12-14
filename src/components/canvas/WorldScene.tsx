@@ -19,6 +19,7 @@ import {
 import Player from "./Player";
 import { LandmarkMarkers, NpcZone } from "./NpcZone";
 import RemotePlayers from "./RemotePlayers";
+import Collectibles from "./Collectibles";
 
 const CAMERA_OFFSET = new THREE.Vector3(17, 23.5, 19);
 
@@ -172,6 +173,7 @@ export default function WorldScene() {
           <ZoneDecorations />
           <NpcZone />
           <LandmarkMarkers />
+          <Collectibles />
           <RemotePlayers />
           <Player />
           <Preload all />
