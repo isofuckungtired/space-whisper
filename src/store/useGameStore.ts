@@ -59,7 +59,6 @@ interface GameState {
   startTrial: (collegeId: CollegeId) => void;
   say: (message: string) => void;
   toggleFavorite: (departmentId: string) => void;
-  isFavorite: (departmentId: string) => boolean;
   awardBadge: (collegeId: CollegeId) => void;
   collectStamp: (landmarkId: string) => void;
   collectItem: (itemId: string) => void;
@@ -184,6 +183,7 @@ export const useGameStore = create<GameState>()(
           activeCollegeId: collegeId,
         }),
 
+
       say: (message) => {
         set({ quickChat: message });
         window.setTimeout(() => {
@@ -207,7 +207,6 @@ export const useGameStore = create<GameState>()(
         });
       },
 
-      isFavorite: (departmentId) => get().favorites.includes(departmentId),
 
       awardBadge: (collegeId) => {
         if (get().badges.includes(collegeId)) return;

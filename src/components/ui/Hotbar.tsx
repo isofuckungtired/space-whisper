@@ -133,6 +133,3 @@ export function MobileMapButton() {
   );
 }
 
-export function SocialToastIcon() {
-  return <MessageCircle size={14} />;
-}

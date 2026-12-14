@@ -189,15 +189,6 @@ export const NPC_POSITIONS: Record<string, [number, number]> = {
   arts: [8.4, -11.3],
 };
 
-export const DEPT_ACCEPTANCE_HINTS = [
-  "個人申請",
-  "繁星推薦",
-  "分發入學",
-  "特殊選才",
-  "運動績優",
-  "四技二專",
-];
-
 export interface SceneCollider {
   x: number;
   z: number;
