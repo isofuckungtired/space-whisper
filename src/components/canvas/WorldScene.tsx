@@ -137,17 +137,41 @@ function CameraRig() {
   return null;
 }
 
+function PerfGuard({ enabled, onDegrade }: { enabled: boolean; onDegrade: () => void }) {
+  const t = useRef({ frames: 0, time: 0, bad: 0, done: false });
+  useFrame((_, delta) => {
+    if (!enabled || t.current.done) return;
+    t.current.frames += 1;
+    t.current.time += delta;
+    if (t.current.time >= 2.5) {
+      const fps = t.current.frames / t.current.time;
+      if (fps < 28) t.current.bad += 1;
+      else t.current.bad = 0;
+      t.current.frames = 0;
+      t.current.time = 0;
+      if (t.current.bad >= 2) {
+        t.current.done = true;
+        onDegrade();
+      }
+    }
+  });
+  return null;
+}
+
 export default function WorldScene() {
   const quality = useSceneQuality();
-  const compact = quality.lowSpec;
+  const [degraded, setDegraded] = useState(false);
+  const compact = quality.lowSpec || degraded;
+  const dpr = degraded ? Math.min(quality.dpr, 0.75) : quality.dpr;
 
   return (
     <Canvas
-      shadows={quality.shadows ? "percentage" : false}
+      shadows={false}
       orthographic
-      dpr={quality.dpr}
+      dpr={dpr}
       camera={{ position: [17, 23.5, 19], zoom: 30, near: 0.1, far: 220 }}
-      gl={{ antialias: !compact, alpha: false, stencil: false, powerPreference: "high-performance" }}
+      gl={{ antialias: false, alpha: false, stencil: false, depth: true, powerPreference: "high-performance" }}
+      performance={{ min: 0.5 }}
       fallback={
         <div className="loading-canvas">
           <div className="loading-island">
@@ -169,16 +193,7 @@ export default function WorldScene() {
       <directionalLight
         position={[19, 30, 15]}
         intensity={1.75}
-        castShadow={quality.shadows}
-        shadow-mapSize-width={quality.shadowSize}
-        shadow-mapSize-height={quality.shadowSize}
-        shadow-camera-left={-32}
-        shadow-camera-right={32}
-        shadow-camera-top={32}
-        shadow-camera-bottom={-32}
-        shadow-camera-near={1}
-        shadow-camera-far={90}
-        shadow-bias={-0.0006}
+        castShadow={false}
       />
 
       <Suspense fallback={null}>
@@ -188,18 +203,19 @@ export default function WorldScene() {
         <ZonePads />
         <CentralPlaza />
         <Buildings />
-        {!compact ? <Vegetation /> : null}
-        {!compact ? <Props /> : null}
+        <Vegetation compact={compact} />
+        <Props compact={compact} />
         <ZoneDecorations />
         <NpcZone compact={compact} />
         <LandmarkMarkers compact={compact} />
-        {!compact ? <Collectibles compact={compact} /> : null}
-        {!compact ? <RemotePlayers compact={compact} /> : null}
+        <Collectibles compact={compact} />
+        <RemotePlayers compact={compact} />
         <Player />
         <Preload all />
       </Suspense>
 
       <CameraRig />
+      <PerfGuard enabled={!quality.lowSpec && !degraded} onDegrade={() => setDegraded(true)} />
     </Canvas>
   );
 }

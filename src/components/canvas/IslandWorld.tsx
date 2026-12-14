@@ -633,17 +633,20 @@ function MainGate({ position }: { position: [number, number, number] }) {
   );
 }
 
-export function Vegetation() {
+export function Vegetation({ compact = false }: { compact?: boolean }) {
+  const trees = compact ? TREE_SPOTS.filter((_, i) => i % 2 === 0 || i < 10) : TREE_SPOTS;
+  const flowers = compact ? FLOWER_SPOTS.filter((_, i) => i % 2 === 0) : FLOWER_SPOTS;
+  const tuftCount = compact ? 14 : 36;
   return (
     <group>
-      {TREE_SPOTS.map(([x, z, scale, foliage], index) => (
+      {trees.map(([x, z, scale, foliage], index) => (
         <Tree key={`tree-${index}`} position={[x, 0, z]} scale={scale} foliage={foliage} />
       ))}
-      {FLOWER_SPOTS.map(([x, z, color], index) => (
+      {flowers.map(([x, z, color], index) => (
         <FlowerPatch key={`flower-${index}`} position={[x, 0, z]} color={color} index={index} />
       ))}
-      {Array.from({ length: 36 }).map((_, index) => {
-        const angle = (index / 36) * Math.PI * 2;
+      {Array.from({ length: tuftCount }).map((_, index) => {
+        const angle = (index / tuftCount) * Math.PI * 2;
         const radius = 8 + ((index * 7.3) % 13);
         return (
           <mesh
@@ -703,7 +706,7 @@ function FlowerPatch({
   );
 }
 
-export function Props() {
+export function Props({ compact = false }: { compact?: boolean }) {
   return (
     <group>
       {[
@@ -752,14 +755,14 @@ export function Props() {
         ))}
       </group>
 
-      <Clouds />
+      <Clouds animated={!compact} />
       <Sailboat position={[-29, -1.0, 9]} />
       <Sailboat position={[27, -1.0, -13]} scale={0.8} />
     </group>
   );
 }
 
-function Clouds() {
+function Clouds({ animated = true }: { animated?: boolean }) {
   const groupRef = useRef<THREE.Group>(null);
   useFrame(({ clock }) => {
     if (groupRef.current) {
