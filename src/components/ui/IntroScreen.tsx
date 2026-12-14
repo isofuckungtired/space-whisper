@@ -1,8 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { ArrowRight, Compass, GraduationCap, Map, Sparkles, Wifi } from "lucide-react";
+import { useEffect, useState } from "react";
+import { ArrowRight, Compass, GraduationCap, LogIn, Map, Sparkles, UserPlus, Wifi } from "lucide-react";
 import type { IdentityTag } from "@/lib/types";
+import { getSession, loginAccount, registerAccount } from "@/lib/auth";
 import { useGameStore } from "@/store/useGameStore";
 import { AvatarPreview } from "./AvatarPreview";
 
@@ -25,11 +26,50 @@ export default function IntroScreen() {
   const profile = useGameStore((state) => state.profile);
   const updateProfile = useGameStore((state) => state.updateProfile);
   const enterIsland = useGameStore((state) => state.enterIsland);
+  const setUser = useGameStore((state) => state.setUser);
+  const [mode, setMode] = useState<"login" | "register">("login");
+  const [username, setUsername] = useState("");
+  const [password, setPassword] = useState("");
   const [name, setName] = useState(profile.name);
+  const [error, setError] = useState<string | null>(null);
+  const [busy, setBusy] = useState(false);
 
-  const start = () => {
-    updateProfile({ name: name.trim() || "南大島的新朋友" });
-    enterIsland();
+  useEffect(() => {
+    const session = getSession();
+    if (session) {
+      setUsername(session);
+      setName((prev) => (prev && prev !== "南大島的新朋友" ? prev : session));
+    }
+  }, []);
+
+  const submit = async () => {
+    setError(null);
+    setBusy(true);
+    try {
+      if (mode === "register") {
+        const res = await registerAccount(username, password);
+        if (!res.ok) {
+          setError(res.error);
+          return;
+        }
+        const finalName = name.trim() || username.trim() || "南大島的新朋友";
+        updateProfile({ name: finalName });
+        setUser(username.trim());
+        enterIsland();
+      } else {
+        const res = await loginAccount(username, password);
+        if (!res.ok) {
+          setError(res.error);
+          return;
+        }
+        const finalName = name.trim() || res.username || "南大島的新朋友";
+        updateProfile({ name: finalName });
+        setUser(res.username);
+        enterIsland();
+      }
+    } finally {
+      setBusy(false);
+    }
   };
 
   return (
@@ -77,43 +117,74 @@ export default function IntroScreen() {
               <div className="font-display text-[11px] font-bold tracking-[0.16em] opacity-40">
                 ISLAND PASSPORT
               </div>
-              <div className="mt-1 text-[19px] font-black leading-none">島民通行證</div>
+              <div className="mt-1 text-[19px] font-black leading-none">登入你的島民身分</div>
+              <p className="mt-1.5 text-[12px] leading-relaxed opacity-55">
+                先註冊或登入，才能進入南大島開始探索。
+              </p>
             </div>
-            <span className="rounded-full bg-[#173b34] px-2.5 py-1 font-display text-[10px] font-bold tracking-[0.12em] text-[#fff8ea]">
-              DEMO ACCESS
-            </span>
+            <AvatarPreview profile={{ ...profile, name: name || profile.name }} size="large" />
           </div>
 
-          <div className="my-5 flex items-center gap-4">
-            <AvatarPreview profile={{ ...profile, name }} size="large" />
-            <div className="min-w-0 flex-1">
-              <label
-                htmlFor="island-name"
-                className="font-display text-[11px] font-bold tracking-[0.1em] opacity-40"
-              >
-                YOUR ISLAND NAME
-              </label>
+          <div className="mt-4 grid grid-cols-2 gap-2 rounded-2xl bg-[#173b34]/[0.05] p-1.5">
+            <button
+              type="button"
+              className={`rounded-xl px-3 py-2 text-[12px] font-bold transition ${mode === "login" ? "bg-[#173b34] text-[#fff8ea]" : "text-[#173b34]/70 hover:bg-white/60"}`}
+              onClick={() => { setMode("login"); setError(null); }}
+            >
+              <span className="inline-flex items-center gap-1.5"><LogIn size={13} />登入</span>
+            </button>
+            <button
+              type="button"
+              className={`rounded-xl px-3 py-2 text-[12px] font-bold transition ${mode === "register" ? "bg-[#173b34] text-[#fff8ea]" : "text-[#173b34]/70 hover:bg-white/60"}`}
+              onClick={() => { setMode("register"); setError(null); }}
+            >
+              <span className="inline-flex items-center gap-1.5"><UserPlus size={13} />註冊</span>
+            </button>
+          </div>
+
+          <div className="mt-4 space-y-3">
+            <div>
+              <label className="eyebrow" htmlFor="auth-username">帳號</label>
+              <input
+                id="auth-username"
+                className="mt-2 w-full rounded-xl border border-[#173b34]/12 bg-white/55 px-4 py-3 text-[14px] font-bold outline-none transition focus:border-[#F2785C]"
+                value={username}
+                onChange={(event) => setUsername(event.target.value)}
+                placeholder="例如：nutn2026"
+                maxLength={20}
+                autoComplete="username"
+              />
+            </div>
+            <div>
+              <label className="eyebrow" htmlFor="auth-password">密碼</label>
+              <input
+                id="auth-password"
+                type="password"
+                className="mt-2 w-full rounded-xl border border-[#173b34]/12 bg-white/55 px-4 py-3 text-[14px] font-bold outline-none transition focus:border-[#F2785C]"
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                placeholder={mode === "register" ? "至少 4 碼" : "輸入密碼"}
+                maxLength={40}
+                autoComplete={mode === "register" ? "new-password" : "current-password"}
+                onKeyDown={(e) => { if (e.key === "Enter") void submit(); }}
+              />
+            </div>
+            <div>
+              <label className="eyebrow" htmlFor="island-name">島民暱稱</label>
               <input
                 id="island-name"
-                className="passport-input mt-1"
+                className="mt-2 w-full rounded-xl border border-[#173b34]/12 bg-white/55 px-4 py-3 text-[14px] font-bold outline-none transition focus:border-[#F2785C]"
                 value={name}
-                maxLength={14}
                 onChange={(event) => setName(event.target.value)}
-                placeholder="取一個島民名字"
-                autoComplete="off"
+                placeholder="你想在島上被怎麼稱呼？"
+                maxLength={14}
               />
-              <div className="mt-2 flex items-center gap-1.5 text-[11px] font-medium opacity-45">
-                <span className="h-1.5 w-1.5 rounded-full bg-[#4FA477]" />
-                訪客模式 · 進度儲存在你的裝置
-              </div>
             </div>
           </div>
 
-          <div>
-            <div className="font-display text-[11px] font-bold tracking-[0.1em] opacity-40">
-              CHOOSE YOUR TAG
-            </div>
-            <div className="mt-2 flex flex-wrap gap-1.5">
+          <div className="mt-5">
+            <div className="eyebrow mb-2">你的身份</div>
+            <div className="flex flex-wrap gap-2">
               {TAGS.map((tag) => (
                 <button
                   key={tag}
@@ -127,30 +198,14 @@ export default function IntroScreen() {
             </div>
           </div>
 
-          <div className="mt-5 space-y-2.5 border-t border-dashed border-[#173b34]/12 pt-4 text-[12px]">
-            <div className="passport-row !border-0 !py-0">
-              <span className="passport-label">今日島況</span>
-              <span className="flex items-center gap-1.5 font-bold">
-                <span className="status-dot" />
-                晴時多雲 · 適合探索
-              </span>
-            </div>
-            <div className="passport-row !border-0 !py-0">
-              <span className="passport-label">推薦起點</span>
-              <span className="font-bold">紅樓中央廣場 · 教育學院</span>
-            </div>
-          </div>
+          {error ? <div className="mt-4 rounded-xl bg-[#F2785C]/10 px-3 py-2 text-[12px] font-semibold text-[#B24A36]">{error}</div> : null}
 
-          <button
-            type="button"
-            onClick={start}
-            className="btn-primary mt-5 w-full !min-h-[50px] !rounded-2xl !bg-[#173b34] !text-[13px]"
-          >
-            開始島嶼冒險
+          <button type="button" className="btn-primary mt-5 w-full" onClick={() => void submit()} disabled={busy}>
+            {busy ? "處理中..." : mode === "register" ? "註冊並開始冒險" : "登入並開始冒險"}
             <ArrowRight size={16} />
           </button>
-          <p className="mt-2.5 text-center text-[11px] leading-relaxed opacity-40">
-            使用 WASD／方向鍵移動，靠近系館按 E 互動
+          <p className="mt-3 text-center text-[11px] leading-relaxed opacity-40">
+            {mode === "register" ? "註冊資料儲存在本機瀏覽器（示範版，未接後端）。" : "還沒有帳號？切換到「註冊」建立一個。"}
           </p>
         </aside>
       </div>

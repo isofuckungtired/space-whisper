@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { MapPin, UserRound } from "lucide-react";
+import { LogOut, MapPin, UserRound } from "lucide-react";
 import { ZONE_BY_ID } from "@/data/world";
 import { useGameStore } from "@/store/useGameStore";
 import { AvatarPreview } from "./AvatarPreview";
@@ -10,6 +10,8 @@ export default function TopBar() {
   const zone = useGameStore((state) => state.zone);
   const profile = useGameStore((state) => state.profile);
   const openPanel = useGameStore((state) => state.openPanel);
+  const user = useGameStore((state) => state.user);
+  const logout = useGameStore((state) => state.logout);
   const [online, setOnline] = useState(128);
 
   useEffect(() => {
@@ -74,7 +76,7 @@ export default function TopBar() {
           <AvatarPreview profile={profile} />
           <span className="avatar-chip-name pr-1 text-left">
             <span className="block text-[10px] font-medium leading-none opacity-50">
-              {profile.tag}
+              {user ? `@${user}` : profile.tag}
             </span>
             <span className="mt-1 block max-w-[90px] truncate text-[12px] font-extrabold leading-none">
               {profile.name}
@@ -82,6 +84,11 @@ export default function TopBar() {
           </span>
           <UserRound size={13} className="opacity-45" />
         </button>
+        {user ? (
+          <button type="button" className="glass grid h-10 w-10 place-items-center rounded-full text-[#173b34]/70 hover:text-[#173b34]" onClick={logout} aria-label="登出" title="登出">
+            <LogOut size={15} />
+          </button>
+        ) : null}
       </div>
     </header>
   );
