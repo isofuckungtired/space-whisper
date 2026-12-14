@@ -12,6 +12,8 @@ export default function TopBar() {
   const openPanel = useGameStore((state) => state.openPanel);
   const user = useGameStore((state) => state.user);
   const logout = useGameStore((state) => state.logout);
+  const liteMode = useGameStore((state) => state.liteMode);
+  const setLiteMode = useGameStore((state) => state.setLiteMode);
   const [online, setOnline] = useState(128);
 
   useEffect(() => {
@@ -62,6 +64,9 @@ export default function TopBar() {
       </div>
 
       <div className="flex items-center gap-2.5">
+        <button type="button" className="glass hidden items-center gap-2 rounded-full px-3.5 py-2.5 text-[12px] font-semibold sm:flex" onClick={() => setLiteMode(!liteMode)} title="3D 卡住時可切換輕量模式">
+          {liteMode ? "輕量模式" : "3D 模式"}
+        </button>
         <div className="glass hidden items-center gap-2 rounded-full px-3.5 py-2.5 sm:flex">
           <span className="status-dot" />
           <span className="font-display text-[12px] font-bold tabular-nums">{online}</span>

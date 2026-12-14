@@ -25,6 +25,7 @@ export interface Toast {
 interface GameState {
   hasEntered: boolean;
   user: string | null;
+  liteMode: boolean;
   profile: AvatarProfile;
   position: [number, number];
   zone: ZoneId;
@@ -48,6 +49,7 @@ interface GameState {
   enterIsland: () => void;
   leaveIsland: () => void;
   setUser: (user: string | null) => void;
+  setLiteMode: (v: boolean) => void;
   logout: () => void;
   setPosition: (position: [number, number], zone: ZoneId) => void;
   setZone: (zone: ZoneId) => void;
@@ -77,6 +79,7 @@ export const useGameStore = create<GameState>()(
     (set, get) => ({
       hasEntered: false,
       user: null,
+      liteMode: false,
       profile: {
         name: "無名島民",
         tag: "準大一新生",
@@ -117,6 +120,7 @@ export const useGameStore = create<GameState>()(
         }),
 
       setUser: (user) => set({ user }),
+      setLiteMode: (liteMode) => set({ liteMode }),
       logout: () => {
         if (typeof window !== 'undefined') localStorage.removeItem('nutn-island-session-v1');
         set({ user: null, hasEntered: false, activePanel: null, activeCollegeId: null, activeLandmarkId: null, trialCollegeId: null, nearInteraction: null });
@@ -284,6 +288,7 @@ export const useGameStore = create<GameState>()(
         cameraZoom: state.cameraZoom,
         collectedItems: state.collectedItems,
         hasSeenGuide: state.hasSeenGuide,
+        liteMode: state.liteMode,
       }),
     },
   ),

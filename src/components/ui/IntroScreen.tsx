@@ -27,6 +27,8 @@ export default function IntroScreen() {
   const updateProfile = useGameStore((state) => state.updateProfile);
   const enterIsland = useGameStore((state) => state.enterIsland);
   const setUser = useGameStore((state) => state.setUser);
+  const liteMode = useGameStore((state) => state.liteMode);
+  const setLiteMode = useGameStore((state) => state.setLiteMode);
   const [mode, setMode] = useState<"login" | "register">("login");
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
@@ -204,7 +206,10 @@ export default function IntroScreen() {
             {busy ? "處理中..." : mode === "register" ? "註冊並開始冒險" : "登入並開始冒險"}
             <ArrowRight size={16} />
           </button>
-          <p className="mt-3 text-center text-[11px] leading-relaxed opacity-40">
+          <button type="button" className="mt-3 w-full text-center text-[11px] font-semibold text-[#173b34]/55 underline underline-offset-2" onClick={() => setLiteMode(!liteMode)}>
+            {liteMode ? "已選輕量模式（不載入 3D）" : "電腦卡住？先切換輕量模式（不載入 3D）"}
+          </button>
+          <p className="mt-2 text-center text-[11px] leading-relaxed opacity-40">
             {mode === "register" ? "註冊資料儲存在本機瀏覽器（示範版，未接後端）。" : "還沒有帳號？切換到「註冊」建立一個。"}
           </p>
         </aside>

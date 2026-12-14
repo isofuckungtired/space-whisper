@@ -91,8 +91,16 @@ function syncUrl(state: {
 
 export default function IslandApp() {
   const hasEntered = useGameStore((state) => state.hasEntered);
+  const liteMode = useGameStore((state) => state.liteMode);
+  const setLiteMode = useGameStore((state) => state.setLiteMode);
 
   // Deep-link: /?dept=csie or /?college=cs or /?zone=zone4&panel=map
+  useEffect(() => {
+    const p = new URLSearchParams(window.location.search);
+    if (p.get('lite') === '1') useGameStore.getState().setLiteMode(true);
+    if (p.get('lite') === '0') useGameStore.getState().setLiteMode(false);
+  }, [setLiteMode]);
+
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
     const dept = params.get("dept");
@@ -237,7 +245,7 @@ export default function IslandApp() {
   return (
     <main className="app-shell">
       <div className="world-layer" aria-hidden="true">
-        {hasEntered ? <WorldScene /> : <div className="loading-canvas"><div className="loading-island"><span className="pulse-ring" /><span>準備進入南大島…</span></div></div>}
+        {hasEntered ? (liteMode ? <div className="loading-canvas lite-map-bg"><div className="lite-map-card glass"><div className="text-[20px] font-black text-[#173b34]">南大島輕量模式</div><div className="mt-2 text-[13px] opacity-65">已停用 3D 場景以確保流暢。你仍可使用右上/下方選單、地圖、AI 學長姐、系所圖鑑與任務。</div><button type="button" className="btn-primary mt-4 !min-h-10" onClick={() => setLiteMode(false)}>嘗試開啟 3D</button></div></div> : <WorldScene />) : <div className="loading-canvas"><div className="loading-island"><span className="pulse-ring" /><span>準備進入南大島…</span></div></div>}
       </div>
       <div className="world-vignette" aria-hidden="true" />
       <div className="world-grain" aria-hidden="true" />
