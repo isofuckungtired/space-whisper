@@ -32,14 +32,17 @@ interface SceneQuality {
 
 function detectQuality(): SceneQuality {
   if (typeof window === "undefined") {
-    return { lowSpec: false, dpr: 1, shadows: true, shadowSize: 1024 };
+    return { lowSpec: false, dpr: 1, shadows: false, shadowSize: 512 };
   }
 
+  const params = new URLSearchParams(window.location.search);
+  const force = params.get("quality");
   const mobile = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 860;
   const cores = typeof navigator.hardwareConcurrency === "number" ? navigator.hardwareConcurrency : 8;
   const memory = typeof (navigator as Navigator & { deviceMemory?: number }).deviceMemory === "number"
     ? (navigator as Navigator & { deviceMemory?: number }).deviceMemory!
     : 8;
+  const isEdge = /Edg\//.test(navigator.userAgent);
 
   let softwareRenderer = false;
   try {
@@ -53,10 +56,10 @@ function detectQuality(): SceneQuality {
     // ignore: detection is best-effort
   }
 
-  const lowSpec = mobile || cores <= 6 || memory <= 8 || softwareRenderer;
+  const lowSpec = force === "low" ? true : force === "high" ? false : (mobile || isEdge || cores <= 6 || memory <= 8 || softwareRenderer);
   return {
     lowSpec,
-    dpr: lowSpec ? 0.85 : 1,
+    dpr: lowSpec ? 0.75 : 1,
     shadows: false,
     shadowSize: 512,
   };
@@ -185,13 +188,13 @@ export default function WorldScene() {
         <ZonePads />
         <CentralPlaza />
         <Buildings />
-        <Vegetation />
-        <Props />
+        {!compact ? <Vegetation /> : null}
+        {!compact ? <Props /> : null}
         <ZoneDecorations />
         <NpcZone compact={compact} />
         <LandmarkMarkers compact={compact} />
-        <Collectibles compact={compact} />
-        <RemotePlayers compact={compact} />
+        {!compact ? <Collectibles compact={compact} /> : null}
+        {!compact ? <RemotePlayers compact={compact} /> : null}
         <Player />
         <Preload all />
       </Suspense>
