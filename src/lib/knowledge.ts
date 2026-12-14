@@ -1,5 +1,8 @@
 import departmentsData from "@/data/departments.json";
 import type { College, Department } from "@/lib/types";
+import { ZONES } from "@/data/world";
+
+export const ZONE_BY_ID = Object.fromEntries(ZONES.map((z) => [z.id, z])) as Record<string, (typeof ZONES)[number]>;
 
 export const COLLEGES = departmentsData.colleges as College[];
 

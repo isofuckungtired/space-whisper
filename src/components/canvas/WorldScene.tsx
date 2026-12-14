@@ -1,7 +1,8 @@
 "use client";
 
-import { Suspense, useEffect, useRef } from "react";
+import { Suspense, useEffect, useMemo, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
+import { Preload, useProgress } from "@react-three/drei";
 import * as THREE from "three";
 import { useGameStore } from "@/store/useGameStore";
 import {
@@ -20,6 +21,51 @@ import { LandmarkMarkers, NpcZone } from "./NpcZone";
 import RemotePlayers from "./RemotePlayers";
 
 const CAMERA_OFFSET = new THREE.Vector3(17, 23.5, 19);
+
+function useSceneQuality() {
+  const [quality, setQuality] = useState(() => {
+    if (typeof window === "undefined") return { mobile: false, dpr: [1, 1.5] as [number, number], shadowSize: 2048 };
+    const mobile = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 860;
+    return mobile
+      ? { mobile: true, dpr: [1, 1.15] as [number, number], shadowSize: 1024 }
+      : { mobile: false, dpr: [1, 1.5] as [number, number], shadowSize: 2048 };
+  });
+
+  useEffect(() => {
+    const update = () => {
+      const mobile = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 860;
+      setQuality(
+        mobile
+          ? { mobile: true, dpr: [1, 1.15], shadowSize: 1024 }
+          : { mobile: false, dpr: [1, 1.5], shadowSize: 2048 },
+      );
+    };
+    update();
+    window.addEventListener("resize", update);
+    return () => window.removeEventListener("resize", update);
+  }, []);
+
+  return quality;
+}
+
+function SceneLoaderOverlay() {
+  const { active, progress } = useProgress();
+  if (!active && progress >= 100) return null;
+  return (
+    <div className="scene-loader" aria-live="polite">
+      <div className="scene-loader-card glass">
+        <span className="pulse-ring" />
+        <div>
+          <div className="scene-loader-title">正在載入南大島…</div>
+          <div className="scene-loader-bar">
+            <span className="scene-loader-fill" style={{ width: `${Math.round(progress)}%` }} />
+          </div>
+          <div className="scene-loader-meta">{Math.round(progress)}%</div>
+        </div>
+      </div>
+    </div>
+  );
+}
 
 /**
  * Isometric follow camera. Orthographic frustum is kept by R3F while we drive
@@ -78,55 +124,62 @@ function CameraRig() {
 }
 
 export default function WorldScene() {
+  const quality = useSceneQuality();
+  const shadowSize = quality.shadowSize;
+
   return (
-    <Canvas
-      shadows="percentage"
-      orthographic
-      dpr={[1, 1.8]}
-      camera={{ position: [17, 23.5, 19], zoom: 30, near: 0.1, far: 220 }}
-      gl={{ antialias: true, powerPreference: "high-performance" }}
-      onCreated={({ gl }) => {
-        gl.toneMapping = THREE.ACESFilmicToneMapping;
-        gl.toneMappingExposure = 1.08;
-      }}
-    >
-      <color attach="background" args={["#9FDED6"]} />
-      <fog attach="fog" args={["#ABE5DC", 58, 112]} />
+    <>
+      <Canvas
+        shadows="percentage"
+        orthographic
+        dpr={quality.dpr}
+        camera={{ position: [17, 23.5, 19], zoom: 30, near: 0.1, far: 220 }}
+        gl={{ antialias: !quality.mobile, powerPreference: "high-performance" }}
+        onCreated={({ gl }) => {
+          gl.toneMapping = THREE.ACESFilmicToneMapping;
+          gl.toneMappingExposure = 1.08;
+        }}
+      >
+        <color attach="background" args={["#9FDED6"]} />
+        <fog attach="fog" args={["#ABE5DC", 58, 112]} />
 
-      <ambientLight intensity={0.82} />
-      <hemisphereLight args={["#FFF9E4", "#5C8B6B", 1.12]} />
-      <directionalLight
-        position={[19, 30, 15]}
-        intensity={1.75}
-        castShadow
-        shadow-mapSize-width={2048}
-        shadow-mapSize-height={2048}
-        shadow-camera-left={-32}
-        shadow-camera-right={32}
-        shadow-camera-top={32}
-        shadow-camera-bottom={-32}
-        shadow-camera-near={1}
-        shadow-camera-far={90}
-        shadow-bias={-0.0006}
-      />
+        <ambientLight intensity={0.82} />
+        <hemisphereLight args={["#FFF9E4", "#5C8B6B", 1.12]} />
+        <directionalLight
+          position={[19, 30, 15]}
+          intensity={1.75}
+          castShadow
+          shadow-mapSize-width={shadowSize}
+          shadow-mapSize-height={shadowSize}
+          shadow-camera-left={-32}
+          shadow-camera-right={32}
+          shadow-camera-top={32}
+          shadow-camera-bottom={-32}
+          shadow-camera-near={1}
+          shadow-camera-far={90}
+          shadow-bias={-0.0006}
+        />
 
-      <Suspense fallback={null}>
-        <IslandBase />
-        <Water />
-        <PathNetwork />
-        <ZonePads />
-        <CentralPlaza />
-        <Buildings />
-        <Vegetation />
-        <Props />
-        <ZoneDecorations />
-        <NpcZone />
-        <LandmarkMarkers />
-        <RemotePlayers />
-        <Player />
-      </Suspense>
+        <Suspense fallback={null}>
+          <IslandBase />
+          <Water />
+          <PathNetwork />
+          <ZonePads />
+          <CentralPlaza />
+          <Buildings />
+          <Vegetation />
+          <Props />
+          <ZoneDecorations />
+          <NpcZone />
+          <LandmarkMarkers />
+          <RemotePlayers />
+          <Player />
+          <Preload all />
+        </Suspense>
 
-      <CameraRig />
-    </Canvas>
+        <CameraRig />
+      </Canvas>
+      <SceneLoaderOverlay />
+    </>
   );
 }

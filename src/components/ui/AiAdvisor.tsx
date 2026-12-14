@@ -117,8 +117,11 @@ export default function AiAdvisor() {
   const favorites = useGameStore((state) => state.favorites);
   const bumpAdvisor = useGameStore((state) => state.bumpAdvisor);
   const addToast = useGameStore((state) => state.addToast);
+  const zone = useGameStore((state) => state.zone);
 
   const [tab, setTab] = useState<"chat" | "aptitude">(storeTab);
+  const zoneName = ({ zone1:"紅樓廣場", zone2:"教育學院區", zone3:"人文與管理學院區", zone4:"理工與永續學院區", zone5:"藝術學院區", zone6:"生態運動生活區" } as Record<string,string>)[zone] ?? "南大島";
+  const quickPrompts = [`我現在在${zoneName}，這區有什麼值得看？`, ...QUICK_PROMPTS].slice(0, 6);
   const [messages, setMessages] = useState<ChatEntry[]>([INITIAL_MESSAGE]);
   const [input, setInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -172,48 +175,83 @@ export default function AiAdvisor() {
     };
     const history = messages
       .filter((message) => message.id !== "welcome")
+      .slice(-10)
       .map((message) => ({ role: message.role, content: message.content }));
 
-    setMessages((current) => [...current, userEntry]);
+    const assistantId = `assistant-${Date.now()}`;
+    setMessages((current) => [...current, userEntry, { id: assistantId, role: "assistant", content: "" }]);
     setInput("");
     setLoading(true);
     bumpAdvisor();
 
+    const game = useGameStore.getState();
+    const context = {
+      zone: game.zone,
+      collegeId: game.activeCollegeId ?? undefined,
+    };
+
+    const patchAssistant = (patch: Partial<ChatEntry>) => {
+      setMessages((current) =>
+        current.map((m) => (m.id === assistantId ? { ...m, ...patch } : m)),
+      );
+    };
+
     try {
-      const response = await fetch("/api/chat", {
+      const response = await fetch("/api/chat?stream=1", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ message: text, history }),
+        headers: { "Content-Type": "application/json", Accept: "text/event-stream" },
+        body: JSON.stringify({ message: text, history, context }),
       });
 
       if (!response.ok) throw new Error("Chat request failed");
-      const data = (await response.json()) as {
-        reply?: string;
-        recommended?: string[];
-        source?: "gemini" | "knowledge-base";
-      };
 
-      setMessages((current) => [
-        ...current,
-        {
-          id: `assistant-${Date.now()}`,
-          role: "assistant",
+      const contentType = response.headers.get("content-type") || "";
+      if (contentType.includes("text/event-stream") && response.body) {
+        const reader = response.body.getReader();
+        const decoder = new TextDecoder();
+        let buffer = "";
+        let full = "";
+        while (true) {
+          const { value, done } = await reader.read();
+          if (done) break;
+          buffer += decoder.decode(value, { stream: true });
+          const lines = buffer.split(/\r?\n/);
+          buffer = lines.pop() ?? "";
+          for (const line of lines) {
+            if (!line.startsWith("data: ")) continue;
+            const data = line.slice(6).trim();
+            if (!data || data === "[DONE]") continue;
+            try {
+              const parsed = JSON.parse(data) as { type?: string; text?: string; recommended?: string[]; source?: "gemini" | "knowledge-base"; notice?: string };
+              if (parsed.type === "delta" && parsed.text) {
+                full += parsed.text;
+                patchAssistant({ content: full });
+              } else if (parsed.type === "done") {
+                patchAssistant({
+                  content: full || "我剛剛恍神了一下，再問我一次好嗎？",
+                  recommended: parsed.recommended ?? [],
+                  source: parsed.source,
+                });
+              }
+            } catch {
+              // ignore malformed line
+            }
+          }
+        }
+        if (!full) patchAssistant({ content: "我剛剛恍神了一下，再問我一次好嗎？" });
+      } else {
+        const data = (await response.json()) as { reply?: string; recommended?: string[]; source?: "gemini" | "knowledge-base" };
+        patchAssistant({
           content: data.reply || "我剛剛恍神了一下，再問我一次好嗎？",
           recommended: data.recommended ?? [],
           source: data.source,
-        },
-      ]);
+        });
+      }
     } catch {
-      setMessages((current) => [
-        ...current,
-        {
-          id: `assistant-${Date.now()}`,
-          role: "assistant",
-          content:
-            "目前連線有點不穩，但別擔心——你可以先到系所圖鑑看看課程與出路，或稍後再問我一次。",
-          recommended: [],
-        },
-      ]);
+      patchAssistant({
+        content: "目前連線有點不穩，但別擔心——你可以先到系所圖鑑看看課程與出路，或稍後再問我一次。",
+        recommended: [],
+      });
     } finally {
       setLoading(false);
       window.setTimeout(() => inputRef.current?.focus(), 60);
@@ -320,7 +358,7 @@ export default function AiAdvisor() {
                 熱門問題
               </div>
               <div className="mt-2 space-y-1">
-                {QUICK_PROMPTS.slice(0, 4).map((prompt) => (
+                {quickPrompts.slice(0, 4).map((prompt) => (
                   <button
                     key={prompt}
                     type="button"
@@ -376,7 +414,9 @@ export default function AiAdvisor() {
                           </span>
                         ) : null}
                         <div className={`chat-bubble ${message.role === "user" ? "user" : ""}`}>
-                          {message.content}
+                          {message.content || (message.role === "assistant" && loading ? (
+                            <span className="inline-flex items-center gap-2"><span className="typing-dots"><span /><span /><span /></span>正在翻閱南大招生資料…</span>
+                          ) : null)}
                         </div>
                       </div>
 
@@ -408,7 +448,7 @@ export default function AiAdvisor() {
                     </div>
                   ))}
 
-                  {loading ? (
+                  {loading && messages[messages.length - 1]?.role !== "assistant" ? (
                     <div className="flex items-start gap-2">
                       <span className="mt-0.5 grid h-7 w-7 flex-none place-items-center rounded-full bg-[#173b34] text-[#F4C95D]">
                         <Sparkles size={13} />
@@ -427,7 +467,7 @@ export default function AiAdvisor() {
 
                 <div className="border-t border-[#173b34]/8 bg-white/45 p-3">
                   <div className="mb-2 flex gap-1.5 overflow-x-auto scrollbar-none">
-                    {QUICK_PROMPTS.slice(0, 3).map((prompt) => (
+                    {quickPrompts.slice(0, 3).map((prompt) => (
                       <button
                         key={prompt}
                         type="button"

@@ -3,7 +3,7 @@
 import dynamic from "next/dynamic";
 import { useEffect } from "react";
 import { Minus, Plus } from "lucide-react";
-import { COLLEGES } from "@/lib/knowledge";
+import { ALL_DEPARTMENTS, COLLEGES } from "@/lib/knowledge";
 import { isTypingTarget } from "@/lib/controls";
 import { useGameStore } from "@/store/useGameStore";
 import IntroScreen from "./ui/IntroScreen";
@@ -66,8 +66,90 @@ function ZoomControls() {
   );
 }
 
+function syncUrl(state: {
+  activePanel: string | null;
+  activeCollegeId: string | null;
+  activeLandmarkId: string | null;
+  advisorTab: string;
+}) {
+  if (typeof window === "undefined") return;
+  const url = new URL(window.location.href);
+  ["dept", "college", "zone", "landmark", "panel", "tab"].forEach((k) => url.searchParams.delete(k));
+  if (state.activePanel === "dept" && state.activeCollegeId) {
+    url.searchParams.set("college", state.activeCollegeId);
+  } else if (state.activePanel === "landmark" && state.activeLandmarkId) {
+    url.searchParams.set("landmark", state.activeLandmarkId);
+  } else if (state.activePanel === "advisor") {
+    url.searchParams.set("panel", "advisor");
+    url.searchParams.set("tab", state.advisorTab);
+  } else if (state.activePanel) {
+    url.searchParams.set("panel", state.activePanel);
+  }
+  window.history.replaceState(null, "", url.pathname + (url.search ? url.search : ""));
+}
+
 export default function IslandApp() {
   const hasEntered = useGameStore((state) => state.hasEntered);
+
+  // Deep-link: /?dept=csie or /?college=cs or /?zone=zone4&panel=map
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const dept = params.get("dept");
+    const college = params.get("college");
+    const zone = params.get("zone");
+    const landmark = params.get("landmark");
+    const panel = params.get("panel");
+    const tab = params.get("tab");
+
+    const apply = () => {
+      const state = useGameStore.getState();
+      if (zone && ["zone1","zone2","zone3","zone4","zone5","zone6"].includes(zone)) {
+        state.teleportTo(zone as "zone1" | "zone2" | "zone3" | "zone4" | "zone5" | "zone6");
+      }
+      if (dept) {
+        const dep = ALL_DEPARTMENTS.find((d) => d.id === dept);
+        if (dep) {
+          const c = COLLEGES.find((x) => x.id === dep.collegeId);
+          if (c) state.teleportTo(c.zone);
+          window.setTimeout(() => useGameStore.getState().openCollege(dep.collegeId as never), 120);
+          return;
+        }
+      }
+      if (college) {
+        const c = COLLEGES.find((x) => x.id === college);
+        if (c) {
+          state.teleportTo(c.zone);
+          window.setTimeout(() => useGameStore.getState().openCollege(c.id), 120);
+          return;
+        }
+      }
+      if (landmark) {
+        window.setTimeout(() => useGameStore.getState().openLandmark(landmark), 120);
+        return;
+      }
+      if (panel === "advisor") {
+        window.setTimeout(() => useGameStore.getState().openAdvisor(tab === "aptitude" ? "aptitude" : "chat"), 120);
+      } else if (panel === "backpack" || panel === "wishing" || panel === "profile" || panel === "map") {
+        window.setTimeout(() => useGameStore.getState().openPanel(panel), 120);
+      }
+    };
+
+    if (dept || college || zone || landmark || panel) {
+      useGameStore.getState().enterIsland();
+      apply();
+    }
+
+    let prev = "";
+    const unsub = useGameStore.subscribe((state) => {
+      const key = [state.activePanel, state.activeCollegeId, state.activeLandmarkId, state.advisorTab].join("|");
+      if (key === prev) return;
+      prev = key;
+      syncUrl(state);
+    });
+    // Sync initial state once (clears params when no deep link).
+    syncUrl(useGameStore.getState());
+    return unsub;
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (event: KeyboardEvent) => {
