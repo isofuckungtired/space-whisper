@@ -53,12 +53,12 @@ function detectQuality(): SceneQuality {
     // ignore: detection is best-effort
   }
 
-  const lowSpec = mobile || cores <= 4 || memory <= 4 || softwareRenderer;
+  const lowSpec = mobile || cores <= 6 || memory <= 8 || softwareRenderer;
   return {
     lowSpec,
-    dpr: lowSpec ? 0.9 : Math.min(window.devicePixelRatio || 1, 1.25),
-    shadows: !lowSpec,
-    shadowSize: lowSpec ? 512 : 1024,
+    dpr: lowSpec ? 0.85 : 1,
+    shadows: false,
+    shadowSize: 512,
   };
 }
 
