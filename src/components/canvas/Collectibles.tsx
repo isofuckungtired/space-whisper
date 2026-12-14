@@ -12,11 +12,13 @@ function CollectibleItem({
   position,
   emoji,
   name,
+  compact,
 }: {
   id: string;
   position: [number, number];
   emoji: string;
   name: string;
+  compact: boolean;
 }) {
   const ref = useRef<THREE.Group>(null);
   const collected = useGameStore((state) => state.collectedItems.includes(id));
@@ -42,41 +44,43 @@ function CollectibleItem({
         <ringGeometry args={[0.22, 0.34, 20]} />
         <meshBasicMaterial color="#FFF2A8" transparent opacity={isNear ? 0.85 : 0.35} />
       </mesh>
-      <Html center distanceFactor={20} position={[0, 0.75, 0]} style={{ pointerEvents: "none" }}>
-        <div
-          style={{
-            transform: `scale(${isNear ? 1.12 : 1})`,
-            transition: "transform 120ms ease",
-            fontSize: 18,
-            filter: "drop-shadow(0 4px 8px rgba(0,0,0,0.25))",
-            userSelect: "none",
-          }}
-        >
-          {emoji}
-        </div>
-        {isNear ? (
+      {(compact && !isNear) ? null : (
+        <Html center distanceFactor={20} position={[0, 0.75, 0]} style={{ pointerEvents: "none" }}>
           <div
             style={{
-              marginTop: 4,
-              padding: "3px 8px",
-              borderRadius: 999,
-              background: "rgba(23,59,52,0.88)",
-              color: "#FFF8EA",
-              fontSize: 10,
-              fontWeight: 800,
-              whiteSpace: "nowrap",
-              fontFamily: '"Noto Sans TC", sans-serif',
+              transform: `scale(${isNear ? 1.12 : 1})`,
+              transition: "transform 120ms ease",
+              fontSize: 18,
+              filter: "drop-shadow(0 4px 8px rgba(0,0,0,0.25))",
+              userSelect: "none",
             }}
           >
-            {name}
+            {emoji}
           </div>
-        ) : null}
-      </Html>
+          {isNear ? (
+            <div
+              style={{
+                marginTop: 4,
+                padding: "3px 8px",
+                borderRadius: 999,
+                background: "rgba(23,59,52,0.88)",
+                color: "#FFF8EA",
+                fontSize: 10,
+                fontWeight: 800,
+                whiteSpace: "nowrap",
+                fontFamily: '"Noto Sans TC", sans-serif',
+              }}
+            >
+              {name}
+            </div>
+          ) : null}
+        </Html>
+      )}
     </group>
   );
 }
 
-function LuckyMailbox() {
+function LuckyMailbox({ compact }: { compact: boolean }) {
   const ref = useRef<THREE.Group>(null);
   const spin = useRef(0);
   const addToast = useGameStore((s) => s.addToast);
@@ -119,11 +123,13 @@ function LuckyMailbox() {
         <boxGeometry args={[0.06, 0.12, 0.2]} />
         <meshStandardMaterial color="#FFF4D6" />
       </mesh>
-      <Html center distanceFactor={18} position={[0, 1.5, 0]} style={{ pointerEvents: "none" }}>
-        <div style={{ fontSize: 11, fontWeight: 800, color: "#173b34", background: "rgba(255,248,234,0.92)", padding: "3px 8px", borderRadius: 999, whiteSpace: "nowrap", fontFamily: '"Noto Sans TC", sans-serif' }}>
-          📮 點我抽幸運訊息
-        </div>
-      </Html>
+      {compact ? null : (
+        <Html center distanceFactor={18} position={[0, 1.5, 0]} style={{ pointerEvents: "none" }}>
+          <div style={{ fontSize: 11, fontWeight: 800, color: "#173b34", background: "rgba(255,248,234,0.92)", padding: "3px 8px", borderRadius: 999, whiteSpace: "nowrap", fontFamily: '"Noto Sans TC", sans-serif' }}>
+            📮 點我抽幸運訊息
+          </div>
+        </Html>
+      )}
     </group>
   );
 }
@@ -159,13 +165,13 @@ function Pinwheel({ position, color }: { position: [number, number]; color: stri
   );
 }
 
-export default function Collectibles() {
+export default function Collectibles({ compact = false }: { compact?: boolean }) {
   return (
     <group>
       {COLLECTIBLES.map((item) => (
-        <CollectibleItem key={item.id} id={item.id} position={item.position} emoji={item.emoji} name={item.name} />
+        <CollectibleItem key={item.id} id={item.id} position={item.position} emoji={item.emoji} name={item.name} compact={compact} />
       ))}
-      <LuckyMailbox />
+      <LuckyMailbox compact={compact} />
       <Pinwheel position={[-10.5, 12.8]} color="#75C99B" />
       <Pinwheel position={[11.2, -8.5]} color="#7EC8E8" />
     </group>

@@ -26,7 +26,7 @@ function setCursor(active: boolean) {
   document.body.style.cursor = active ? "pointer" : "default";
 }
 
-export function NpcZone() {
+export function NpcZone({ compact = false }: { compact?: boolean }) {
   const openCollege = useGameStore((state) => state.openCollege);
   const talked = useGameStore((state) => state.talkedColleges);
 
@@ -54,6 +54,7 @@ export function NpcZone() {
             color={college.color}
             onOpen={() => openCollege(college.id)}
             isNew={isNew}
+            compact={compact}
           />
         );
       })}
@@ -70,6 +71,7 @@ function Npc({
   color,
   onOpen,
   isNew,
+  compact,
 }: {
   position: [number, number];
   profile: AvatarProfile;
@@ -79,6 +81,7 @@ function Npc({
   color: string;
   onOpen: () => void;
   isNew: boolean;
+  compact: boolean;
 }) {
   const groupRef = useRef<THREE.Group>(null);
   const ringRef = useRef<THREE.Mesh>(null);
@@ -132,30 +135,32 @@ function Npc({
         ) : null}
       </group>
 
-      <Html center position={[0, 2.7, 0]} zIndexRange={[15, 0]} style={{ pointerEvents: "none" }}>
-        <div className="world-label">
-          <div
-            className="label-card !border-white/70"
-            style={{ boxShadow: `0 6px 18px ${color}30` }}
-          >
-            <span className="label-emoji" style={{ background: `${color}18` }}>
-              {emoji}
-            </span>
-            <div>
-              <div className="label-title">
-                {npcName}
-                <span className="ml-1 font-medium opacity-45">{collegeName}</span>
+      {compact ? null : (
+        <Html center position={[0, 2.7, 0]} zIndexRange={[15, 0]} style={{ pointerEvents: "none" }}>
+          <div className="world-label">
+            <div
+              className="label-card !border-white/70"
+              style={{ boxShadow: `0 6px 18px ${color}30` }}
+            >
+              <span className="label-emoji" style={{ background: `${color}18` }}>
+                {emoji}
+              </span>
+              <div>
+                <div className="label-title">
+                  {npcName}
+                  <span className="ml-1 font-medium opacity-45">{collegeName}</span>
+                </div>
+                <div className="label-sub">按 E 聊聊 · {isNew ? "NEW" : "VISITED"}</div>
               </div>
-              <div className="label-sub">按 E 聊聊 · {isNew ? "NEW" : "VISITED"}</div>
             </div>
           </div>
-        </div>
-      </Html>
+        </Html>
+      )}
     </group>
   );
 }
 
-export function LandmarkMarkers() {
+export function LandmarkMarkers({ compact = false }: { compact?: boolean }) {
   const openLandmark = useGameStore((state) => state.openLandmark);
   const stamps = useGameStore((state) => state.stamps);
 
@@ -168,6 +173,7 @@ export function LandmarkMarkers() {
           collected={stamps.includes(landmark.id)}
           onOpen={() => openLandmark(landmark.id)}
           index={index}
+          compact={compact}
         />
       ))}
     </>
@@ -179,11 +185,13 @@ function LandmarkMarker({
   collected,
   onOpen,
   index,
+  compact,
 }: {
   landmark: (typeof LANDMARKS)[number];
   collected: boolean;
   onOpen: () => void;
   index: number;
+  compact: boolean;
 }) {
   const groupRef = useRef<THREE.Group>(null);
   const ringRef = useRef<THREE.Mesh>(null);
@@ -264,19 +272,21 @@ function LandmarkMarker({
         </group>
       </group>
 
-      <Html center position={[0, 2.35, 0]} zIndexRange={[14, 0]} style={{ pointerEvents: "none" }}>
-        <div className="world-label">
-          <div className="label-card">
-            <span className="label-emoji" style={{ background: `${landmark.color}18` }}>
-              {landmark.icon}
-            </span>
-            <div>
-              <div className="label-title">{landmark.name}</div>
-              <div className="label-sub">{collected ? "✓ 已集章" : "LANDMARK · 按 E 導覽"}</div>
+      {compact ? null : (
+        <Html center position={[0, 2.35, 0]} zIndexRange={[14, 0]} style={{ pointerEvents: "none" }}>
+          <div className="world-label">
+            <div className="label-card">
+              <span className="label-emoji" style={{ background: `${landmark.color}18` }}>
+                {landmark.icon}
+              </span>
+              <div>
+                <div className="label-title">{landmark.name}</div>
+                <div className="label-sub">{collected ? "✓ 已集章" : "LANDMARK · 按 E 導覽"}</div>
+              </div>
             </div>
           </div>
-        </div>
-      </Html>
+        </Html>
+      )}
     </group>
   );
 }

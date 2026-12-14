@@ -1,8 +1,8 @@
 "use client";
 
-import { Suspense, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, useEffect, useRef, useState } from "react";
 import { Canvas, useFrame, useThree } from "@react-three/fiber";
-import { Preload, useProgress } from "@react-three/drei";
+import { Preload } from "@react-three/drei";
 import * as THREE from "three";
 import { useGameStore } from "@/store/useGameStore";
 import {
@@ -23,49 +23,59 @@ import Collectibles from "./Collectibles";
 
 const CAMERA_OFFSET = new THREE.Vector3(17, 23.5, 19);
 
+interface SceneQuality {
+  lowSpec: boolean;
+  dpr: number;
+  shadows: boolean;
+  shadowSize: number;
+}
+
+function detectQuality(): SceneQuality {
+  if (typeof window === "undefined") {
+    return { lowSpec: false, dpr: 1, shadows: true, shadowSize: 1024 };
+  }
+
+  const mobile = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 860;
+  const cores = typeof navigator.hardwareConcurrency === "number" ? navigator.hardwareConcurrency : 8;
+  const memory = typeof (navigator as Navigator & { deviceMemory?: number }).deviceMemory === "number"
+    ? (navigator as Navigator & { deviceMemory?: number }).deviceMemory!
+    : 8;
+
+  let softwareRenderer = false;
+  try {
+    const testCanvas = document.createElement("canvas");
+    const gl = testCanvas.getContext("webgl2") || testCanvas.getContext("webgl");
+    const info = gl?.getExtension("WEBGL_debug_renderer_info");
+    const renderer = info ? String(gl?.getParameter(info.UNMASKED_RENDERER_WEBGL)) : "";
+    softwareRenderer = /swiftshader|llvmpipe|software|basic render/i.test(renderer);
+    gl?.getExtension("WEBGL_lose_context")?.loseContext();
+  } catch {
+    // ignore: detection is best-effort
+  }
+
+  const lowSpec = mobile || cores <= 4 || memory <= 4 || softwareRenderer;
+  return {
+    lowSpec,
+    dpr: lowSpec ? 0.9 : Math.min(window.devicePixelRatio || 1, 1.25),
+    shadows: !lowSpec,
+    shadowSize: lowSpec ? 512 : 1024,
+  };
+}
+
 function useSceneQuality() {
-  const [quality, setQuality] = useState(() => {
-    if (typeof window === "undefined") return { mobile: false, dpr: [1, 1.25] as [number, number], shadowSize: 1024 };
-    const mobile = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 860;
-    return mobile
-      ? { mobile: true, dpr: [1, 1] as [number, number], shadowSize: 512 }
-      : { mobile: false, dpr: [1, 1.25] as [number, number], shadowSize: 1024 };
-  });
+  const [quality, setQuality] = useState<SceneQuality>(detectQuality);
 
   useEffect(() => {
-    const update = () => {
-      const mobile = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 860;
-      setQuality(
-        mobile
-          ? { mobile: true, dpr: [1, 1], shadowSize: 512 }
-          : { mobile: false, dpr: [1, 1.25], shadowSize: 1024 },
-      );
-    };
-    update();
+    const update = () => setQuality(detectQuality());
+    const raf = window.requestAnimationFrame(update);
     window.addEventListener("resize", update);
-    return () => window.removeEventListener("resize", update);
+    return () => {
+      window.cancelAnimationFrame(raf);
+      window.removeEventListener("resize", update);
+    };
   }, []);
 
   return quality;
-}
-
-function SceneLoaderOverlay() {
-  const { active, progress } = useProgress();
-  if (!active && progress >= 100) return null;
-  return (
-    <div className="scene-loader" aria-live="polite">
-      <div className="scene-loader-card glass">
-        <span className="pulse-ring" />
-        <div>
-          <div className="scene-loader-title">正在載入南大島…</div>
-          <div className="scene-loader-bar">
-            <span className="scene-loader-fill" style={{ width: `${Math.round(progress)}%` }} />
-          </div>
-          <div className="scene-loader-meta">{Math.round(progress)}%</div>
-        </div>
-      </div>
-    </div>
-  );
 }
 
 /**
@@ -126,62 +136,67 @@ function CameraRig() {
 
 export default function WorldScene() {
   const quality = useSceneQuality();
-  const shadowSize = quality.shadowSize;
+  const compact = quality.lowSpec;
 
   return (
-    <>
-      <Canvas
-        shadows="percentage"
-        orthographic
-        dpr={quality.dpr}
-        camera={{ position: [17, 23.5, 19], zoom: 30, near: 0.1, far: 220 }}
-        gl={{ antialias: false, powerPreference: "high-performance" }}
-        onCreated={({ gl }) => {
-          gl.toneMapping = THREE.ACESFilmicToneMapping;
-          gl.toneMappingExposure = 1.08;
-        }}
-      >
-        <color attach="background" args={["#9FDED6"]} />
-        <fog attach="fog" args={["#ABE5DC", 62, 120]} />
+    <Canvas
+      shadows={quality.shadows ? "percentage" : false}
+      orthographic
+      dpr={quality.dpr}
+      camera={{ position: [17, 23.5, 19], zoom: 30, near: 0.1, far: 220 }}
+      gl={{ antialias: !compact, alpha: false, stencil: false, powerPreference: "high-performance" }}
+      fallback={
+        <div className="loading-canvas">
+          <div className="loading-island">
+            <span className="pulse-ring" />
+            <span>你的瀏覽器不支援 WebGL，請改用較新的瀏覽器。</span>
+          </div>
+        </div>
+      }
+      onCreated={({ gl }) => {
+        gl.toneMapping = THREE.ACESFilmicToneMapping;
+        gl.toneMappingExposure = 1.08;
+      }}
+    >
+      <color attach="background" args={["#9FDED6"]} />
+      <fog attach="fog" args={["#ABE5DC", 62, 120]} />
 
-        <ambientLight intensity={0.82} />
-        <hemisphereLight args={["#FFF9E4", "#5C8B6B", 1.12]} />
-        <directionalLight
-          position={[19, 30, 15]}
-          intensity={1.75}
-          castShadow
-          shadow-mapSize-width={shadowSize}
-          shadow-mapSize-height={shadowSize}
-          shadow-camera-left={-32}
-          shadow-camera-right={32}
-          shadow-camera-top={32}
-          shadow-camera-bottom={-32}
-          shadow-camera-near={1}
-          shadow-camera-far={90}
-          shadow-bias={-0.0006}
-        />
+      <ambientLight intensity={0.82} />
+      <hemisphereLight args={["#FFF9E4", "#5C8B6B", 1.12]} />
+      <directionalLight
+        position={[19, 30, 15]}
+        intensity={1.75}
+        castShadow={quality.shadows}
+        shadow-mapSize-width={quality.shadowSize}
+        shadow-mapSize-height={quality.shadowSize}
+        shadow-camera-left={-32}
+        shadow-camera-right={32}
+        shadow-camera-top={32}
+        shadow-camera-bottom={-32}
+        shadow-camera-near={1}
+        shadow-camera-far={90}
+        shadow-bias={-0.0006}
+      />
 
-        <Suspense fallback={null}>
-          <IslandBase />
-          <Water />
-          <PathNetwork />
-          <ZonePads />
-          <CentralPlaza />
-          <Buildings />
-          <Vegetation />
-          <Props />
-          <ZoneDecorations />
-          <NpcZone />
-          <LandmarkMarkers />
-          <Collectibles />
-          <RemotePlayers />
-          <Player />
-          <Preload all />
-        </Suspense>
+      <Suspense fallback={null}>
+        <IslandBase />
+        <Water />
+        <PathNetwork />
+        <ZonePads />
+        <CentralPlaza />
+        <Buildings />
+        <Vegetation />
+        <Props />
+        <ZoneDecorations />
+        <NpcZone compact={compact} />
+        <LandmarkMarkers compact={compact} />
+        <Collectibles compact={compact} />
+        <RemotePlayers compact={compact} />
+        <Player />
+        <Preload all />
+      </Suspense>
 
-        <CameraRig />
-      </Canvas>
-      <SceneLoaderOverlay />
-    </>
+      <CameraRig />
+    </Canvas>
   );
 }

@@ -145,17 +145,17 @@ const STUDENTS: RemoteStudent[] = [
 
 const GROUND_Y = 0.45;
 
-export default function RemotePlayers() {
+export default function RemotePlayers({ compact = false }: { compact?: boolean }) {
   return (
     <>
       {STUDENTS.map((student) => (
-        <RemoteStudentAvatar key={student.id} student={student} />
+        <RemoteStudentAvatar key={student.id} student={student} compact={compact} />
       ))}
     </>
   );
 }
 
-function RemoteStudentAvatar({ student }: { student: RemoteStudent }) {
+function RemoteStudentAvatar({ student, compact }: { student: RemoteStudent; compact: boolean }) {
   const groupRef = useRef<THREE.Group>(null);
   const lastPosition = useRef(new THREE.Vector2(student.base[0], student.base[1]));
 
@@ -187,20 +187,22 @@ function RemoteStudentAvatar({ student }: { student: RemoteStudent }) {
   return (
     <group ref={groupRef} position={[student.base[0], GROUND_Y, student.base[1]]}>
       <ChibiAvatar profile={student.profile} scale={0.92} />
-      <Html center position={[0, 2.2, 0]} zIndexRange={[12, 0]} style={{ pointerEvents: "none" }}>
-        <div className="world-label opacity-90">
-          <div className="label-card">
-            <span className="label-emoji" style={{ background: `${student.profile.outfit}18` }}>
-              {student.emoji}
-            </span>
-            <div>
-              <div className="label-title">{student.profile.name}</div>
-              <div className="label-sub">#{student.profile.tag}</div>
+      {compact ? null : (
+        <Html center position={[0, 2.2, 0]} zIndexRange={[12, 0]} style={{ pointerEvents: "none" }}>
+          <div className="world-label opacity-90">
+            <div className="label-card">
+              <span className="label-emoji" style={{ background: `${student.profile.outfit}18` }}>
+                {student.emoji}
+              </span>
+              <div>
+                <div className="label-title">{student.profile.name}</div>
+                <div className="label-sub">#{student.profile.tag}</div>
+              </div>
             </div>
           </div>
-        </div>
-      </Html>
-      {student.bubble ? (
+        </Html>
+      )}
+      {!compact && student.bubble ? (
         <Html center position={[0, 2.78, 0]} zIndexRange={[13, 0]} style={{ pointerEvents: "none" }}>
           <div className="speech-bubble">{student.bubble}</div>
         </Html>
