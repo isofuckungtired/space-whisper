@@ -237,7 +237,7 @@ export default function IslandApp() {
   return (
     <main className="app-shell">
       <div className="world-layer" aria-hidden="true">
-        <WorldScene />
+        {hasEntered ? <WorldScene /> : <div className="loading-canvas"><div className="loading-island"><span className="pulse-ring" /><span>準備進入南大島…</span></div></div>}
       </div>
       <div className="world-vignette" aria-hidden="true" />
       <div className="world-grain" aria-hidden="true" />
