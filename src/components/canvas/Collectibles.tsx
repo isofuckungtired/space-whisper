@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useRef, useState } from "react";
+import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import * as THREE from "three";
@@ -20,7 +20,7 @@ function CollectibleItem({
 }) {
   const ref = useRef<THREE.Group>(null);
   const collected = useGameStore((state) => state.collectedItems.includes(id));
-  const near = useGameStore((state) => state.nearInteraction);
+  const isNear = useGameStore((state) => state.nearInteraction?.type === "collectible" && state.nearInteraction.id === id);
 
   useFrame(({ clock }) => {
     if (!ref.current || collected) return;
@@ -31,20 +31,18 @@ function CollectibleItem({
 
   if (collected) return null;
 
-  const isNear = near?.type === "collectible" && near.id === id;
 
   return (
     <group ref={ref} position={[position[0], 0.72, position[1]]}>
-      <mesh castShadow>
+      <mesh>
         <octahedronGeometry args={[0.28, 0]} />
-        <meshStandardMaterial color="#FFD86B" emissive="#FFB84A" emissiveIntensity={isNear ? 1.4 : 0.7} roughness={0.25} metalness={0.15} />
+        <meshStandardMaterial color="#FFD86B" emissive="#FFB84A" emissiveIntensity={isNear ? 1.2 : 0.55} roughness={0.25} metalness={0.15} />
       </mesh>
       <mesh rotation={[Math.PI / 2, 0, 0]} position={[0, -0.45, 0]}>
-        <ringGeometry args={[0.22, 0.34, 24]} />
-        <meshBasicMaterial color="#FFF2A8" transparent opacity={isNear ? 0.9 : 0.45} />
+        <ringGeometry args={[0.22, 0.34, 20]} />
+        <meshBasicMaterial color="#FFF2A8" transparent opacity={isNear ? 0.85 : 0.35} />
       </mesh>
-      <pointLight position={[0, 0.3, 0]} intensity={isNear ? 2.2 : 1.0} distance={3.5} color="#FFE38A" />
-      <Html center distanceFactor={18} position={[0, 0.75, 0]} style={{ pointerEvents: "none" }}>
+      <Html center distanceFactor={20} position={[0, 0.75, 0]} style={{ pointerEvents: "none" }}>
         <div
           style={{
             transform: `scale(${isNear ? 1.12 : 1})`,
@@ -80,7 +78,7 @@ function CollectibleItem({
 
 function LuckyMailbox() {
   const ref = useRef<THREE.Group>(null);
-  const [spin, setSpin] = useState(0);
+  const spin = useRef(0);
   const addToast = useGameStore((s) => s.addToast);
   const messages = useMemo(
     () => [
@@ -94,28 +92,34 @@ function LuckyMailbox() {
 
   useFrame((_, delta) => {
     if (!ref.current) return;
-    ref.current.rotation.y += delta * 0.4;
-    if (spin > 0) {
+    ref.current.rotation.y += delta * 0.35;
+    if (spin.current > 0) {
       ref.current.rotation.y += delta * 8;
-      setSpin((v) => Math.max(0, v - delta));
+      spin.current = Math.max(0, spin.current - delta);
     }
   });
 
+  const trigger = (e: { stopPropagation: () => void }) => {
+    e.stopPropagation();
+    spin.current = 0.8;
+    addToast({ title: "幸運信箱", detail: messages[Math.floor(Math.random() * messages.length)], tone: "warm" });
+  };
+
   return (
     <group ref={ref} position={[6.2, 0.45, 2.4]}>
-      <mesh castShadow position={[0, 0.45, 0]} onClick={(e) => { e.stopPropagation(); setSpin(0.8); addToast({ title: "幸運信箱", detail: messages[Math.floor(Math.random() * messages.length)], tone: "warm" }); }}>
-        <cylinderGeometry args={[0.28, 0.32, 0.9, 12]} />
+      <mesh castShadow position={[0, 0.45, 0]} onClick={trigger}>
+        <cylinderGeometry args={[0.28, 0.32, 0.9, 10]} />
         <meshStandardMaterial color="#F2785C" roughness={0.5} />
       </mesh>
-      <mesh castShadow position={[0, 0.95, 0]} onClick={(e) => { e.stopPropagation(); setSpin(0.8); addToast({ title: "幸運信箱", detail: messages[Math.floor(Math.random() * messages.length)], tone: "warm" }); }}>
-        <sphereGeometry args={[0.3, 12, 12, 0, Math.PI * 2, 0, Math.PI / 2]} />
+      <mesh castShadow position={[0, 0.95, 0]} onClick={trigger}>
+        <sphereGeometry args={[0.3, 10, 10, 0, Math.PI * 2, 0, Math.PI / 2]} />
         <meshStandardMaterial color="#E85D45" roughness={0.45} />
       </mesh>
       <mesh position={[0.22, 0.55, 0]}>
         <boxGeometry args={[0.06, 0.12, 0.2]} />
         <meshStandardMaterial color="#FFF4D6" />
       </mesh>
-      <Html center distanceFactor={16} position={[0, 1.5, 0]} style={{ pointerEvents: "none" }}>
+      <Html center distanceFactor={18} position={[0, 1.5, 0]} style={{ pointerEvents: "none" }}>
         <div style={{ fontSize: 11, fontWeight: 800, color: "#173b34", background: "rgba(255,248,234,0.92)", padding: "3px 8px", borderRadius: 999, whiteSpace: "nowrap", fontFamily: '"Noto Sans TC", sans-serif' }}>
           📮 點我抽幸運訊息
         </div>
@@ -126,12 +130,12 @@ function LuckyMailbox() {
 
 function Pinwheel({ position, color }: { position: [number, number]; color: string }) {
   const ref = useRef<THREE.Group>(null);
-  const [boost, setBoost] = useState(0);
+  const boost = useRef(0);
   const addToast = useGameStore((s) => s.addToast);
   useFrame((_, delta) => {
     if (!ref.current) return;
-    ref.current.rotation.z += delta * (1.5 + boost * 10);
-    if (boost > 0) setBoost((v) => Math.max(0, v - delta * 1.2));
+    ref.current.rotation.z += delta * (1.5 + boost.current * 10);
+    if (boost.current > 0) boost.current = Math.max(0, boost.current - delta * 1.2);
   });
   return (
     <group position={[position[0], 0.45, position[1]]}>
@@ -139,7 +143,7 @@ function Pinwheel({ position, color }: { position: [number, number]; color: stri
         <cylinderGeometry args={[0.04, 0.05, 1.1, 8]} />
         <meshStandardMaterial color="#E8DCC8" />
       </mesh>
-      <group ref={ref} position={[0, 1.12, 0.06]} onClick={(e) => { e.stopPropagation(); setBoost(2); addToast({ title: "風車轉轉！", detail: "你撥動了校園風車，今天運氣 +1。", tone: "success" }); }}>
+      <group ref={ref} position={[0, 1.12, 0.06]} onClick={(e) => { e.stopPropagation(); boost.current = 2; addToast({ title: "風車轉轉！", detail: "你撥動了校園風車，今天運氣 +1。", tone: "success" }); }}>
         {[0, 1, 2, 3].map((i) => (
           <mesh key={i} position={[Math.cos((i * Math.PI) / 2) * 0.18, Math.sin((i * Math.PI) / 2) * 0.18, 0]} rotation={[0, 0, (i * Math.PI) / 2]}>
             <boxGeometry args={[0.34, 0.16, 0.03]} />

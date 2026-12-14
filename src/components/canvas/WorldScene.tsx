@@ -25,11 +25,11 @@ const CAMERA_OFFSET = new THREE.Vector3(17, 23.5, 19);
 
 function useSceneQuality() {
   const [quality, setQuality] = useState(() => {
-    if (typeof window === "undefined") return { mobile: false, dpr: [1, 1.5] as [number, number], shadowSize: 2048 };
+    if (typeof window === "undefined") return { mobile: false, dpr: [1, 1.25] as [number, number], shadowSize: 1024 };
     const mobile = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 860;
     return mobile
-      ? { mobile: true, dpr: [1, 1.15] as [number, number], shadowSize: 1024 }
-      : { mobile: false, dpr: [1, 1.5] as [number, number], shadowSize: 2048 };
+      ? { mobile: true, dpr: [1, 1] as [number, number], shadowSize: 512 }
+      : { mobile: false, dpr: [1, 1.25] as [number, number], shadowSize: 1024 };
   });
 
   useEffect(() => {
@@ -37,8 +37,8 @@ function useSceneQuality() {
       const mobile = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 860;
       setQuality(
         mobile
-          ? { mobile: true, dpr: [1, 1.15], shadowSize: 1024 }
-          : { mobile: false, dpr: [1, 1.5], shadowSize: 2048 },
+          ? { mobile: true, dpr: [1, 1], shadowSize: 512 }
+          : { mobile: false, dpr: [1, 1.25], shadowSize: 1024 },
       );
     };
     update();
@@ -135,14 +135,14 @@ export default function WorldScene() {
         orthographic
         dpr={quality.dpr}
         camera={{ position: [17, 23.5, 19], zoom: 30, near: 0.1, far: 220 }}
-        gl={{ antialias: !quality.mobile, powerPreference: "high-performance" }}
+        gl={{ antialias: false, powerPreference: "high-performance" }}
         onCreated={({ gl }) => {
           gl.toneMapping = THREE.ACESFilmicToneMapping;
           gl.toneMappingExposure = 1.08;
         }}
       >
         <color attach="background" args={["#9FDED6"]} />
-        <fog attach="fog" args={["#ABE5DC", 58, 112]} />
+        <fog attach="fog" args={["#ABE5DC", 62, 120]} />
 
         <ambientLight intensity={0.82} />
         <hemisphereLight args={["#FFF9E4", "#5C8B6B", 1.12]} />
