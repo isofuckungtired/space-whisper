@@ -45,6 +45,7 @@ interface GameState {
   advisorMessages: number;
   collectedItems: string[];
   hasSeenGuide: boolean;
+  guideOpen: boolean;
   toasts: Toast[];
   enterIsland: () => void;
   leaveIsland: () => void;
@@ -68,6 +69,8 @@ interface GameState {
   collectStamp: (landmarkId: string) => void;
   collectItem: (itemId: string) => void;
   markGuideSeen: () => void;
+  openGuide: () => void;
+  closeGuide: () => void;
   updateProfile: (profile: Partial<AvatarProfile>) => void;
   bumpAdvisor: () => void;
   addToast: (toast: Omit<Toast, "id">) => void;
@@ -107,6 +110,7 @@ export const useGameStore = create<GameState>()(
       advisorMessages: 0,
       collectedItems: [],
       hasSeenGuide: false,
+      guideOpen: false,
       toasts: [],
 
       enterIsland: () => set({ hasEntered: true }),
@@ -258,7 +262,11 @@ export const useGameStore = create<GameState>()(
         });
       },
 
-      markGuideSeen: () => set({ hasSeenGuide: true }),
+      markGuideSeen: () => set({ hasSeenGuide: true, guideOpen: false }),
+
+      openGuide: () => set({ guideOpen: true }),
+
+      closeGuide: () => set({ guideOpen: false, hasSeenGuide: true }),
 
       updateProfile: (profile) =>
         set((state) => ({ profile: { ...state.profile, ...profile } })),

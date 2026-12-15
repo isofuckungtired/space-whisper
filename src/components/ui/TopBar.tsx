@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { LogOut, MapPin, UserRound } from "lucide-react";
+import { Compass, LogOut, MapPin, UserRound } from "lucide-react";
 import { ZONE_BY_ID } from "@/data/world";
 import { useGameStore } from "@/store/useGameStore";
 import { AvatarPreview } from "./AvatarPreview";
@@ -14,6 +14,7 @@ export default function TopBar() {
   const logout = useGameStore((state) => state.logout);
   const liteMode = useGameStore((state) => state.liteMode);
   const setLiteMode = useGameStore((state) => state.setLiteMode);
+  const openGuide = useGameStore((state) => state.openGuide);
   const [online, setOnline] = useState(128);
 
   useEffect(() => {
@@ -64,6 +65,15 @@ export default function TopBar() {
       </div>
 
       <div className="flex items-center gap-2.5">
+        <button
+          type="button"
+          className="glass grid h-10 w-10 place-items-center rounded-full text-[#173b34]/70 hover:text-[#173b34]"
+          onClick={openGuide}
+          aria-label="開啟新手引導"
+          title="新手引導"
+        >
+          <Compass size={15} />
+        </button>
         <button type="button" className="glass hidden items-center gap-2 rounded-full px-3.5 py-2.5 text-[12px] font-semibold sm:flex" onClick={() => setLiteMode(!liteMode)} title="3D 卡住時可切換輕量模式">
           {liteMode ? "輕量模式" : "3D 模式"}
         </button>
