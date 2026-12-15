@@ -79,6 +79,7 @@ a:focus-visible {
   position: absolute;
   inset: 0;
   z-index: 0;
+  background: radial-gradient(ellipse at 50% 42%, #bfe9d7 0%, #8fd3c6 45%, #6ab8b0 100%);
 }
 
 .world-vignette {
@@ -1811,63 +1812,7 @@ a:focus-visible {
   .top-bar { padding: 8px 14px; }
 }
 
-/* guide: non-blocking hint + on-demand panel */
-.guide-hint {
-  position: absolute;
-  left: 24px;
-  bottom: 24px;
-  z-index: 45;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  max-width: min(420px, calc(100vw - 32px));
-  border-radius: 999px;
-  padding: 8px 10px 8px 13px;
-  color: var(--cream);
-  background: rgba(23, 59, 52, 0.92);
-  box-shadow: 0 10px 30px rgba(7, 31, 27, 0.28);
-  font-size: 11px;
-  font-weight: 700;
-  pointer-events: auto;
-  animation: guide-in 260ms ease both;
-}
-
-.guide-hint-text {
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.guide-hint-text b {
-  color: var(--gold);
-}
-
-.guide-hint-open {
-  flex: none;
-  border: 0;
-  border-radius: 999px;
-  padding: 5px 10px;
-  color: var(--ink);
-  background: var(--cream);
-  font-size: 11px;
-  font-weight: 900;
-  cursor: pointer;
-}
-
-.guide-hint-close {
-  display: grid;
-  flex: none;
-  width: 24px;
-  height: 24px;
-  place-items: center;
-  border: 0;
-  border-radius: 50%;
-  color: rgba(255, 248, 234, 0.75);
-  background: rgba(255, 255, 255, 0.12);
-  cursor: pointer;
-}
-
+/* guide: only opens on demand, never covers the island on entry */
 .guide-overlay {
   position: absolute;
   left: 50%;
@@ -1921,22 +1866,6 @@ a:focus-visible {
 }
 
 @media (max-width: 700px) {
-  .guide-hint {
-    left: 12px;
-    bottom: 148px;
-    max-width: calc(100vw - 24px);
-    padding: 7px 8px 7px 10px;
-  }
-
-  .guide-hint-text {
-    font-size: 10px;
-  }
-
-  .guide-hint-open {
-    padding: 4px 8px;
-    font-size: 10px;
-  }
-
   .guide-overlay {
     bottom: 150px;
     width: calc(100vw - 24px);

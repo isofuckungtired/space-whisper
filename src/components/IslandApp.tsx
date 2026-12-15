@@ -27,14 +27,9 @@ import ProfileModal from "./ui/ProfileModal";
 
 const WorldScene = dynamic(() => import("./canvas/WorldScene"), {
   ssr: false,
-  loading: () => (
-    <div className="loading-canvas">
-      <div className="loading-island">
-        <span className="pulse-ring" />
-        <span>正在生成南大島…</span>
-      </div>
-    </div>
-  ),
+  // No full-screen loader: keep the island background visible while the 3D
+  // bundle loads so entering never looks like another blocking intro screen.
+  loading: () => null,
 });
 
 function ZoomControls() {
