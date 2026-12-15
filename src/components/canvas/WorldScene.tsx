@@ -137,21 +137,23 @@ function CameraRig() {
   return null;
 }
 
-function PerfGuard({ enabled, onDegrade }: { enabled: boolean; onDegrade: () => void }) {
-  const t = useRef({ frames: 0, time: 0, bad: 0, done: false });
+function PerfGuard({ enabled, onLevel }: { enabled: boolean; onLevel: (level: number) => void }) {
+  const t = useRef({ frames: 0, time: 0, bad: 0, level: 0 });
   useFrame((_, delta) => {
-    if (!enabled || t.current.done) return;
+    if (!enabled) return;
     t.current.frames += 1;
     t.current.time += delta;
-    if (t.current.time >= 2.5) {
+    if (t.current.time >= 2) {
       const fps = t.current.frames / t.current.time;
-      if (fps < 28) t.current.bad += 1;
-      else t.current.bad = 0;
+      if (fps < 24) t.current.bad += 1;
+      else if (fps < 32) t.current.bad += 0.5;
+      else t.current.bad = Math.max(0, t.current.bad - 1);
       t.current.frames = 0;
       t.current.time = 0;
-      if (t.current.bad >= 2) {
-        t.current.done = true;
-        onDegrade();
+      const next = t.current.bad >= 3 ? 2 : t.current.bad >= 1.5 ? 1 : 0;
+      if (next !== t.current.level) {
+        t.current.level = next;
+        onLevel(next);
       }
     }
   });
@@ -160,9 +162,9 @@ function PerfGuard({ enabled, onDegrade }: { enabled: boolean; onDegrade: () => 
 
 export default function WorldScene() {
   const quality = useSceneQuality();
-  const [degraded, setDegraded] = useState(false);
-  const compact = quality.lowSpec || degraded;
-  const dpr = degraded ? Math.min(quality.dpr, 0.75) : quality.dpr;
+  const [level, setLevel] = useState(0);
+  const compact = quality.lowSpec || level >= 1;
+  const dpr = level >= 2 ? 0.6 : level >= 1 ? 0.72 : quality.dpr;
 
   return (
     <Canvas
@@ -215,7 +217,7 @@ export default function WorldScene() {
       </Suspense>
 
       <CameraRig />
-      <PerfGuard enabled={!quality.lowSpec && !degraded} onDegrade={() => setDegraded(true)} />
+      <PerfGuard enabled={!quality.lowSpec} onLevel={setLevel} />
     </Canvas>
   );
 }

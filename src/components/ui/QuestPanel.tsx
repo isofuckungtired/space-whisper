@@ -27,7 +27,7 @@ export default function QuestPanel() {
     {
       icon: Stamp,
       label: "收集 3 枚校園印章",
-      detail: `${Math.min(stamps.length, 3)} / 3`,
+      detail: `${Math.min(stamps.length, 3)} / 3（全島 ${stamps.length}/10）`,
       done: stamps.length >= 3,
     },
     {
@@ -39,7 +39,7 @@ export default function QuestPanel() {
     {
       icon: Gem,
       label: "收集 3 個校園彩蛋",
-      detail: `${Math.min(collectedItems.length, 3)} / 3`,
+      detail: `${Math.min(collectedItems.length, 3)} / 3（全島 ${collectedItems.length}/12）`,
       done: collectedItems.length >= 3,
     },
   ];

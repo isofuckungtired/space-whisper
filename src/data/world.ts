@@ -165,6 +165,54 @@ export const LANDMARKS: Landmark[] = [
       "南大人的熱血集散地。體育課、系際球賽、社團活動與龍舟隊練習都在此交會，場邊的加油聲是島上最真實的背景音。",
     funFact: "南大龍舟隊是校園特色運動代表之一，每年端午前後總能在水域看見他們練習的身影。",
   },
+  {
+    id: "library",
+    zone: "zone1",
+    name: "圖書館",
+    english: "NUTN Library",
+    position: [3.9, 4.2],
+    color: "#4E8C7A",
+    icon: "📚",
+    description:
+      "南大圖書館是校園裡最安靜也最有力量的地方。從期中考衝刺到專題資料蒐集，很多靈感都在這裡慢慢成形。",
+    funFact: "找一個靠窗的位置坐下來，你會發現南大的午後其實很適合想像未來。",
+  },
+  {
+    id: "wenhui",
+    zone: "zone2",
+    name: "文薈樓",
+    english: "Wenhui Building",
+    position: [-18.2, -0.8],
+    color: "#C7923A",
+    icon: "🏫",
+    description:
+      "文薈樓承載人文與語文相關課程的日常。走廊上的討論聲、朗讀聲與課堂報告，是人文小鎮最有溫度的背景音。",
+    funFact: "在人文學院附近散步，很容易遇到正在練習教案或分享故事的同學。",
+  },
+  {
+    id: "chengzheng",
+    zone: "zone1",
+    name: "誠正大樓",
+    english: "Chengzheng Building",
+    position: [-6.8, -1.8],
+    color: "#8B6A55",
+    icon: "🏢",
+    description:
+      "誠正大樓是校園行政與教學活動的重要據點之一。每天都有許多新鮮人從這裡開始認識南大。",
+    funFact: "辦事情、找教室、問路，很多南大人的日常都跟誠正大樓有關。",
+  },
+  {
+    id: "main-gate",
+    zone: "zone6",
+    name: "南大校門",
+    english: "NUTN Main Gate",
+    position: [0, 10.8],
+    color: "#2F7D5C",
+    icon: "⛩️",
+    description:
+      "踏進校門的那一刻，就是探索南大島的開始。從這裡往前走，六大學院與校園風景都在等你。",
+    funFact: "很多人第一次認識南大，就是從這個校門前的照片開始。",
+  },
 ];
 
 export const LANDMARK_BY_ID = Object.fromEntries(
@@ -208,6 +256,10 @@ export const SCENE_COLLIDERS: SceneCollider[] = [
   { x: 4.8, z: -14.2, r: 1.5 },
   { x: -5.0, z: 17.0, r: 1.9 },
   { x: 5.0, z: 17.0, r: 1.9 },
+  { x: 6.8, z: 1.2, r: 1.5 },
+  { x: -19.2, z: -0.8, r: 1.7 },
+  { x: -7.5, z: -1.8, r: 1.6 },
+  { x: 0, z: 9.2, r: 0.9 },
 ];
 
 export function getZoneAt(x: number, z: number): WorldZone["id"] {
@@ -284,4 +336,8 @@ export const COLLECTIBLES: Collectible[] = [
   { id: "eco-leaf", name: "綠能小葉子", emoji: "🍃", position: [-13.5, 13.2], zone: "zone4", description: "生態秘境裡飄下來的一片幸運葉。" },
   { id: "art-ticket", name: "藝術展票根", emoji: "🎫", position: [13.8, 13.5], zone: "zone5", description: "一場在雅音樓看完展的票根。" },
   { id: "sports-whistle", name: "球場哨子", emoji: "📣", position: [-1.5, -15.5], zone: "zone6", description: "操場邊撿到的哨子，彷彿聽見加油聲。" },
+  { id: "gate-photo", name: "校門打卡照", emoji: "📸", position: [1.8, 10.2], zone: "zone6", description: "在南大校門前拍下的第一張打卡照。" },
+  { id: "library-card", name: "借書證貼紙", emoji: "💳", position: [7.2, 4.8], zone: "zone1", description: "辦好借書證，代表你正式成為南大探險家。" },
+  { id: "wenhui-pen", name: "文薈鋼筆", emoji: "🖋️", position: [-19.5, 2.6], zone: "zone2", description: "一支在文薈樓課堂上靈感爆發時的鋼筆。" },
+  { id: "campus-bike", name: "校園單車鈴", emoji: "🚲", position: [18.5, 8.5], zone: "zone3", description: "叮鈴！騎著單車逛南大校園最舒服。" },
 ];

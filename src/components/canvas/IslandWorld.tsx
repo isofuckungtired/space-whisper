@@ -219,6 +219,16 @@ export function CentralPlaza() {
   );
 }
 
+
+function SignBoard({ position, color }: { position: [number, number, number]; color: string }) {
+  return (
+    <group position={position}>
+      <mesh castShadow position={[0, 0.75, 0]}><cylinderGeometry args={[0.05, 0.06, 1.5, 6]} /><meshStandardMaterial color="#7A6A58" roughness={0.9} /></mesh>
+      <mesh castShadow position={[0, 1.35, 0]}><boxGeometry args={[0.9, 0.45, 0.08]} /><meshStandardMaterial color={color} roughness={0.7} /></mesh>
+      <mesh position={[0, 1.35, 0.045]}><boxGeometry args={[0.72, 0.28, 0.01]} /><meshStandardMaterial color="#FFF8E8" roughness={0.8} /></mesh>
+    </group>
+  );
+}
 export function Buildings() {
   return (
     <group>
@@ -249,6 +259,9 @@ export function Buildings() {
       <Dorm position={[-5.0, 0, 17.0]} />
       <StudentCenter position={[5.0, 0, 17.0]} />
       <MainGate position={[0, 0, 8.55]} />
+      <TownBuilding position={[-18.8, 0, -0.8]} color="#F5E7C8" roof="#B97A42" awning="#D5A23C" variant={0} />
+      <TownBuilding position={[-7.5, 0, -1.8]} color="#EDE0D0" roof="#8A6A58" awning="#7BAE8E" variant={1} />
+      <SignBoard position={[6.8, 0, 1.2]} color="#4E8C7A" />
     </group>
   );
 }

@@ -170,9 +170,9 @@ export default function Player() {
       }
 
       const radius = Math.hypot(currentPosition.current.x, currentPosition.current.z);
-      if (radius > 22.2) {
-        currentPosition.current.x = (currentPosition.current.x / radius) * 22.2;
-        currentPosition.current.z = (currentPosition.current.z / radius) * 22.2;
+      if (radius > 23.8) {
+        currentPosition.current.x = (currentPosition.current.x / radius) * 23.8;
+        currentPosition.current.z = (currentPosition.current.z / radius) * 23.8;
       }
 
       const targetAngle = Math.atan2(moveVector.x, moveVector.z);

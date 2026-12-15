@@ -9,8 +9,8 @@ const MAP_H = 168;
 
 function project(x: number, z: number) {
   return {
-    x: 24 + ((x + 22) / 44) * 212,
-    y: 19 + ((z + 22) / 44) * 130,
+    x: 24 + ((x + 26) / 52) * 212,
+    y: 19 + ((z + 26) / 52) * 130,
   };
 }
 
