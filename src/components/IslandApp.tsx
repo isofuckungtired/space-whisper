@@ -248,7 +248,30 @@ export default function IslandApp() {
   return (
     <main className="app-shell">
       <div className="world-layer" aria-hidden="true">
-        {hasEntered ? (liteMode ? <div className="loading-canvas lite-map-bg"><div className="lite-map-card glass"><div className="text-[20px] font-black text-[#173b34]">南大島輕量模式</div><div className="mt-2 text-[13px] opacity-65">已停用 3D 場景以確保流暢。你仍可使用右上/下方選單、地圖、AI 學長姐、系所圖鑑與任務。</div><button type="button" className="btn-primary mt-4 !min-h-10" onClick={() => setLiteMode(false)}>嘗試開啟 3D</button></div></div> : <WorldScene />) : <div className="loading-canvas"><div className="loading-island"><span className="pulse-ring" /><span>準備進入南大島…</span></div></div>}
+        {hasEntered ? (
+          liteMode ? (
+            <div className="lite-map-bg">
+              <div className="lite-map-card glass">
+                <div className="text-[16px] font-black text-[#173b34]">南大島輕量模式</div>
+                <div className="mt-1 text-[12px] leading-relaxed opacity-65">
+                  3D 已暫停以確保流暢；可正常使用地圖、AI 學長姐、系所圖鑑與任務。
+                </div>
+                <button type="button" className="btn-primary mt-3 !min-h-9 !px-4 text-[12px]" onClick={() => setLiteMode(false)}>
+                  嘗試開啟 3D
+                </button>
+              </div>
+            </div>
+          ) : (
+            <WorldScene />
+          )
+        ) : (
+          <div className="loading-canvas">
+            <div className="loading-island">
+              <span className="pulse-ring" />
+              <span>準備進入南大島…</span>
+            </div>
+          </div>
+        )}
       </div>
       <div className="world-vignette" aria-hidden="true" />
       <div className="world-grain" aria-hidden="true" />
