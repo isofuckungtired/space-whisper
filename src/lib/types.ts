@@ -6,7 +6,7 @@ export type CollegeId =
   | "ecology"
   | "arts";
 
-export type ZoneId = "zone1" | "zone2" | "zone3" | "zone4" | "zone5" | "zone6";
+export type ZoneId = "zone1" | "zone2" | "zone3" | "zone4" | "zone5" | "zone6" | "zone7";
 
 export type PanelId =
   | "dept"

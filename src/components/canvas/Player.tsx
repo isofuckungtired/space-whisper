@@ -4,7 +4,7 @@ import { useEffect, useRef } from "react";
 import { useFrame, useThree } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import * as THREE from "three";
-import { COLLECTIBLES, LANDMARKS, NPC_POSITIONS, getZoneAt, isBlocked } from "@/data/world";
+import { COLLECTIBLES, LANDMARKS, NPC_POSITIONS, PORTALS, getZoneAt, isBlocked } from "@/data/world";
 import { controlState, isTypingTarget } from "@/lib/controls";
 import { useGameStore, type NearInteraction } from "@/store/useGameStore";
 import ChibiAvatar from "./ChibiAvatar";
@@ -42,6 +42,14 @@ function getNearestInteraction(x: number, z: number): NearInteraction | null {
     if (distance < 1.7 && distance < bestDistance) {
       bestDistance = distance;
       nearest = { type: "collectible", id: item.id };
+    }
+  }
+
+  for (const portal of PORTALS) {
+    const distance = Math.hypot(x - portal.position[0], z - portal.position[1]);
+    if (distance < 2.0 && distance < bestDistance) {
+      bestDistance = distance;
+      nearest = { type: "portal", id: portal.id };
     }
   }
 
@@ -169,10 +177,22 @@ export default function Player() {
         currentPosition.current.z = nextZ;
       }
 
-      const radius = Math.hypot(currentPosition.current.x, currentPosition.current.z);
-      if (radius > 23.8) {
-        currentPosition.current.x = (currentPosition.current.x / radius) * 23.8;
-        currentPosition.current.z = (currentPosition.current.z / radius) * 23.8;
+      // Main campus (Fucheng) + Rongyu satellite campus
+      const rx = currentPosition.current.x - 34;
+      const rz = currentPosition.current.z - 0;
+      const rongyuDist = Math.hypot(rx, rz);
+      const mainDist = Math.hypot(currentPosition.current.x, currentPosition.current.z);
+      const inRongyu = currentPosition.current.x > 26;
+      if (inRongyu) {
+        if (rongyuDist > 8.5) {
+          currentPosition.current.x = 34 + (rx / rongyuDist) * 8.5;
+          currentPosition.current.z = 0 + (rz / rongyuDist) * 8.5;
+        }
+      } else {
+        if (mainDist > 23.8) {
+          currentPosition.current.x = (currentPosition.current.x / mainDist) * 23.8;
+          currentPosition.current.z = (currentPosition.current.z / mainDist) * 23.8;
+        }
       }
 
       const targetAngle = Math.atan2(moveVector.x, moveVector.z);

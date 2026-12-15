@@ -2,7 +2,7 @@
 
 import { ChevronRight } from "lucide-react";
 import { COLLEGES } from "@/lib/knowledge";
-import { COLLECTIBLES, LANDMARK_BY_ID } from "@/data/world";
+import { COLLECTIBLES, LANDMARK_BY_ID, PORTALS } from "@/data/world";
 import { useGameStore } from "@/store/useGameStore";
 
 export default function NearPrompt() {
@@ -17,19 +17,28 @@ export default function NearPrompt() {
   const college = near.type === "npc" ? COLLEGES.find((item) => item.id === near.id) : null;
   const landmark = near.type === "landmark" ? LANDMARK_BY_ID[near.id] : null;
   const collectible = near.type === "collectible" ? COLLECTIBLES.find((i) => i.id === near.id) : null;
+  const portal = near.type === "portal" ? PORTALS.find((p) => p.id === near.id) : null;
 
-  if (!college && !landmark && !collectible) return null;
+  if (!college && !landmark && !collectible && !portal) return null;
 
   const label = college
     ? `與 ${college.npc.name} 聊聊 ${college.name}`
     : landmark
       ? `查看「${landmark?.name}」實景導覽`
-      : `撿起「${collectible?.emoji} ${collectible?.name}」`;
+      : collectible
+        ? `撿起「${collectible?.emoji} ${collectible?.name}」`
+        : `${portal?.emoji} ${portal?.name}`;
 
   const handleOpen = () => {
     if (college) openCollege(college.id);
     if (landmark) openLandmark(landmark.id);
     if (collectible) collectItem(collectible.id);
+    if (portal) {
+      const st = useGameStore.getState();
+      st.teleportTo(portal.targetZone, portal.target);
+      st.addToast({ title: portal.name, detail: portal.description, tone: "success" });
+      st.setNearInteraction(null);
+    }
   };
 
   return (

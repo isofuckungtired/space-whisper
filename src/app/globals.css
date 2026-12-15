@@ -513,7 +513,7 @@ a:focus-visible {
 .near-prompt {
   position: absolute;
   left: 50%;
-  bottom: 126px;
+  bottom: 214px;
   z-index: 25;
   display: flex;
   align-items: center;
@@ -1821,3 +1821,9 @@ a:focus-visible {
 /* lite mode */
 .lite-map-bg{background:radial-gradient(ellipse at 50% 30%, #bfe9d7 0%, #8fd3c6 45%, #6ab8b0 100%);display:grid;place-items:center;padding:24px;}
 .lite-map-card{max-width:520px;padding:24px;border-radius:24px;text-align:center;}
+
+/* near-prompt mobile */
+@media (max-width: 720px){
+  .near-prompt{ bottom: 236px; max-width: calc(100vw - 28px); }
+  .quick-chat-row{ max-width: calc(100vw - 20px); }
+}

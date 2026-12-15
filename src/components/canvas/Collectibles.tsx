@@ -4,7 +4,7 @@ import { useMemo, useRef } from "react";
 import { useFrame } from "@react-three/fiber";
 import { Html } from "@react-three/drei";
 import * as THREE from "three";
-import { COLLECTIBLES } from "@/data/world";
+import { COLLECTIBLES, PORTALS } from "@/data/world";
 import { useGameStore } from "@/store/useGameStore";
 
 function CollectibleItem({
@@ -165,6 +165,40 @@ function Pinwheel({ position, color }: { position: [number, number]; color: stri
   );
 }
 
+
+
+function PortalGate({ position, name, emoji, color }: { position: [number, number]; name: string; emoji: string; color: string }) {
+  const ref = useRef<THREE.Group>(null);
+  const isNear = useGameStore((state) => state.nearInteraction?.type === "portal" && (state.nearInteraction.id === "to-rongyu" ? name.includes("榮譽") : name.includes("府城")));
+  useFrame(({ clock }) => {
+    if (!ref.current) return;
+    ref.current.rotation.y = clock.elapsedTime * 0.8;
+    ref.current.position.y = 0.9 + Math.sin(clock.elapsedTime * 1.8) * 0.08;
+  });
+  return (
+    <group position={[position[0], 0.9, position[1]]}>
+      <mesh position={[0, -0.45, 0]} rotation={[-Math.PI / 2, 0, 0]}>
+        <ringGeometry args={[0.7, 0.95, 28]} />
+        <meshBasicMaterial color={color} transparent opacity={0.55} />
+      </mesh>
+      <group ref={ref}>
+        <mesh>
+          <torusGeometry args={[0.55, 0.08, 10, 28]} />
+          <meshStandardMaterial color={color} emissive={color} emissiveIntensity={isNear ? 1.4 : 0.7} roughness={0.2} metalness={0.2} />
+        </mesh>
+        <mesh rotation={[Math.PI / 2, 0, 0]}>
+          <torusGeometry args={[0.28, 0.05, 10, 20]} />
+          <meshStandardMaterial color="#FFF4D6" emissive="#FFF4D6" emissiveIntensity={0.4} />
+        </mesh>
+      </group>
+      <Html center distanceFactor={18} position={[0, 1.0, 0]} style={{ pointerEvents: "none" }}>
+        <div style={{ padding: "4px 10px", borderRadius: 999, background: "rgba(23,59,52,0.9)", color: "#FFF8EA", fontSize: 11, fontWeight: 800, whiteSpace: "nowrap", fontFamily: '"Noto Sans TC", sans-serif' }}>
+          {emoji} {name}（按 E）
+        </div>
+      </Html>
+    </group>
+  );
+}
 export default function Collectibles({ compact = false }: { compact?: boolean }) {
   return (
     <group>
@@ -174,6 +208,9 @@ export default function Collectibles({ compact = false }: { compact?: boolean })
       <LuckyMailbox compact={compact} />
       <Pinwheel position={[-10.5, 12.8]} color="#75C99B" />
       <Pinwheel position={[11.2, -8.5]} color="#7EC8E8" />
+      {PORTALS.map((p) => (
+        <PortalGate key={p.id} position={p.position} name={p.name} emoji={p.emoji} color={p.id === "to-rongyu" ? "#3FA7A0" : "#F4C95D"} />
+      ))}
     </group>
   );
 }

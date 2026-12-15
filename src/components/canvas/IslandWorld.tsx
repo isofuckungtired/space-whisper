@@ -229,6 +229,43 @@ function SignBoard({ position, color }: { position: [number, number, number]; co
     </group>
   );
 }
+
+export function RongyuCampus() {
+  return (
+    <group position={[34, 0, 0]}>
+      <mesh position={[0, -0.52, 0]} receiveShadow castShadow>
+        <cylinderGeometry args={[9.2, 8.8, 1.15, 14]} />
+        <meshStandardMaterial color="#D8CFA6" roughness={0.95} flatShading />
+      </mesh>
+      <mesh position={[0, 0.13, 0]} receiveShadow castShadow>
+        <cylinderGeometry args={[8.8, 9.0, 0.36, 14]} />
+        <meshStandardMaterial color="#8BCB8A" roughness={0.96} flatShading />
+      </mesh>
+      <mesh position={[0, 0.35, 0]} receiveShadow>
+        <cylinderGeometry args={[2.2, 2.2, 0.08, 20]} />
+        <meshStandardMaterial color="#F5EBCF" roughness={1} />
+      </mesh>
+      <group position={[0, 0, -1.5]}>
+        <mesh castShadow receiveShadow position={[0, 1.1, 0]}><boxGeometry args={[4.2, 2.0, 2.8]} /><meshStandardMaterial color="#DCEEF0" roughness={0.8} flatShading /></mesh>
+        <mesh castShadow position={[0, 2.25, 0]}><boxGeometry args={[4.5, 0.22, 3.1]} /><meshStandardMaterial color="#3FA7A0" roughness={0.75} /></mesh>
+        <mesh position={[0, 0.8, 1.42]}><boxGeometry args={[1.0, 1.0, 0.08]} /><meshStandardMaterial color="#FFF8E8" roughness={0.7} /></mesh>
+        <mesh position={[0, 1.55, 1.45]}><boxGeometry args={[2.8, 0.18, 0.04]} /><meshStandardMaterial color="#FFF8E8" /></mesh>
+      </group>
+      <group position={[-3.8, 0, 2.4]}>
+        <mesh castShadow position={[0, 0.7, 0]}><cylinderGeometry args={[0.12, 0.2, 1.4, 6]} /><meshStandardMaterial color="#8A6241" roughness={0.95} flatShading /></mesh>
+        <mesh castShadow position={[0, 1.55, 0]}><icosahedronGeometry args={[0.86, 0]} /><meshStandardMaterial color="#6BAE6A" roughness={0.92} flatShading /></mesh>
+      </group>
+      <group position={[3.8, 0, 2.6]}>
+        <mesh castShadow position={[0, 0.7, 0]}><cylinderGeometry args={[0.12, 0.2, 1.4, 6]} /><meshStandardMaterial color="#8A6241" roughness={0.95} flatShading /></mesh>
+        <mesh castShadow position={[0, 1.55, 0]}><icosahedronGeometry args={[0.86, 0]} /><meshStandardMaterial color="#4F9A6A" roughness={0.92} flatShading /></mesh>
+      </group>
+      <mesh position={[0, 0.02, 5.2]} rotation={[-Math.PI / 2, 0, 0]}>
+        <planeGeometry args={[2.2, 3.2]} />
+        <meshStandardMaterial color="#F6EBCF" roughness={1} />
+      </mesh>
+    </group>
+  );
+}
 export function Buildings() {
   return (
     <group>

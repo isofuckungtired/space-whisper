@@ -9,7 +9,7 @@ const MAP_H = 168;
 
 function project(x: number, z: number) {
   return {
-    x: 24 + ((x + 26) / 52) * 212,
+    x: 24 + ((x + 26) / 66) * 212,
     y: 19 + ((z + 26) / 52) * 130,
   };
 }

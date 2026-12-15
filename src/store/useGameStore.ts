@@ -11,7 +11,7 @@ import type {
 import { FAST_TRAVEL_POSITIONS, ZONES } from "@/data/world";
 
 export interface NearInteraction {
-  type: "npc" | "landmark" | "collectible";
+  type: "npc" | "landmark" | "collectible" | "portal";
   id: string;
 }
 
@@ -53,7 +53,7 @@ interface GameState {
   logout: () => void;
   setPosition: (position: [number, number], zone: ZoneId) => void;
   setZone: (zone: ZoneId) => void;
-  teleportTo: (zone: ZoneId) => void;
+  teleportTo: (zone: ZoneId, position?: [number, number]) => void;
   setCameraZoom: (zoom: number) => void;
   setNearInteraction: (near: NearInteraction | null) => void;
   openPanel: (panel: Exclude<PanelId, null>) => void;
@@ -143,10 +143,10 @@ export const useGameStore = create<GameState>()(
             : [...state.visitedZones, zone],
         })),
 
-      teleportTo: (zone) => {
+      teleportTo: (zone, position) => {
         const target = ZONES.find((item) => item.id === zone);
         set((state) => ({
-          position: FAST_TRAVEL_POSITIONS[zone],
+          position: position ?? FAST_TRAVEL_POSITIONS[zone],
           zone,
           visitedZones: state.visitedZones.includes(zone)
             ? state.visitedZones

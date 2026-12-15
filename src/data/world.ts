@@ -85,6 +85,20 @@ export const ZONES: WorldZone[] = [
     icon: "🏀",
     colleges: [],
   },
+  {
+    id: "zone7",
+    name: "榮譽校區",
+    shortName: "榮譽校區",
+    subtitle: "跨校區探索新舞台",
+    realWorld: "榮譽校區（導覽延伸區）",
+    description:
+      "透過傳送門來到榮譽校區導覽區，感受南大不同校區的學習氛圍與空間特色。這裡作為探索延伸點，讓你把府城校區與榮譽校區串成一趟完整旅程。",
+    color: "#3FA7A0",
+    position: [34, 0],
+    size: 8,
+    icon: "🌀",
+    colleges: [],
+  },
 ];
 
 export const ZONE_BY_ID = Object.fromEntries(ZONES.map((zone) => [zone.id, zone])) as Record<
@@ -213,6 +227,54 @@ export const LANDMARKS: Landmark[] = [
       "踏進校門的那一刻，就是探索南大島的開始。從這裡往前走，六大學院與校園風景都在等你。",
     funFact: "很多人第一次認識南大，就是從這個校門前的照片開始。",
   },
+  {
+    id: "dorm-area",
+    zone: "zone6",
+    name: "學生宿舍區",
+    english: "Dorm Area",
+    position: [-5.2, 19.2],
+    color: "#D98B52",
+    icon: "🛏️",
+    description:
+      "宿舍區是南大生活感最濃的地方。下課後的聊天、宵夜與社團約定，很多都從這裡出發。",
+    funFact: "導覽路線建議：校門 → 宿舍區 → 操場 → 紅樓，感受最日常的南大生活。",
+  },
+  {
+    id: "track-field",
+    zone: "zone6",
+    name: "操場跑道",
+    english: "Track Field",
+    position: [-2.8, 14.8],
+    color: "#6BAE6A",
+    icon: "🏃",
+    description:
+      "操場跑道是體育課、社團練習與傍晚散步的熱門地點。繞一圈，就能感受到校園的活力。",
+    funFact: "傍晚時分的操場最有人氣，是認識南大日常節奏的好地方。",
+  },
+  {
+    id: "sicheng-hall",
+    zone: "zone2",
+    name: "思誠樓周邊",
+    english: "Sicheng Area",
+    position: [-11.2, -2.6],
+    color: "#C88A3D",
+    icon: "🧭",
+    description:
+      "思誠樓周邊連結人文學院的學習與生活動線，是府城校區散步導覽的必經路段。",
+    funFact: "導覽路線建議：紅樓 → 誠正大樓 → 思誠樓 → 文薈樓 → 柏楊文物館。",
+  },
+  {
+    id: "honor-gate",
+    zone: "zone7",
+    name: "榮譽校區導覽站",
+    english: "Rongyu Campus Stop",
+    position: [34.0, 2.8],
+    color: "#3FA7A0",
+    icon: "🌀",
+    description:
+      "這裡是榮譽校區探索的起點。透過傳送門往返府城校區，串起南大雙校區的導覽旅程。",
+    funFact: "想回府城校區？走到傳送門按 E 就能立即返回。",
+  },
 ];
 
 export const LANDMARK_BY_ID = Object.fromEntries(
@@ -226,6 +288,7 @@ export const FAST_TRAVEL_POSITIONS: Record<WorldZone["id"], [number, number]> = 
   zone4: [-6.4, -9.4],
   zone5: [6.4, -9.4],
   zone6: [0, 11.3],
+  zone7: [34, 4.5],
 };
 
 export const NPC_POSITIONS: Record<string, [number, number]> = {
@@ -318,6 +381,38 @@ export const SEED_WISHES = [
 ];
 
 
+
+
+export interface Portal {
+  id: string;
+  name: string;
+  emoji: string;
+  position: [number, number];
+  target: [number, number];
+  targetZone: WorldZone["id"];
+  description: string;
+}
+
+export const PORTALS: Portal[] = [
+  {
+    id: "to-rongyu",
+    name: "前往榮譽校區",
+    emoji: "🌀",
+    position: [20.5, 6.5],
+    target: [34, 4.8],
+    targetZone: "zone7",
+    description: "傳送到榮譽校區導覽區",
+  },
+  {
+    id: "to-fucheng",
+    name: "返回府城校區",
+    emoji: "⛩️",
+    position: [31.5, 4.8],
+    target: [18.8, 6.2],
+    targetZone: "zone3",
+    description: "傳送回府城校區",
+  },
+];
 export interface Collectible {
   id: string;
   name: string;

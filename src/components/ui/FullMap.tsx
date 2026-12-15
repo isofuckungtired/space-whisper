@@ -6,8 +6,8 @@ import { useGameStore } from "@/store/useGameStore";
 
 function project(x: number, z: number) {
   return {
-    x: 30 + ((x + 22) / 44) * 280,
-    y: 28 + ((z + 22) / 44) * 236,
+    x: 30 + ((x + 26) / 66) * 280,
+    y: 28 + ((z + 26) / 52) * 236,
   };
 }
 
@@ -154,7 +154,7 @@ export default function FullMap() {
                   <span className="h-2 w-2 rounded-full bg-[#F2785C]" />
                   你的位置
                 </span>
-                <span className="opacity-40">已探索 {visitedZones.length} / 6 分區</span>
+                <span className="opacity-40">已探索 {visitedZones.length} / {ZONES.length} 分區</span>
               </div>
             </div>
 
@@ -209,10 +209,17 @@ export default function FullMap() {
               <span className="grid h-8 w-8 flex-none place-items-center rounded-full bg-white text-[13px]">
                 💡
               </span>
-              <p className="text-[11px] leading-relaxed opacity-50">
-                走近學院 NPC 或地標時，畫面下方會出現互動提示。按 <b className="font-black">E</b>{" "}
-                開啟系所圖鑑或實景導覽；完成學院試煉可獲得徽章，收集六個地標印章則能完成島嶼護照。
-              </p>
+              <div className="min-w-0 flex-1">
+                <p className="text-[11px] leading-relaxed opacity-50">
+                  走近學院 NPC、地標或傳送門時，畫面下方會出現互動提示。按 <b className="font-black">E</b>{" "}
+                  開啟導覽或使用傳送門。
+                </p>
+                <div className="mt-2 flex flex-wrap gap-1.5 text-[10px] font-bold">
+                  <span className="rounded-full bg-white/70 px-2 py-1">府城路線：校門 → 宿舍 → 操場 → 紅樓 → 圖書館</span>
+                  <span className="rounded-full bg-white/70 px-2 py-1">人文路線：紅樓 → 誠正 → 思誠 → 文薈 → 柏楊館</span>
+                  <span className="rounded-full bg-white/70 px-2 py-1">雙校區：府城傳送門 → 榮譽校區 → 返回府城</span>
+                </div>
+              </div>
             </div>
           </div>
         </div>

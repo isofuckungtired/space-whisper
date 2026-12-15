@@ -5,6 +5,7 @@ import { useEffect } from "react";
 import { Minus, Plus } from "lucide-react";
 import { ALL_DEPARTMENTS, COLLEGES } from "@/lib/knowledge";
 import { isTypingTarget } from "@/lib/controls";
+import { PORTALS } from "@/data/world";
 import { useGameStore } from "@/store/useGameStore";
 import IntroScreen from "./ui/IntroScreen";
 import TopBar from "./ui/TopBar";
@@ -191,6 +192,13 @@ export default function IslandApp() {
         } else if (near.type === "collectible") {
           state.collectItem(near.id);
           state.setNearInteraction(null);
+        } else if (near.type === "portal") {
+          const portal = PORTALS.find((p) => p.id === near.id);
+          if (portal) {
+            state.teleportTo(portal.targetZone, portal.target);
+            state.addToast({ title: portal.name, detail: portal.description, tone: "success" });
+            state.setNearInteraction(null);
+          }
         }
         return;
       }
