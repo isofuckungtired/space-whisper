@@ -1,289 +1,682 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-Hant">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>南大島 NUTN Island</title>
-  <meta name="description" content="南大島：以 2.5D 視角探索國立臺南大學府城校區與榮譽校區的互動校園地圖。" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;800&family=Baloo+2:wght@600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./style.css" />
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#F4F6F2" />
+  <meta name="description" content="空間微語 SpaceWhisper — 面向低語義表達者的 WebAR 多模態空間社交應用。用分身、姿態與環境，替你說出此刻的感受。" />
+  <title>空間微語 SpaceWhisper</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div id="app">
-    <!-- AUTH -->
-    <section id="auth-screen" class="screen active">
-      <div class="auth-bg">
-        <div class="cloud cloud-a"></div>
-        <div class="cloud cloud-b"></div>
-        <div class="cloud cloud-c"></div>
-        <div class="island-decor"></div>
+  <div class="ambient ambient-a"></div>
+  <div class="ambient ambient-b"></div>
+
+  <!-- ==================== ONBOARDING ==================== -->
+  <section id="screen-onboarding" class="screen screen-active" aria-label="引導頁">
+    <div class="onboard-wrap">
+      <div class="onboard-hero">
+        <div class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 120 120" width="120" height="120" fill="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="g-bubble" x1="20" y1="20" x2="100" y2="100" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#B8D8C8"/><stop offset="1" stop-color="#DCEAE3"/>
+              </linearGradient>
+              <linearGradient id="g-pin" x1="60" y1="30" x2="60" y2="95" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#7FAF9A"/><stop offset="1" stop-color="#5E9480"/>
+              </linearGradient>
+            </defs>
+            <circle cx="60" cy="56" r="44" fill="url(#g-bubble)"/>
+            <circle cx="60" cy="56" r="44" stroke="#9FC5B3" stroke-width="1.5"/>
+            <path d="M60 32c-11 0-20 8.8-20 19.6 0 14.7 20 34.4 20 34.4s20-19.7 20-34.4C80 40.8 71 32 60 32z" fill="url(#g-pin)"/>
+            <circle cx="60" cy="51" r="8" fill="#F4F6F2"/>
+            <circle cx="60" cy="49" r="3.2" fill="#7FAF9A"/>
+            <path d="M54.5 56.5c0-3 2.5-4.5 5.5-4.5s5.5 1.5 5.5 4.5" fill="#7FAF9A" stroke="#7FAF9A" stroke-linecap="round"/>
+            <path d="M85 44c2.5 2.5 4 5.8 4 9.5s-1.5 7-4 9.5" stroke="#8FB7A5" stroke-width="2" stroke-linecap="round"/>
+            <path d="M91 39c4 4 6.5 9.2 6.5 15s-2.5 11-6.5 15" stroke="#A8CABB" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M28 30l2 4 4 2-4 2-2 4-2-4-4-2 4-2 2-4z" fill="#E8CFAE"/>
+            <path d="M92 78l1.5 3 3 1.5-3 1.5-1.5 3-1.5-3-3-1.5 3-1.5 1.5-3z" fill="#DCC4A8"/>
+          </svg>
+        </div>
+        <p class="eyebrow">A gentle space for unspoken feelings</p>
+        <h1 class="brand-title">
+          <span class="brand-title-zh">空間微語</span>
+          <span class="brand-title-en">SpaceWhisper</span>
+        </h1>
+        <p class="brand-tagline">把此刻的感受，留在這個地方。<br /><span class="tagline-soft">不必組織成完整的句子，也能被溫柔接住。</span></p>
       </div>
-      <div class="auth-wrap">
-        <div class="brand-panel">
-          <p class="eyebrow">NUTN ISLAND</p>
-          <h1 class="brand-title">南大島</h1>
-          <p class="brand-sub">國立臺南大學 2.5D 校園探索</p>
-          <div class="brand-pills">
-            <span class="pill">府城校區</span>
-            <span class="pill">榮譽校區</span>
-            <span class="pill">6 大學院</span>
-            <span class="pill">系所探索</span>
-          </div>
-          <div class="brand-note">
-            <p>用自己的分身走進南大，認識每個學院與科系的特色。</p>
-            <ul class="feature-list">
-              <li><span class="dot" style="--d:#ff7a59"></span>自訂虛擬化身</li>
-              <li><span class="dot" style="--d:#4ecdc4"></span>依真實校區分布探索</li>
-              <li><span class="dot" style="--d:#ffd166"></span>收集系所知識徽章</li>
-            </ul>
-          </div>
+
+      <div class="onboard-card">
+        <div class="onboard-pills">
+          <span class="pill"><span class="pill-dot" style="--dot:#8FB7A5"></span>零文字門檻</span>
+          <span class="pill"><span class="pill-dot" style="--dot:#E6C89A"></span>環境即語境</span>
+          <span class="pill"><span class="pill-dot" style="--dot:#C9B8D9"></span>低壓力共鳴</span>
         </div>
-
-        <div class="auth-card card">
-          <div class="tab-row" role="tablist" aria-label="登入註冊切換">
-            <button class="tab-btn active" data-auth-tab="login" role="tab" aria-selected="true">登入</button>
-            <button class="tab-btn" data-auth-tab="register" role="tab" aria-selected="false">註冊</button>
-          </div>
-
-          <form id="login-form" class="auth-form" autocomplete="on">
-            <label class="field">
-              <span>帳號（Email 或學號）</span>
-              <input type="text" id="login-account" required placeholder="例如：nutn@example.com" />
-            </label>
-            <label class="field">
-              <span>密碼</span>
-              <input type="password" id="login-password" required placeholder="輸入密碼" />
-            </label>
-            <p id="login-msg" class="form-msg" aria-live="polite"></p>
-            <button type="submit" class="btn primary full">進入南大島</button>
-            <p class="hint">示範帳號會儲存在本機瀏覽器（localStorage），不會上傳。</p>
-          </form>
-
-          <form id="register-form" class="auth-form hidden" autocomplete="on">
-            <label class="field">
-              <span>暱稱</span>
-              <input type="text" id="reg-name" required maxlength="16" placeholder="你在南大島的名字" />
-            </label>
-            <label class="field">
-              <span>帳號（Email 或學號）</span>
-              <input type="text" id="reg-account" required placeholder="用來登入的帳號" />
-            </label>
-            <label class="field">
-              <span>密碼</span>
-              <input type="password" id="reg-password" required minlength="4" placeholder="至少 4 碼" />
-            </label>
-            <label class="field">
-              <span>確認密碼</span>
-              <input type="password" id="reg-password2" required minlength="4" placeholder="再輸入一次" />
-            </label>
-            <p id="register-msg" class="form-msg" aria-live="polite"></p>
-            <button type="submit" class="btn primary full">建立帳號並開始</button>
-          </form>
-        </div>
-      </div>
-    </section>
-
-    <!-- AVATAR -->
-    <section id="avatar-screen" class="screen">
-      <div class="avatar-wrap">
-        <div class="avatar-left card">
-          <p class="eyebrow">CHARACTER</p>
-          <h2>打造你的南大分身</h2>
-          <p class="muted">這個角色會出現在校園裡，代表你探索南大島。</p>
-
-          <div class="avatar-preview-box">
-            <canvas id="avatar-canvas" width="320" height="360" aria-label="角色預覽" role="img"></canvas>
-            <div class="avatar-preview-name" id="avatar-preview-name">南大新生</div>
-          </div>
-          <p class="hint center">預覽會即時更新</p>
-        </div>
-
-        <div class="avatar-right card">
-          <div class="field">
-            <span>角色名稱</span>
-            <input type="text" id="av-name" maxlength="16" placeholder="例如：小南" />
-          </div>
-          <div class="field">
-            <span>身份稱號</span>
-            <select id="av-title">
-              <option value="新生探險家">新生探險家</option>
-              <option value="校園嚮導">校園嚮導</option>
-              <option value="系所收藏家">系所收藏家</option>
-              <option value="研究冒險者">研究冒險者</option>
-            </select>
-          </div>
-
-          <div class="opt-grid">
-            <div class="field">
-              <span>膚色</span>
-              <div class="swatches" id="opt-skin">
-                <button class="swatch" data-value="#F6D7B0" style="--c:#F6D7B0"></button>
-                <button class="swatch" data-value="#EBC59A" style="--c:#EBC59A"></button>
-                <button class="swatch" data-value="#D8A97A" style="--c:#D8A97A"></button>
-                <button class="swatch" data-value="#B97C5A" style="--c:#B97C5A"></button>
-              </div>
+        <div class="onboard-features">
+          <div class="feature-row">
+            <div class="feature-icon fi-mint">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.2"/><path d="M5 20c0-3.6 3.1-6 7-6s7 2.4 7 6"/><path d="M17.5 8.5c1.5.5 2.5 1.8 2.5 3.2M2 11.7c0-1.4 1-2.7 2.5-3.2"/></svg>
             </div>
-            <div class="field">
-              <span>髮色</span>
-              <div class="swatches" id="opt-hair">
-                <button class="swatch" data-value="#2F2A2A" style="--c:#2F2A2A"></button>
-                <button class="swatch" data-value="#6B4A2D" style="--c:#6B4A2D"></button>
-                <button class="swatch" data-value="#D48B4E" style="--c:#D48B4E"></button>
-                <button class="swatch" data-value="#4A6FA5" style="--c:#4A6FA5"></button>
-              </div>
-            </div>
-            <div class="field">
-              <span>上衣顏色</span>
-              <div class="swatches" id="opt-shirt">
-                <button class="swatch" data-value="#FF7A59" style="--c:#FF7A59"></button>
-                <button class="swatch" data-value="#4ECDC4" style="--c:#4ECDC4"></button>
-                <button class="swatch" data-value="#5B8DEF" style="--c:#5B8DEF"></button>
-                <button class="swatch" data-value="#8BC34A" style="--c:#8BC34A"></button>
-                <button class="swatch" data-value="#F6C445" style="--c:#F6C445"></button>
-              </div>
-            </div>
-            <div class="field">
-              <span>褲子/裙子顏色</span>
-              <div class="swatches" id="opt-pants">
-                <button class="swatch" data-value="#3E4A61" style="--c:#3E4A61"></button>
-                <button class="swatch" data-value="#6D7B8D" style="--c:#6D7B8D"></button>
-                <button class="swatch" data-value="#2F6F62" style="--c:#2F6F62"></button>
-                <button class="swatch" data-value="#8D5A4A" style="--c:#8D5A4A"></button>
-              </div>
-            </div>
-          </div>
-
-          <div class="field">
-            <span>配件</span>
-            <div class="choice-row" id="opt-acc">
-              <button class="choice-btn" data-value="none">無</button>
-              <button class="choice-btn" data-value="cap">帽子</button>
-              <button class="choice-btn" data-value="backpack">後背包</button>
-              <button class="choice-btn" data-value="ribbon">髮帶</button>
-            </div>
-          </div>
-
-          <p id="avatar-msg" class="form-msg" aria-live="polite"></p>
-          <div class="action-row">
-            <button id="avatar-back" class="btn ghost">返回</button>
-            <button id="avatar-save" class="btn primary">儲存並進入校園</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- GAME -->
-    <section id="game-screen" class="screen">
-      <div id="game-ui">
-        <header class="topbar">
-          <div class="topbar-left">
-            <div class="logo-badge">南大島</div>
-            <div class="campus-switch" aria-label="校區切換">
-              <button class="campus-btn active" data-campus="fucheng">府城校區</button>
-              <button class="campus-btn" data-campus="rongyu">榮譽校區</button>
-            </div>
-          </div>
-          <div class="topbar-right">
-            <div class="progress-pill" title="探索進度">
-              <span class="progress-label">探索徽章</span>
-              <strong id="progress-text">0 / 0</strong>
-            </div>
-            <div class="player-chip">
-              <span id="player-chip-name">玩家</span>
-              <button id="btn-edit-avatar" class="mini-btn" title="編輯角色">角色</button>
-              <button id="btn-logout" class="mini-btn danger" title="登出">登出</button>
-            </div>
-          </div>
-        </header>
-
-        <aside id="side-panel" class="panel card">
-          <div class="panel-head">
             <div>
-              <p class="eyebrow">EXPLORE</p>
-              <h3 id="panel-title">府城校區導覽</h3>
-            </div>
-            <button id="panel-toggle" class="mini-btn" aria-label="收合面板">收合</button>
-          </div>
-          <div class="panel-body" id="panel-body">
-            <div class="search-box">
-              <input id="place-search" type="text" placeholder="搜尋學院 / 系所 / 建築…" />
-            </div>
-            <div class="filter-row">
-              <button class="filter-btn active" data-filter="all">全部</button>
-              <button class="filter-btn" data-filter="college">學院</button>
-              <button class="filter-btn" data-filter="dept">系所</button>
-              <button class="filter-btn" data-filter="building">地標</button>
-            </div>
-            <div id="place-list" class="place-list"></div>
-          </div>
-        </aside>
-
-        <section id="info-panel" class="panel card hidden">
-          <button id="info-close" class="close-btn" aria-label="關閉">×</button>
-          <p class="eyebrow" id="info-type">地點</p>
-          <h3 id="info-name">地點名稱</h3>
-          <p id="info-meta" class="meta-line"></p>
-          <div id="info-desc" class="info-desc"></div>
-          <div id="info-tags" class="tag-row"></div>
-          <div id="info-extra" class="info-extra"></div>
-          <div class="info-actions">
-            <button id="btn-visit" class="btn primary small">標記已探索</button>
-            <button id="btn-focus" class="btn ghost small">帶我去這裡</button>
-          </div>
-        </section>
-
-        <div id="hud">
-          <div class="hud-card">
-            <div class="hud-title">操作</div>
-            <div class="hud-keys">
-              <span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / 方向鍵 移動</span>
-              <span><kbd>Shift</kbd> 慢走</span>
-              <span>滑鼠拖曳旋轉視角・滾輪縮放</span>
+              <p class="feature-title">用分身姿態代替長文</p>
+              <p class="feature-desc">選一個動作、一點氣場、幾個關鍵字，就完成一次真實的表達。</p>
             </div>
           </div>
-          <div class="hud-card hint-card" id="hint-card">
-            <span id="hint-text">靠近建築按 <kbd>E</kbd> 或點擊可查看資訊</span>
+          <div class="feature-row">
+            <div class="feature-icon fi-sand">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-6.2-7-11.2a7 7 0 1 1 14 0c0 5-7 11.2-7 11.2z"/><circle cx="12" cy="10" r="2.7"/></svg>
+            </div>
+            <div>
+              <p class="feature-title">把感受放在真實地點</p>
+              <p class="feature-desc">地點替你說出背景。圖書館角落、樹下長椅，都是一種語氣。</p>
+            </div>
+          </div>
+          <div class="feature-row">
+            <div class="feature-icon fi-lilac">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.8 8.6a4.5 4.5 0 0 0-7.8-3L12 6.7l-1-1.1a4.5 4.5 0 0 0-7.8 3c-.4 2 .3 4.2 1.9 5.7L12 21l6.9-6.7c1.6-1.5 2.3-3.7 1.9-5.7z"/></svg>
+            </div>
+            <div>
+              <p class="feature-title">用小道具輕輕回應</p>
+              <p class="feature-desc">遞一杯奶茶、披一條毛毯，不用想措辭也能傳達「我懂」。</p>
+            </div>
           </div>
         </div>
 
-        <div id="minimap-wrap" class="card">
-          <div class="minimap-head">
-            <span>小地圖</span>
-            <span id="minimap-campus">府城校區</span>
-          </div>
-          <canvas id="minimap" width="220" height="170" aria-label="小地圖"></canvas>
+        <div class="onboard-actions">
+          <button id="btn-start-ar" class="btn-primary">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+            <span>允許相機與定位，開始探索</span>
+          </button>
+          <button id="btn-start-map" class="btn-secondary">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+            <span>先用地圖模式看看</span>
+          </button>
+          <p class="onboard-note">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px" aria-hidden="true"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            相機畫面僅在你的裝置上顯示，不會上傳。
+          </p>
         </div>
-
-        <div id="mobile-controls" aria-label="行動裝置控制">
-          <div class="dpad">
-            <button data-move="up" class="dpad-btn">▲</button>
-            <div class="dpad-mid">
-              <button data-move="left" class="dpad-btn">◀</button>
-              <button data-move="down" class="dpad-btn">▼</button>
-              <button data-move="right" class="dpad-btn">▶</button>
-            </div>
-          </div>
-          <button id="btn-interact" class="interact-btn">探索<br><small>E</small></button>
-        </div>
-
-        <div id="toast" class="toast" aria-live="polite"></div>
       </div>
+      <p class="onboard-footer">一個為安靜的人，留一點溫柔空間的地方。</p>
+    </div>
+  </section>
 
-      <div id="canvas-wrap">
-        <canvas id="game-canvas"></canvas>
+  <!-- ==================== APP SHELL ==================== -->
+  <div id="app-shell" class="app-shell hidden" aria-label="主應用">
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="topbar-brand">
+          <span class="topbar-logo" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none"><path d="M12 2C8.1 2 5 5.1 5 8.9c0 5.2 7 12.1 7 12.1s7-6.9 7-12.1C19 5.1 15.9 2 12 2z" fill="#7FAF9A"/><circle cx="12" cy="9" r="3" fill="#F4F6F2"/></svg>
+          </span>
+          <span class="topbar-name">空間微語</span>
+        </div>
+        <span id="status-pill" class="status-pill">
+          <span class="status-dot"></span>
+          <span id="status-text">探索中</span>
+        </span>
       </div>
-    </section>
+      <div class="topbar-right">
+        <button id="btn-notif" class="icon-btn" aria-label="通知" title="通知">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 7-3 7h18s-3 0-3-7"/><path d="M13.7 21a2 2 0 0 1-3.4 0"/></svg>
+          <span id="notif-badge" class="badge hidden">0</span>
+        </button>
+        <button id="btn-profile" class="avatar-btn" aria-label="我的分身與足跡" title="我的分身">
+          <span id="topbar-avatar" class="avatar-mini"></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main content -->
+    <main class="main-area">
+      <!-- MAP VIEW -->
+      <section id="view-map" class="view view-active" aria-label="探索地圖視角">
+        <div class="map-stage">
+          <div class="map-toolbar">
+            <div>
+              <p class="view-kicker">EXPLORE MAP</p>
+              <h2 class="view-title">附近的微語角落</h2>
+              <p class="view-sub">每一個小分身，都是此刻被留下的一點心情。</p>
+            </div>
+            <div class="map-legend">
+              <span class="legend-item"><span class="legend-dot" style="--c:#8FB7A5"></span>安靜</span>
+              <span class="legend-item"><span class="legend-dot" style="--c:#E6C89A"></span>求陪伴</span>
+              <span class="legend-item"><span class="legend-dot" style="--c:#B9C7E6"></span>放空</span>
+            </div>
+          </div>
+
+          <div class="map-canvas-wrap" id="map-canvas-wrap">
+            <!-- SVG Map -->
+            <svg id="map-svg" class="map-svg" viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="校園抽象地圖，顯示附近的分身位置">
+              <defs>
+                <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                  <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#DCE7E1" stroke-width="0.8"/>
+                </pattern>
+                <filter id="softShadow" x="-10%" y="-10%" width="130%" height="140%">
+                  <feDropShadow dx="0" dy="4" stdDeviation="4" flood-color="#8FA79A" flood-opacity="0.18"/>
+                </filter>
+                <radialGradient id="lawnG" cx="50%" cy="40%" r="60%">
+                  <stop offset="0%" stop-color="#DCEFE2"/>
+                  <stop offset="100%" stop-color="#C9DFC9"/>
+                </radialGradient>
+                <radialGradient id="waterG" cx="40%" cy="35%" r="65%">
+                  <stop offset="0%" stop-color="#D8EAF2"/>
+                  <stop offset="100%" stop-color="#C2D9E8"/>
+                </radialGradient>
+              </defs>
+              <!-- base -->
+              <rect x="0" y="0" width="1000" height="700" fill="#EEF3EE"/>
+              <rect x="0" y="0" width="1000" height="700" fill="url(#grid)" opacity="0.55"/>
+              <!-- soft zones -->
+              <ellipse cx="280" cy="260" rx="210" ry="150" fill="url(#lawnG)" opacity="0.9"/>
+              <ellipse cx="760" cy="470" rx="180" ry="130" fill="url(#lawnG)" opacity="0.75"/>
+              <ellipse cx="760" cy="210" rx="150" ry="100" fill="url(#waterG)" opacity="0.85"/>
+              <!-- paths -->
+              <path d="M80 620 C 220 560, 340 520, 480 520 S 720 560, 920 480" fill="none" stroke="#F6F2EA" stroke-width="54" stroke-linecap="round"/>
+              <path d="M480 520 L 480 120" fill="none" stroke="#F6F2EA" stroke-width="46" stroke-linecap="round"/>
+              <path d="M200 520 L 200 180" fill="none" stroke="#F6F2EA" stroke-width="36" stroke-linecap="round"/>
+              <path d="M80 620 C 220 560, 340 520, 480 520 S 720 560, 920 480" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="8 10" opacity="0.9"/>
+              <path d="M480 520 L 480 120" fill="none" stroke="#FFFFFF" stroke-width="2" stroke-dasharray="8 10" opacity="0.9"/>
+              <!-- buildings / landmarks -->
+              <g filter="url(#softShadow)">
+                <rect x="110" y="130" rx="18" ry="18" width="170" height="130" fill="#F2ECE3"/>
+                <text x="195" y="192" text-anchor="middle" font-size="20" fill="#8A8278" font-family="'Noto Sans TC',sans-serif" font-weight="700">圖書館</text>
+                <text x="195" y="218" text-anchor="middle" font-size="13" fill="#A7A096" font-family="'Noto Sans TC',sans-serif">安靜閱讀區</text>
+              </g>
+              <g filter="url(#softShadow)">
+                <rect x="620" y="120" rx="18" ry="18" width="150" height="110" fill="#EDF1F6"/>
+                <text x="695" y="172" text-anchor="middle" font-size="20" fill="#7E8896" font-family="'Noto Sans TC',sans-serif" font-weight="700">湖畔</text>
+                <text x="695" y="198" text-anchor="middle" font-size="13" fill="#9AA3AF" font-family="'Noto Sans TC',sans-serif">放空走走</text>
+              </g>
+              <g filter="url(#softShadow)">
+                <rect x="380" y="560" rx="18" ry="18" width="170" height="100" fill="#F3EEE8"/>
+                <text x="465" y="607" text-anchor="middle" font-size="20" fill="#8A8278" font-family="'Noto Sans TC',sans-serif" font-weight="700">學生活動中心</text>
+                <text x="465" y="632" text-anchor="middle" font-size="13" fill="#A7A096" font-family="'Noto Sans TC',sans-serif">熱鬧與休息之間</text>
+              </g>
+              <g filter="url(#softShadow)">
+                <rect x="700" y="540" rx="18" ry="18" width="160" height="100" fill="#F0EBE4"/>
+                <text x="780" y="588" text-anchor="middle" font-size="20" fill="#8A8278" font-family="'Noto Sans TC',sans-serif" font-weight="700">樹下長椅</text>
+                <text x="780" y="613" text-anchor="middle" font-size="13" fill="#A7A096" font-family="'Noto Sans TC',sans-serif">適合發呆</text>
+              </g>
+              <!-- trees / deco -->
+              <g fill="#A9C9AE" opacity="0.9">
+                <circle cx="340" cy="170" r="26"/><circle cx="365" cy="195" r="20"/><circle cx="315" cy="200" r="18"/>
+                <circle cx="820" cy="360" r="28"/><circle cx="850" cy="390" r="22"/><circle cx="790" cy="392" r="20"/>
+                <circle cx="150" cy="430" r="24"/><circle cx="175" cy="455" r="18"/><circle cx="125" cy="458" r="17"/>
+                <circle cx="560" cy="340" r="22"/><circle cx="585" cy="362" r="16"/><circle cx="538" cy="365" r="15"/>
+              </g>
+              <g fill="#8FB39A" opacity="0.5">
+                <rect x="334" y="210" width="8" height="26" rx="3"/>
+                <rect x="816" y="404" width="8" height="28" rx="3"/>
+                <rect x="146" y="468" width="8" height="24" rx="3"/>
+                <rect x="556" y="374" width="8" height="22" rx="3"/>
+              </g>
+              <!-- pond details -->
+              <path d="M700 180c30-20 80-18 110 5s25 55-5 70-85 15-112-10-23-45 7-65z" fill="none" stroke="#B8D5E3" stroke-width="2"/>
+              <path d="M730 210c15-5 35-5 50 2" fill="none" stroke="#F4FAFD" stroke-width="2.5" stroke-linecap="round"/>
+
+              <!-- zone labels -->
+              <g font-family="'Noto Sans TC',sans-serif" font-size="13" fill="#9AAAA1">
+                <text x="280" y="340" text-anchor="middle">草地</text>
+                <text x="760" y="500" text-anchor="middle">樹蔭區</text>
+              </g>
+
+              <!-- user position -->
+              <g id="map-user-pos" transform="translate(470,470)">
+                <circle r="26" fill="#7FAF9A" opacity="0.15"/>
+                <circle r="14" fill="#7FAF9A" opacity="0.18"/>
+                <circle r="7" fill="#7FAF9A"/>
+                <circle r="3.2" fill="#F6FAF8"/>
+                <text y="44" text-anchor="middle" font-size="13" fill="#6F9686" font-family="'Noto Sans TC',sans-serif" font-weight="700">你在這裡</text>
+              </g>
+
+              <!-- avatar pins layer (populated by JS) -->
+              <g id="map-pins-layer"></g>
+            </svg>
+
+            <!-- map floating hint -->
+            <div class="map-hint">
+              <span class="map-hint-dot"></span>
+              點擊分身，輕輕看看此刻的心情
+            </div>
+          </div>
+
+          <!-- nearby list (mobile friendly companion) -->
+          <div class="nearby-panel">
+            <div class="nearby-panel-head">
+              <h3>附近的微語</h3>
+              <span id="nearby-count" class="nearby-count">0 則</span>
+            </div>
+            <div id="nearby-list" class="nearby-list">
+              <!-- cards injected by JS -->
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- AR CAMERA VIEW -->
+      <section id="view-ar" class="view" aria-label="WebAR 相機視角">
+        <div class="ar-stage">
+          <div class="ar-viewport" id="ar-viewport">
+            <video id="ar-video" class="ar-video" autoplay playsinline muted></video>
+            <div id="ar-fallback" class="ar-fallback">
+              <div class="ar-fallback-bg">
+                <div class="ar-fallback-sky"></div>
+                <div class="ar-fallback-ground">
+                  <div class="ar-fb-tree ar-fb-tree-l"></div>
+                  <div class="ar-fb-tree ar-fb-tree-r"></div>
+                  <div class="ar-fb-bench"></div>
+                  <div class="ar-fb-path"></div>
+                </div>
+              </div>
+              <div class="ar-fallback-msg" id="ar-fallback-msg">
+                <div class="ar-fallback-icon">
+                  <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+                </div>
+                <p class="ar-fallback-title">相機預覽未啟用</p>
+                <p class="ar-fallback-desc">你仍然可以在模擬實景中體驗 AR 分身。若要看到真實環境，請允許相機權限。</p>
+                <button id="btn-retry-camera" class="btn-small">開啟相機</button>
+              </div>
+            </div>
+
+            <!-- AR overlay -->
+            <div class="ar-overlay">
+              <div class="ar-top-hud">
+                <div class="ar-hud-pill">
+                  <span class="hud-dot"></span>
+                  <span id="ar-mode-label">AR 實景視角</span>
+                </div>
+                <div class="ar-hud-pill ar-hud-pill-soft" id="ar-gps-pill">
+                  <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px"><path d="M12 21s-7-6.2-7-11.2a7 7 0 1 1 14 0c0 5-7 11.2-7 11.2z"/><circle cx="12" cy="10" r="2.7"/></svg>
+                  <span id="ar-gps-text">定位中…</span>
+                </div>
+              </div>
+
+              <!-- compass / edge indicators -->
+              <div id="ar-edge-indicators" class="ar-edge-indicators" aria-hidden="true"></div>
+
+              <!-- floating avatars layer -->
+              <div id="ar-avatars-layer" class="ar-avatars-layer">
+                <!-- injected by JS -->
+              </div>
+
+              <!-- center reticle -->
+              <div class="ar-reticle" aria-hidden="true">
+                <span class="reticle-corner rc-tl"></span>
+                <span class="reticle-corner rc-tr"></span>
+                <span class="reticle-corner rc-bl"></span>
+                <span class="reticle-corner rc-br"></span>
+                <span class="reticle-dot"></span>
+              </div>
+
+              <div class="ar-bottom-hint">
+                <p id="ar-hint-text">慢慢轉動手機，尋找附近留下的微語分身</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="ar-side-panel">
+            <div class="ar-side-card">
+              <p class="ar-side-kicker">此刻附近</p>
+              <h3 class="ar-side-title">空間裡的低語</h3>
+              <p class="ar-side-desc">點擊畫面中的分身，或從下方清單輕輕靠近。</p>
+              <div id="ar-nearby-list" class="ar-nearby-list"></div>
+            </div>
+            <div class="ar-side-card ar-side-note">
+              <div class="ar-note-icon">🌿</div>
+              <div>
+                <p class="ar-note-title">環境即語境</p>
+                <p class="ar-note-desc">分身所在的地方，就是故事的一部分。不用解釋太多。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom navigation -->
+    <nav class="bottom-nav" aria-label="主導航">
+      <button class="nav-btn nav-active" data-view="map" id="nav-map">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="1 6 1 22 8 18 16 22 23 18 23 2 16 6 8 2 1 6"/><line x1="8" y1="2" x2="8" y2="18"/><line x1="16" y1="6" x2="16" y2="22"/></svg>
+        <span>地圖</span>
+      </button>
+
+      <button class="nav-btn nav-btn-create" id="btn-open-express" aria-label="留下此刻的微語">
+        <span class="create-btn-inner">
+          <svg viewBox="0 0 24 24" width="28" height="28" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        </span>
+        <span class="create-label">留微語</span>
+      </button>
+
+      <button class="nav-btn" data-view="ar" id="nav-ar">
+        <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/></svg>
+        <span>AR 實景</span>
+      </button>
+    </nav>
   </div>
 
-  <script type="importmap">
-    {
-      "imports": {
-        "three": "https://unpkg.com/three@0.160.0/build/three.module.js"
-      }
-    }
-  </script>
-  <script type="module" src="./src/main.js"></script>
+  <!-- ==================== EXPRESS WIZARD MODAL ==================== -->
+  <div id="modal-express" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="express-title">
+    <div class="modal-backdrop" id="express-backdrop"></div>
+    <div class="modal-sheet modal-sheet-lg">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">EXPRESS WIZARD</p>
+          <h2 class="modal-title" id="express-title">留下此刻的微語</h2>
+          <p class="modal-sub">不用打很多字。選一選，就能把感受放在這裡。</p>
+        </div>
+        <button class="icon-btn close-modal" data-close="modal-express" aria-label="關閉">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <!-- stepper -->
+      <div class="stepper">
+        <button class="stepper-step stepper-active" data-step="1"><span class="step-num">1</span><span class="step-label">姿態與氣場</span></button>
+        <span class="stepper-line"></span>
+        <button class="stepper-step" data-step="2"><span class="step-num">2</span><span class="step-label">語意積木</span></button>
+        <span class="stepper-line"></span>
+        <button class="stepper-step" data-step="3"><span class="step-num">3</span><span class="step-label">放置方式</span></button>
+      </div>
+
+      <div class="modal-body">
+        <!-- STEP 1 -->
+        <div class="wiz-step wiz-step-active" data-step="1">
+          <div class="wiz-layout">
+            <div class="wiz-preview">
+              <p class="wiz-section-label">你的分身預覽</p>
+              <div class="avatar-preview-stage" id="wiz-avatar-stage">
+                <div class="avatar-preview-glow" id="wiz-preview-glow"></div>
+                <div class="avatar-preview-effect" id="wiz-preview-effect"></div>
+                <div class="avatar-figure" id="wiz-avatar-figure">
+                  <!-- rendered by JS -->
+                </div>
+                <div class="avatar-preview-ground"></div>
+              </div>
+              <p class="wiz-preview-caption" id="wiz-preview-caption">抱頭蹲防 · 小烏雲</p>
+            </div>
+            <div class="wiz-options">
+              <div class="wiz-block">
+                <p class="wiz-section-label"><span class="label-index">A</span>選一個最像此刻的姿態</p>
+                <div class="option-grid pose-grid" id="pose-grid">
+                  <!-- injected by JS -->
+                </div>
+              </div>
+              <div class="wiz-block">
+                <p class="wiz-section-label"><span class="label-index">B</span>加一點頭頂氣場</p>
+                <div class="option-grid effect-grid" id="effect-grid">
+                  <!-- injected by JS -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 2 -->
+        <div class="wiz-step" data-step="2">
+          <div class="wiz-layout wiz-layout-single">
+            <div class="wiz-options">
+              <div class="wiz-block">
+                <p class="wiz-section-label"><span class="label-index">A</span>點選幾個關鍵字（可選）</p>
+                <p class="wiz-hint">不用湊成句子，挑有感覺的就好。</p>
+                <div class="tag-pool" id="tag-pool">
+                  <!-- injected by JS -->
+                </div>
+              </div>
+              <div class="wiz-block">
+                <p class="wiz-section-label"><span class="label-index">B</span>用半句話說說看（可選）</p>
+                <div class="fillin-row">
+                  <span class="fillin-prefix">把分身放在這裡，是因為此刻覺得</span>
+                  <div class="fillin-chips" id="fillin-chips">
+                    <!-- injected by JS -->
+                  </div>
+                </div>
+                <div class="custom-input-wrap">
+                  <input type="text" id="custom-fill" class="custom-input" maxlength="24" placeholder="或自己補半句…（可留白）" />
+                  <span class="char-count"><span id="fill-count">0</span>/24</span>
+                </div>
+              </div>
+              <div class="wiz-block">
+                <div class="ai-block">
+                  <div class="ai-block-head">
+                    <div>
+                      <p class="wiz-section-label" style="margin:0"><span class="label-index ai-star">✦</span>AI 幫你轉成一句輕輕的話</p>
+                      <p class="wiz-hint" style="margin:4px 0 0">根據你的姿態、氣場與關鍵字生成。完全不選文字也可以。</p>
+                    </div>
+                    <button id="btn-generate" class="btn-small btn-small-mint">
+                      <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px"><path d="M12 2l1.8 4.8L18.5 8.5l-4.2 3.7 1.2 5.3L12 14.8 8.5 17.5l1.2-5.3L5.5 8.5l4.7-1.7L12 2z"/></svg>
+                      生成建議
+                    </button>
+                  </div>
+                  <div id="ai-suggestions" class="ai-suggestions">
+                    <p class="ai-placeholder">點擊「生成建議」，看看哪一句比較像此刻的你。</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- STEP 3 -->
+        <div class="wiz-step" data-step="3">
+          <div class="wiz-layout">
+            <div class="wiz-preview">
+              <p class="wiz-section-label">即將留下的微語</p>
+              <div class="placement-card" id="placement-card">
+                <div class="placement-avatar" id="placement-avatar"></div>
+                <div class="placement-meta">
+                  <p class="placement-pose" id="placement-pose">抱頭蹲防</p>
+                  <div class="placement-tags" id="placement-tags"></div>
+                  <p class="placement-text" id="placement-text">（這次先不留文字，也很好。）</p>
+                  <p class="placement-loc">
+                    <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px"><path d="M12 21s-7-6.2-7-11.2a7 7 0 1 1 14 0c0 5-7 11.2-7 11.2z"/><circle cx="12" cy="10" r="2.7"/></svg>
+                    <span id="placement-loc-text">圖書館附近 · 草地旁</span>
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div class="wiz-options">
+              <div class="wiz-block">
+                <p class="wiz-section-label"><span class="label-index">A</span>這則微語要怎麼被看見？</p>
+                <div class="visibility-options">
+                  <label class="vis-option">
+                    <input type="radio" name="visibility" value="public" checked />
+                    <span class="vis-card">
+                      <span class="vis-icon vis-icon-public">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>
+                      </span>
+                      <span class="vis-body">
+                        <span class="vis-title">公開留在這裡</span>
+                        <span class="vis-desc">附近的人可以在地圖與 AR 中看見你的分身，給你一個小小共鳴。</span>
+                      </span>
+                      <span class="vis-check"></span>
+                    </span>
+                  </label>
+                  <label class="vis-option">
+                    <input type="radio" name="visibility" value="hidden" />
+                    <span class="vis-card">
+                      <span class="vis-icon vis-icon-hidden">
+                        <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94"/><path d="M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19"/><line x1="1" y1="1" x2="23" y2="23"/></svg>
+                      </span>
+                      <span class="vis-body">
+                        <span class="vis-title">躲貓貓模式</span>
+                        <span class="vis-desc">分身會縮小、半透明地藏在角落。只有細心靠近的人才會發現你。</span>
+                      </span>
+                      <span class="vis-check"></span>
+                    </span>
+                  </label>
+                </div>
+              </div>
+              <div class="wiz-block safe-note">
+                <span class="safe-note-icon">🫧</span>
+                <p>你的相機畫面不會被上傳。這則微語只包含你選擇的姿態、標籤與地點。</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button id="wiz-back" class="btn-ghost" disabled>上一步</button>
+        <div class="modal-footer-right">
+          <span id="wiz-step-indicator" class="step-indicator">1 / 3</span>
+          <button id="wiz-next" class="btn-primary btn-primary-compact">下一步</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTION / DETAIL SHEET ==================== -->
+  <div id="modal-detail" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detail-title">
+    <div class="modal-backdrop" id="detail-backdrop"></div>
+    <div class="modal-sheet modal-sheet-md">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">SOMEONE'S WHISPER</p>
+          <h2 class="modal-title" id="detail-title">路過的一則微語</h2>
+        </div>
+        <button class="icon-btn close-modal" data-close="modal-detail" aria-label="關閉">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+      <div class="modal-body">
+        <div class="detail-card">
+          <div class="detail-avatar-wrap">
+            <div class="detail-avatar-glow" id="detail-glow"></div>
+            <div class="detail-avatar" id="detail-avatar"></div>
+            <div class="detail-effect-badge" id="detail-effect-badge"></div>
+          </div>
+          <div class="detail-info">
+            <div class="detail-meta-top">
+              <span class="detail-name" id="detail-name">匿名分身</span>
+              <span class="detail-time" id="detail-time">剛剛</span>
+            </div>
+            <p class="detail-pose-line" id="detail-pose-line">抱頭蹲防中</p>
+            <div class="detail-tags" id="detail-tags"></div>
+            <p class="detail-text" id="detail-text"></p>
+            <p class="detail-location" id="detail-location">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="1.8" style="vertical-align:-2px"><path d="M12 21s-7-6.2-7-11.2a7 7 0 1 1 14 0c0 5-7 11.2-7 11.2z"/><circle cx="12" cy="10" r="2.7"/></svg>
+              <span></span>
+            </p>
+          </div>
+        </div>
+
+        <div class="reaction-block">
+          <p class="wiz-section-label">給一個不打擾的共鳴</p>
+          <p class="wiz-hint">不用想措辭，一個小道具就夠了。</p>
+          <div class="reaction-grid" id="reaction-grid">
+            <!-- injected by JS -->
+          </div>
+        </div>
+
+        <div class="whisper-reply">
+          <p class="wiz-section-label">或留一句很短的話（可選）</p>
+          <div class="reply-row">
+            <input type="text" id="reply-input" class="custom-input" maxlength="30" placeholder="例如：我懂、加油、路過抱抱…" />
+            <button id="btn-send-reply" class="btn-small btn-small-mint">送出</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== PROFILE / WARDROBE MODAL ==================== -->
+  <div id="modal-profile" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="profile-title">
+    <div class="modal-backdrop" id="profile-backdrop"></div>
+    <div class="modal-sheet modal-sheet-lg">
+      <div class="modal-handle"></div>
+      <div class="modal-header">
+        <div>
+          <p class="modal-kicker">MY SPACE</p>
+          <h2 class="modal-title" id="profile-title">我的分身與足跡</h2>
+          <p class="modal-sub">換個樣子，也是一種整理心情的方式。</p>
+        </div>
+        <button class="icon-btn close-modal" data-close="modal-profile" aria-label="關閉">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
+      </div>
+
+      <div class="profile-tabs">
+        <button class="profile-tab profile-tab-active" data-ptab="wardrobe">分身衣櫃</button>
+        <button class="profile-tab" data-ptab="footprints">我的足跡</button>
+        <button class="profile-tab" data-ptab="inbox">收到的共鳴 <span id="inbox-count" class="tab-count">0</span></button>
+      </div>
+
+      <div class="modal-body">
+        <!-- Wardrobe -->
+        <div class="ptab-panel ptab-active" data-ptab="wardrobe">
+          <div class="wardrobe-layout">
+            <div class="wardrobe-preview">
+              <div class="avatar-preview-stage wardrobe-stage">
+                <div class="avatar-preview-glow" style="background: radial-gradient(circle, #DCEAE3 0%, transparent 70%);"></div>
+                <div class="avatar-figure" id="wardrobe-avatar-figure"></div>
+                <div class="avatar-preview-ground"></div>
+              </div>
+              <div class="wardrobe-name-row">
+                <label class="wardrobe-name-label" for="nickname-input">我的暱稱</label>
+                <input id="nickname-input" class="custom-input wardrobe-name-input" type="text" maxlength="16" value="躲在樹下的貓" />
+              </div>
+            </div>
+            <div class="wardrobe-options">
+              <div class="wiz-block">
+                <p class="wiz-section-label">髮型</p>
+                <div class="option-grid wardrobe-grid" id="hair-grid"></div>
+              </div>
+              <div class="wiz-block">
+                <p class="wiz-section-label">服裝</p>
+                <div class="option-grid wardrobe-grid" id="outfit-grid"></div>
+              </div>
+              <div class="wiz-block">
+                <p class="wiz-section-label">配件</p>
+                <div class="option-grid wardrobe-grid" id="acc-grid"></div>
+              </div>
+              <div class="wardrobe-save-row">
+                <button id="btn-save-avatar" class="btn-primary btn-primary-compact">儲存分身</button>
+                <span id="avatar-save-msg" class="save-msg"></span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Footprints -->
+        <div class="ptab-panel" data-ptab="footprints">
+          <div id="footprints-list" class="footprints-list">
+            <!-- injected by JS -->
+          </div>
+          <div id="footprints-empty" class="empty-state hidden">
+            <div class="empty-illust">🍃</div>
+            <p class="empty-title">還沒有留下足跡</p>
+            <p class="empty-desc">去某個地方，留下一則屬於此刻的小微語吧。</p>
+          </div>
+        </div>
+
+        <!-- Inbox -->
+        <div class="ptab-panel" data-ptab="inbox">
+          <div id="inbox-list" class="inbox-list">
+            <!-- injected by JS -->
+          </div>
+          <div id="inbox-empty" class="empty-state hidden">
+            <div class="empty-illust">💌</div>
+            <p class="empty-title">還沒有收到共鳴</p>
+            <p class="empty-desc">當有人對你的微語送出小道具，會在這裡出現。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- Floating reaction burst layer -->
+  <div id="burst-layer" class="burst-layer" aria-hidden="true"></div>
+
+  <script src="app.js"></script>
 </body>
 </html>
