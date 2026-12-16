@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { CAMPUSES, COLLEGES, FUCHENG_PLACES, RONGYU_PLACES, getAllPlaces, getAllDepts, getDeptById, getCollegeById } from './data.js';
+import { CAMPUSES, COLLEGES, FUCHENG_PLACES, RONGYU_PLACES, NPCS, getAllPlaces, getAllDepts, getDeptById, getCollegeById } from './data.js';
 
 /* ----------------------------- utilities ----------------------------- */
 const $ = (id) => document.getElementById(id);
@@ -383,9 +383,9 @@ function createGame() {
   scene.fog = new THREE.Fog(0xDFF6FA, 40, 120);
 
   // 2.5D isometric-ish orthographic camera
-  const viewSize = 18;
+  const viewSize = 36;
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200);
-  const camOffset = new THREE.Vector3(18, 22, 18); // isometric direction
+  const camOffset = new THREE.Vector3(36, 44, 36); // isometric direction
   const camTarget = new THREE.Vector3(0, 0, 0);
   const camLook = new THREE.Vector3(0, 0, 0);
   let camZoom = 1; // smaller = closer
@@ -418,7 +418,8 @@ function createGame() {
   let buildingGroup = new THREE.Group();
   let labelGroup = new THREE.Group();
   let decorGroup = new THREE.Group();
-  world.add(groundGroup, buildingGroup, decorGroup, labelGroup);
+  let npcGroup = new THREE.Group();
+  world.add(groundGroup, buildingGroup, decorGroup, labelGroup, npcGroup);
 
   // state
   const state = {
@@ -428,7 +429,11 @@ function createGame() {
     placeMap: new Map(),
     selectedId: null,
     selectedDeptId: null,
+    selectedNpcId: null,
     nearbyId: null,
+    nearbyNpcId: null,
+    npcs: [],
+    npcMap: new Map(),
     running: false,
     keys: {},
     pointerDown: false,
@@ -443,8 +448,8 @@ function createGame() {
   const player = {
     pos: new THREE.Vector3(0, 0, 8.5),
     vel: new THREE.Vector3(),
-    speed: 5.2,
-    radius: 0.45,
+    speed: 10.4,
+    radius: 0.9,
     dir: 0, // radians, facing direction on xz
     moving: false,
     mesh: null,
@@ -524,11 +529,13 @@ function createGame() {
     $$('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
 
     // world
-    clearGroup(groundGroup); clearGroup(buildingGroup); clearGroup(decorGroup); clearGroup(labelGroup);
+    clearGroup(groundGroup); clearGroup(buildingGroup); clearGroup(decorGroup); clearGroup(labelGroup); clearGroup(npcGroup);
     clickableMeshes.length = 0;
+    state.npcs = []; state.npcMap.clear(); state.selectedNpcId = null;
     buildGround(campus);
     buildPlaces(state.places, campus);
     buildDecor(campusId);
+    buildNPCs(campusId);
     buildPlayerAvatar();
 
     // spawn
@@ -711,7 +718,7 @@ function createGame() {
     const h = (place.h || 1.2) + 1.1;
     const sprite = makeTextSprite(text, { fontSize: 30, padding: 10, bg: 'rgba(255,255,255,0.94)', color: '#2F4A4A' });
     sprite.position.set(place.x, h, place.z);
-    const scale = clamp(place.name.length * 0.16, 2.4, 4.2);
+    const scale = clamp(place.name.length * 0.32, 4.8, 8.4);
     sprite.scale.set(scale, scale * 0.36, 1);
     labelGroup.add(sprite);
   }
@@ -764,22 +771,52 @@ function createGame() {
     return '#' + (0x1000000 + R*0x10000 + G*0x100 + B).toString(16).slice(1);
   }
 
+  function buildNPCs(campusId) {
+    const list = NPCS[campusId] || [];
+    state.npcs = list.map(n => ({...n}));
+    state.npcMap.clear();
+    list.forEach(npc => {
+      state.npcMap.set(npc.id, npc);
+      const g = new THREE.Group();
+      const color = npc.color || '#4ECDC4';
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 1.4, 12), new THREE.MeshLambertMaterial({ color }));
+      body.position.y = 0.7;
+      g.add(body);
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.38, 16, 16), new THREE.MeshLambertMaterial({ color: '#F6D7B0' }));
+      head.position.y = 1.6;
+      g.add(head);
+      const bag = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.4, 0.25), new THREE.MeshLambertMaterial({ color: 0xFFB74D }));
+      bag.position.set(0.3, 0.9, 0); g.add(bag);
+      g.position.set(npc.x, 0.28, npc.z);
+      g.userData.npcId = npc.id;
+      npcGroup.add(g);
+      clickableMeshes.push(g);
+      // also push children for raycast
+      g.children.forEach(c => { c.userData.npcId = npc.id; clickableMeshes.push(c); });
+      // label
+      const sprite = makeTextSprite(npc.name, { fontSize: 24, padding: 8, bg: 'rgba(255,255,255,0.95)', color: '#333' });
+      sprite.position.set(npc.x, 2.6, npc.z);
+      sprite.scale.set(3, 0.9, 1);
+      labelGroup.add(sprite);
+    });
+  }
+
   function buildDecor(campusId) {
     // trees
     const rng = seeded(campusId === 'fucheng' ? 11 : 29);
     const b = CAMPUSES[campusId].bounds;
     const count = campusId === 'fucheng' ? 55 : 35;
     for (let i=0;i<count;i++) {
-      const x = lerp(b.minX+1.2, b.maxX-1.2, rng());
-      const z = lerp(b.minZ+1.2, b.maxZ-1.2, rng());
-      if (isNearAnyPlace(x,z, 2.2)) continue;
+      const x = lerp(b.minX+2.4, b.maxX-2.4, rng());
+      const z = lerp(b.minZ+2.4, b.maxZ-2.4, rng());
+      if (isNearAnyPlace(x,z, 4.4)) continue;
       addTree(x, z, 0.7 + rng()*0.5);
     }
     // some flowers/bushes
     for (let i=0;i<18;i++) {
-      const x = lerp(b.minX+1.5, b.maxX-1.5, rng());
-      const z = lerp(b.minZ+1.5, b.maxZ-1.5, rng());
-      if (isNearAnyPlace(x,z, 1.8)) continue;
+      const x = lerp(b.minX+3.0, b.maxX-3.0, rng());
+      const z = lerp(b.minZ+3.0, b.maxZ-3.0, rng());
+      if (isNearAnyPlace(x,z, 3.6)) continue;
       addBush(x,z);
     }
   }
@@ -1001,6 +1038,23 @@ function createGame() {
   }
 
   /* ---------------- selection/info ---------------- */
+  function showNpcInfo(npcId) {
+    const npc = state.npcMap.get(npcId);
+    if (!npc) return;
+    state.selectedNpcId = npcId;
+    state.selectedId = null;
+    state.selectedDeptId = null;
+    $('info-panel').classList.remove('hidden');
+    $('info-type').textContent = '互動 NPC';
+    $('info-name').textContent = npc.name || '校園人物';
+    $('info-meta').textContent = CAMPUSES[state.campusId]?.name || '';
+    $('info-desc').innerHTML = `<p>${escapeHtml(npc.dialog || '')}</p><p style="margin-top:8px;color:#5C8E8A;font-weight:700;">小提醒：${escapeHtml(npc.tip || '')}</p>`;
+    $('info-tags').innerHTML = '<span class="tag">可互動</span><span class="tag">NPC</span>';
+    $('info-extra').innerHTML = '';
+    $('btn-visit').textContent = '知道了';
+    $('btn-focus').onclick = null;
+  }
+
   function selectPlace(placeId, opts = {}) {
     const p = state.placeMap.get(placeId);
     if (!p) return;
@@ -1255,8 +1309,9 @@ function createGame() {
     raycaster.setFromCamera(pointer, camera);
     const hits = raycaster.intersectObjects(clickableMeshes, false);
     if (hits.length) {
-      const placeId = hits[0].object.userData.placeId;
-      if (placeId) selectPlace(placeId, { openPanel: true });
+      const obj = hits[0].object;
+      if (obj.userData.npcId) { showNpcInfo(obj.userData.npcId); return; }
+      if (obj.userData.placeId) { selectPlace(obj.userData.placeId, { openPanel: true }); return; }
     }
   }
 
@@ -1308,10 +1363,10 @@ function createGame() {
     // info actions
     $('info-close').addEventListener('click', () => $('info-panel').classList.add('hidden'));
     $('btn-visit').addEventListener('click', () => {
+      if (state.selectedNpcId) { $('info-panel').classList.add('hidden'); return; }
       if (state.selectedDeptId && !state.selectedId) {
         markVisited(state.selectedDeptId);
         toast('已收集探索徽章！');
-        // refresh panel
         const d = getDeptById(state.selectedDeptId);
         if (d) showDeptOnly(d);
         return;
@@ -1323,6 +1378,7 @@ function createGame() {
       toast('已收集探索徽章！');
     });
     $('btn-focus').addEventListener('click', () => {
+      if (state.selectedNpcId) return;
       if (state.selectedDeptId && !state.selectedId) {
         const d = getDeptById(state.selectedDeptId);
         if (d) {
