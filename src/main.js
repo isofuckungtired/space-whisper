@@ -376,16 +376,16 @@ function createGame() {
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true });
   renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
   renderer.setSize(window.innerWidth, window.innerHeight, false);
-  renderer.setClearColor(0xBFEAF6, 1);
+  renderer.setClearColor(0x87CEEB, 1);
   renderer.shadowMap.enabled = false;
 
   const scene = new THREE.Scene();
-  scene.fog = new THREE.Fog(0xDFF6FA, 40, 120);
+  scene.fog = new THREE.Fog(0xB8F0FF, 300, 800);
 
   // 2.5D isometric-ish orthographic camera
-  const viewSize = 36;
+  const viewSize = 90;
   const camera = new THREE.OrthographicCamera(-1, 1, 1, -1, 0.1, 200);
-  const camOffset = new THREE.Vector3(36, 44, 36); // isometric direction
+  const camOffset = new THREE.Vector3(90, 110, 90); // isometric direction
   const camTarget = new THREE.Vector3(0, 0, 0);
   const camLook = new THREE.Vector3(0, 0, 0);
   let camZoom = 1; // smaller = closer
@@ -402,12 +402,12 @@ function createGame() {
   }
 
   // lights
-  const ambient = new THREE.AmbientLight(0xffffff, 0.88);
+  const ambient = new THREE.AmbientLight(0xffffff, 1.15);
   scene.add(ambient);
-  const sun = new THREE.DirectionalLight(0xfff3d6, 0.75);
+  const sun = new THREE.DirectionalLight(0xfff9e6, 0.95);
   sun.position.set(20, 30, 10);
   scene.add(sun);
-  const fill = new THREE.DirectionalLight(0xcfe8ff, 0.25);
+  const fill = new THREE.DirectionalLight(0xe0f4ff, 0.45);
   fill.position.set(-20, 15, -10);
   scene.add(fill);
 
@@ -448,8 +448,8 @@ function createGame() {
   const player = {
     pos: new THREE.Vector3(0, 0, 8.5),
     vel: new THREE.Vector3(),
-    speed: 10.4,
-    radius: 0.9,
+    speed: 26,
+    radius: 2.25,
     dir: 0, // radians, facing direction on xz
     moving: false,
     mesh: null,
@@ -556,7 +556,7 @@ function createGame() {
 
     // base
     const baseGeo = new THREE.PlaneGeometry(w + 30, d + 30);
-    const baseMat = new THREE.MeshLambertMaterial({ color: 0xA9E4F2 });
+    const baseMat = new THREE.MeshToonMaterial({ color: 0xA9E4F2 });
     const base = new THREE.Mesh(baseGeo, baseMat);
     base.rotation.x = -Math.PI / 2;
     base.position.y = -0.25;
@@ -564,21 +564,21 @@ function createGame() {
 
     // island ground
     const groundGeo = new THREE.BoxGeometry(w, 0.5, d);
-    const groundMat = new THREE.MeshLambertMaterial({ color: campus.theme.ground });
+    const groundMat = new THREE.MeshToonMaterial({ color: campus.theme.ground });
     const ground = new THREE.Mesh(groundGeo, groundMat);
     ground.position.y = -0.05;
     groundGroup.add(ground);
 
     // grass top
     const topGeo = new THREE.BoxGeometry(w - 0.4, 0.12, d - 0.4);
-    const topMat = new THREE.MeshLambertMaterial({ color: campus.theme.grass });
+    const topMat = new THREE.MeshToonMaterial({ color: campus.theme.grass });
     const top = new THREE.Mesh(topGeo, topMat);
     top.position.y = 0.22;
     groundGroup.add(top);
 
     // border/path ring
     const borderGeo = new THREE.BoxGeometry(w - 0.8, 0.06, d - 0.8);
-    const borderMat = new THREE.MeshLambertMaterial({ color: 0xCFF0D6 });
+    const borderMat = new THREE.MeshToonMaterial({ color: 0xCFF0D6 });
     const border = new THREE.Mesh(borderGeo, borderMat);
     border.position.y = 0.29;
     groundGroup.add(border);
@@ -603,7 +603,7 @@ function createGame() {
 
   function addPath(x, z, w, d, color) {
     const geo = new THREE.BoxGeometry(w, 0.05, d);
-    const mat = new THREE.MeshLambertMaterial({ color });
+    const mat = new THREE.MeshToonMaterial({ color });
     const mesh = new THREE.Mesh(geo, mat);
     mesh.position.set(x, 0.31, z);
     groundGroup.add(mesh);
@@ -625,7 +625,7 @@ function createGame() {
   function buildBuilding(place) {
     const h = place.h || 2.5;
     const geo = new THREE.BoxGeometry(place.w, h, place.d);
-    const mat = new THREE.MeshLambertMaterial({ color: place.color || '#CCCCCC' });
+    const mat = new THREE.MeshToonMaterial({ color: place.color || '#CCCCCC' });
     const mesh = new THREE.Mesh(geo, mat);
     mesh.position.set(place.x, h / 2 + 0.28, place.z);
     mesh.userData.placeId = place.id;
@@ -634,7 +634,7 @@ function createGame() {
 
     // roof
     const roofGeo = new THREE.BoxGeometry(place.w + 0.2, 0.22, place.d + 0.2);
-    const roofMat = new THREE.MeshLambertMaterial({ color: shade(place.color || '#CCCCCC', -18) });
+    const roofMat = new THREE.MeshToonMaterial({ color: shade(place.color || '#CCCCCC', -18) });
     const roof = new THREE.Mesh(roofGeo, roofMat);
     roof.position.set(place.x, h + 0.39, place.z);
     roof.userData.placeId = place.id;
@@ -642,7 +642,7 @@ function createGame() {
     clickableMeshes.push(roof);
 
     // simple windows
-    const winMat = new THREE.MeshLambertMaterial({ color: 0xF7FBFF });
+    const winMat = new THREE.MeshToonMaterial({ color: 0xF7FBFF });
     const rows = Math.max(1, Math.floor(h / 1.2));
     const cols = Math.max(1, Math.floor(place.w / 1.1));
     for (let r = 0; r < rows; r++) {
@@ -660,26 +660,26 @@ function createGame() {
 
     // base/platform
     const baseGeo = new THREE.BoxGeometry(place.w + 0.5, 0.18, place.d + 0.5);
-    const baseMat = new THREE.MeshLambertMaterial({ color: 0xF3EAD6 });
+    const baseMat = new THREE.MeshToonMaterial({ color: 0xF3EAD6 });
     const base = new THREE.Mesh(baseGeo, baseMat);
     base.position.set(place.x, 0.35, place.z);
     buildingGroup.add(base);
   }
 
   function buildGate(place) {
-    const mat = new THREE.MeshLambertMaterial({ color: 0xF2D7A6 });
+    const mat = new THREE.MeshToonMaterial({ color: 0xF2D7A6 });
     const postGeo = new THREE.BoxGeometry(0.5, 1.6, 0.5);
     const left = new THREE.Mesh(postGeo, mat); left.position.set(place.x - place.w/2 + 0.3, 1.1, place.z); buildingGroup.add(left);
     const right = new THREE.Mesh(postGeo, mat); right.position.set(place.x + place.w/2 - 0.3, 1.1, place.z); buildingGroup.add(right);
     const topGeo = new THREE.BoxGeometry(place.w, 0.35, 0.6);
-    const top = new THREE.Mesh(topGeo, new THREE.MeshLambertMaterial({ color: 0xE7C98A }));
+    const top = new THREE.Mesh(topGeo, new THREE.MeshToonMaterial({ color: 0xE7C98A }));
     top.position.set(place.x, 1.9, place.z); top.userData.placeId = place.id; buildingGroup.add(top); clickableMeshes.push(top);
     addSignBoard(place.x, 2.3, place.z, place.name.replace('（','\n（'));
   }
 
   function buildLandmark(place) {
     const geo = new THREE.BoxGeometry(place.w, place.h || 0.12, place.d);
-    const mat = new THREE.MeshLambertMaterial({ color: place.color || '#DDD' });
+    const mat = new THREE.MeshToonMaterial({ color: place.color || '#DDD' });
     const mesh = new THREE.Mesh(geo, mat);
     mesh.position.set(place.x, (place.h || 0.12) / 2 + 0.28, place.z);
     mesh.userData.placeId = place.id;
@@ -688,19 +688,19 @@ function createGame() {
 
     if (place.id === 'f-playground') {
       // track
-      const track = new THREE.Mesh(new THREE.BoxGeometry(place.w - 0.4, 0.05, place.d - 0.4), new THREE.MeshLambertMaterial({ color: 0xD96B5A }));
+      const track = new THREE.Mesh(new THREE.BoxGeometry(place.w - 0.4, 0.05, place.d - 0.4), new THREE.MeshToonMaterial({ color: 0xD96B5A }));
       track.position.set(place.x, 0.36, place.z); buildingGroup.add(track);
-      const inner = new THREE.Mesh(new THREE.BoxGeometry(place.w - 1.6, 0.06, place.d - 2.2), new THREE.MeshLambertMaterial({ color: 0x7BCF96 }));
+      const inner = new THREE.Mesh(new THREE.BoxGeometry(place.w - 1.6, 0.06, place.d - 2.2), new THREE.MeshToonMaterial({ color: 0x7BCF96 }));
       inner.position.set(place.x, 0.37, place.z); buildingGroup.add(inner);
     }
     if (place.id === 'f-courts') {
-      const c1 = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.06, 2.6), new THREE.MeshLambertMaterial({ color: 0x7CC8F0 }));
+      const c1 = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.06, 2.6), new THREE.MeshToonMaterial({ color: 0x7CC8F0 }));
       c1.position.set(place.x - 1.0, 0.36, place.z); buildingGroup.add(c1);
-      const c2 = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.06, 2.6), new THREE.MeshLambertMaterial({ color: 0x86D6A6 }));
+      const c2 = new THREE.Mesh(new THREE.BoxGeometry(1.8, 0.06, 2.6), new THREE.MeshToonMaterial({ color: 0x86D6A6 }));
       c2.position.set(place.x + 1.0, 0.36, place.z); buildingGroup.add(c2);
     }
     if (place.id === 'r-yard') {
-      const patch = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.08, 20), new THREE.MeshLambertMaterial({ color: 0xA8E0A8 }));
+      const patch = new THREE.Mesh(new THREE.CylinderGeometry(0.9, 0.9, 0.08, 20), new THREE.MeshToonMaterial({ color: 0xA8E0A8 }));
       patch.position.set(place.x, 0.35, place.z); buildingGroup.add(patch);
     }
   }
@@ -718,7 +718,7 @@ function createGame() {
     const h = (place.h || 1.2) + 1.1;
     const sprite = makeTextSprite(text, { fontSize: 30, padding: 10, bg: 'rgba(255,255,255,0.94)', color: '#2F4A4A' });
     sprite.position.set(place.x, h, place.z);
-    const scale = clamp(place.name.length * 0.32, 4.8, 8.4);
+    const scale = clamp(place.name.length * 0.8, 12, 21);
     sprite.scale.set(scale, scale * 0.36, 1);
     labelGroup.add(sprite);
   }
@@ -779,13 +779,13 @@ function createGame() {
       state.npcMap.set(npc.id, npc);
       const g = new THREE.Group();
       const color = npc.color || '#4ECDC4';
-      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 1.4, 12), new THREE.MeshLambertMaterial({ color }));
+      const body = new THREE.Mesh(new THREE.CylinderGeometry(0.35, 0.45, 1.4, 12), new THREE.MeshToonMaterial({ color }));
       body.position.y = 0.7;
       g.add(body);
-      const head = new THREE.Mesh(new THREE.SphereGeometry(0.38, 16, 16), new THREE.MeshLambertMaterial({ color: '#F6D7B0' }));
+      const head = new THREE.Mesh(new THREE.SphereGeometry(0.38, 16, 16), new THREE.MeshToonMaterial({ color: '#F6D7B0' }));
       head.position.y = 1.6;
       g.add(head);
-      const bag = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.4, 0.25), new THREE.MeshLambertMaterial({ color: 0xFFB74D }));
+      const bag = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.4, 0.25), new THREE.MeshToonMaterial({ color: 0xFFB74D }));
       bag.position.set(0.3, 0.9, 0); g.add(bag);
       g.position.set(npc.x, 0.28, npc.z);
       g.userData.npcId = npc.id;
@@ -807,16 +807,16 @@ function createGame() {
     const b = CAMPUSES[campusId].bounds;
     const count = campusId === 'fucheng' ? 55 : 35;
     for (let i=0;i<count;i++) {
-      const x = lerp(b.minX+2.4, b.maxX-2.4, rng());
-      const z = lerp(b.minZ+2.4, b.maxZ-2.4, rng());
-      if (isNearAnyPlace(x,z, 4.4)) continue;
+      const x = lerp(b.minX+6, b.maxX-6, rng());
+      const z = lerp(b.minZ+6, b.maxZ-6, rng());
+      if (isNearAnyPlace(x,z, 11)) continue;
       addTree(x, z, 0.7 + rng()*0.5);
     }
     // some flowers/bushes
     for (let i=0;i<18;i++) {
-      const x = lerp(b.minX+3.0, b.maxX-3.0, rng());
-      const z = lerp(b.minZ+3.0, b.maxZ-3.0, rng());
-      if (isNearAnyPlace(x,z, 3.6)) continue;
+      const x = lerp(b.minX+7.5, b.maxX-7.5, rng());
+      const z = lerp(b.minZ+7.5, b.maxZ-7.5, rng());
+      if (isNearAnyPlace(x,z, 9)) continue;
       addBush(x,z);
     }
   }
@@ -826,18 +826,18 @@ function createGame() {
   }
 
   function addTree(x,z,scale=1) {
-    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12*scale,0.16*scale,0.8*scale, 8), new THREE.MeshLambertMaterial({ color: 0x8B5A3C }));
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.12*scale,0.16*scale,0.8*scale, 8), new THREE.MeshToonMaterial({ color: 0x8B5A3C }));
     trunk.position.set(x, 0.68*scale, z);
     decorGroup.add(trunk);
-    const leaves = new THREE.Mesh(new THREE.SphereGeometry(0.62*scale, 10, 10), new THREE.MeshLambertMaterial({ color: 0x5FB86A }));
+    const leaves = new THREE.Mesh(new THREE.SphereGeometry(0.62*scale, 10, 10), new THREE.MeshToonMaterial({ color: 0x5FB86A }));
     leaves.position.set(x, 1.35*scale, z);
     decorGroup.add(leaves);
-    const leaves2 = new THREE.Mesh(new THREE.SphereGeometry(0.42*scale, 10, 10), new THREE.MeshLambertMaterial({ color: 0x7FD07D }));
+    const leaves2 = new THREE.Mesh(new THREE.SphereGeometry(0.42*scale, 10, 10), new THREE.MeshToonMaterial({ color: 0x7FD07D }));
     leaves2.position.set(x + 0.18*scale, 1.65*scale, z - 0.1*scale);
     decorGroup.add(leaves2);
   }
   function addBush(x,z) {
-    const b = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 8), new THREE.MeshLambertMaterial({ color: 0x7ED38A }));
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.28, 8, 8), new THREE.MeshToonMaterial({ color: 0x7ED38A }));
     b.position.set(x, 0.45, z);
     decorGroup.add(b);
   }
@@ -852,11 +852,11 @@ function createGame() {
     }
     const a = (state.user && state.user.avatar) || defaultAvatar('玩家');
     const group = new THREE.Group();
-    const skin = new THREE.MeshLambertMaterial({ color: a.skin || '#EBC59A' });
-    const hair = new THREE.MeshLambertMaterial({ color: a.hair || '#2F2A2A' });
-    const shirt = new THREE.MeshLambertMaterial({ color: a.shirt || '#4ECDC4' });
-    const pants = new THREE.MeshLambertMaterial({ color: a.pants || '#3E4A61' });
-    const shoe = new THREE.MeshLambertMaterial({ color: 0x5A4A42 });
+    const skin = new THREE.MeshToonMaterial({ color: a.skin || '#EBC59A' });
+    const hair = new THREE.MeshToonMaterial({ color: a.hair || '#2F2A2A' });
+    const shirt = new THREE.MeshToonMaterial({ color: a.shirt || '#4ECDC4' });
+    const pants = new THREE.MeshToonMaterial({ color: a.pants || '#3E4A61' });
+    const shoe = new THREE.MeshToonMaterial({ color: 0x5A4A42 });
 
     // legs
     const legGeo = new THREE.BoxGeometry(0.22, 0.5, 0.22);
@@ -882,24 +882,24 @@ function createGame() {
     const hairBack = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.38, 0.12), hair); hairBack.position.set(0, 1.52, -0.2); group.add(hairBack);
     // eyes
     const eyeGeo = new THREE.BoxGeometry(0.06, 0.06, 0.04);
-    const eyeMat = new THREE.MeshLambertMaterial({ color: 0x333333 });
+    const eyeMat = new THREE.MeshToonMaterial({ color: 0x333333 });
     const eL = new THREE.Mesh(eyeGeo, eyeMat); eL.position.set(-0.1, 1.48, 0.25); group.add(eL);
     const eR = new THREE.Mesh(eyeGeo, eyeMat); eR.position.set(0.1, 1.48, 0.25); group.add(eR);
     // smile
-    const smile = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.04, 0.04), new THREE.MeshLambertMaterial({color:0xB86B6B}));
+    const smile = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.04, 0.04), new THREE.MeshToonMaterial({color:0xB86B6B}));
     smile.position.set(0, 1.36, 0.25); group.add(smile);
 
     // accessory
     if (a.accessory === 'cap') {
-      const cap = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.16, 0.54), new THREE.MeshLambertMaterial({ color: 0xFF7A59 }));
+      const cap = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.16, 0.54), new THREE.MeshToonMaterial({ color: 0xFF7A59 }));
       cap.position.set(0, 1.8, 0.02); group.add(cap);
-      const brim = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.06, 0.28), new THREE.MeshLambertMaterial({ color: 0xE85D3A }));
+      const brim = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.06, 0.28), new THREE.MeshToonMaterial({ color: 0xE85D3A }));
       brim.position.set(0, 1.74, 0.32); group.add(brim);
     } else if (a.accessory === 'backpack') {
-      const bag = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.42, 0.18), new THREE.MeshLambertMaterial({ color: 0xFFB74D }));
+      const bag = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.42, 0.18), new THREE.MeshToonMaterial({ color: 0xFFB74D }));
       bag.position.set(0, 0.82, -0.26); group.add(bag);
     } else if (a.accessory === 'ribbon') {
-      const rMat = new THREE.MeshLambertMaterial({ color: 0xFF7AB5 });
+      const rMat = new THREE.MeshToonMaterial({ color: 0xFF7AB5 });
       const r1 = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.1, 0.08), rMat); r1.position.set(0.32, 1.76, -0.05); r1.rotation.z = 0.4; group.add(r1);
       const r2 = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.1, 0.08), rMat); r2.position.set(0.44, 1.68, -0.05); r2.rotation.z = -0.3; group.add(r2);
     }
@@ -1013,9 +1013,9 @@ function createGame() {
     if (newId !== state.nearbyId) {
       state.nearbyId = newId;
       if (best) {
-        $('hint-text').innerHTML = `靠近 <b>${escapeHtml(best.name)}</b> — 按 <kbd>E</kbd> 或點「探索」查看`;
+        $('hint-text').innerHTML = `靠近<b>${escapeHtml(best.name)}</b> 按E探索`;
       } else {
-        $('hint-text').innerHTML = `靠近建築按 <kbd>E</kbd> 或點擊可查看資訊`;
+        $('hint-text').innerHTML = `按E或點擊探索建築`;
       }
     }
   }

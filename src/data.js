@@ -10,12 +10,12 @@ export const CAMPUSES = {
     address: '700301 臺南市中西區樹林街二段33號',
     description: '南大的主校區，位於臺南市中西區。紅樓、圖書館、文薈樓、雅音樓等教學與行政空間在此匯聚，是多數學院與行政單位的所在地。',
     theme: { ground: '#8FD9A8', grass: '#7BCF96', path: '#F4E6C8', water: '#8ED7E8' },
-    spawn: { x: 0, z: 17 },
-    bounds: { minX: -32, maxX: 32, minZ: -32, maxZ: 32 },
+    spawn: { x: 0, z: 42.5 },
+    bounds: { minX: -80, maxX: 80, minZ: -80, maxZ: 80 },
     gates: [
-      { id: 'gate-n', name: '正門（樹林街二段）', x: 0, z: 27, dir: 'north', note: '北側主要出入口，鄰近警衛室與公車站。' },
-      { id: 'gate-w', name: '西側門（慶中街）', x: -29, z: -2, dir: 'west', note: '西側出入口，可通慶中街方向。' },
-      { id: 'gate-s', name: '後門（五妃街）', x: 4, z: -29, dir: 'south', note: '南側出入口，鄰近五妃街與停車場。' }
+      { id: 'gate-n', name: '正門（樹林街二段）', x: 0, z: 67.5, dir: 'north', note: '北側主要出入口，鄰近警衛室與公車站。' },
+      { id: 'gate-w', name: '西側門（慶中街）', x: -72.5, z: -5, dir: 'west', note: '西側出入口，可通慶中街方向。' },
+      { id: 'gate-s', name: '後門（五妃街）', x: 10, z: -72.5, dir: 'south', note: '南側出入口，鄰近五妃街與停車場。' }
     ]
   },
   rongyu: {
@@ -25,11 +25,11 @@ export const CAMPUSES = {
     address: '701 臺南市東區榮譽街67號',
     description: '位於臺南市東區榮譽街，鄰近鐵路。以 A–F 棟為主要教學研究空間，環境與生態、理工、管理與藝術等系所分布於此。',
     theme: { ground: '#9ADBA7', grass: '#86D19A', path: '#F5E8CC', water: '#8ED7E8' },
-    spawn: { x: 0, z: 16 },
-    bounds: { minX: -24, maxX: 24, minZ: -24, maxZ: 24 },
+    spawn: { x: 0, z: 40 },
+    bounds: { minX: -60, maxX: 60, minZ: -60, maxZ: 60 },
     gates: [
-      { id: 'gate-r-main', name: '正門（榮譽街）', x: 0, z: 21, dir: 'south', note: '南側主要出入口，臨榮譽街。' },
-      { id: 'gate-r-side', name: '側門', x: 20, z: 10, dir: 'east', note: '東南側側門。' }
+      { id: 'gate-r-main', name: '正門（榮譽街）', x: 0, z: 52.5, dir: 'south', note: '南側主要出入口，臨榮譽街。' },
+      { id: 'gate-r-side', name: '側門', x: 50, z: 25, dir: 'east', note: '東南側側門。' }
     ]
   }
 };
@@ -113,46 +113,46 @@ export const COLLEGES = [
 // 府城校區建築/地標（座標依官方平面圖相對位置配置）
 export const FUCHENG_PLACES = [
   // gates
-  { id: 'f-gate-n', kind: 'gate', name: '正門 / 警衛室', x: 0, z: 27, w: 5.6, d: 2.4, h: 2.4, color: '#E6D2A8', icon: '🚪', desc: '府城校區正門（樹林街二段），校園北側主要出入口。', tags: ['入口', '樹林街'] },
-  { id: 'f-gate-w', kind: 'gate', name: '西側門', x: -29, z: -2, w: 2.4, d: 4.8, h: 2.2, color: '#E6D2A8', icon: '🚪', desc: '慶中街側門，可由西側進出校園。', tags: ['入口', '慶中街'] },
-  { id: 'f-gate-s', kind: 'gate', name: '後門（五妃街）', x: 4, z: -29, w: 4.8, d: 2.4, h: 2.2, color: '#E6D2A8', icon: '🚪', desc: '五妃街後門，鄰近南側宿舍與停車區。', tags: ['入口', '五妃街'] },
+  { id: 'f-gate-n', kind: 'gate', name: '正門 / 警衛室', x: 0, z: 67.5, w: 14, d: 6, h: 6, color: '#E6D2A8', icon: '🚪', desc: '府城校區正門（樹林街二段），校園北側主要出入口。', tags: ['入口', '樹林街'] },
+  { id: 'f-gate-w', kind: 'gate', name: '西側門', x: -72.5, z: -5, w: 6, d: 12, h: 5.5, color: '#E6D2A8', icon: '🚪', desc: '慶中街側門，可由西側進出校園。', tags: ['入口', '慶中街'] },
+  { id: 'f-gate-s', kind: 'gate', name: '後門（五妃街）', x: 10, z: -72.5, w: 12, d: 6, h: 5.5, color: '#E6D2A8', icon: '🚪', desc: '五妃街後門，鄰近南側宿舍與停車區。', tags: ['入口', '五妃街'] },
 
   // buildings
-  { id: 'f-a', kind: 'building', name: '紅樓（A）', x: 0, z: 18.4, w: 7.2, d: 4.8, h: 4.4, color: '#D96C5A', icon: '🏛️', desc: '歷史建築紅樓，位於正門正前方。校內重要行政與教育學院系所空間。', tags: ['歷史建築', '行政'], units: ['1F 人事室/主計室/校史陳列室/師資培育中心/總務處', '2F 教育學院/教育學系/諮商與輔導學系'], collegeIds: ['edu'], deptIds: ['edu-edu', 'edu-counsel'] },
-  { id: 'f-b', kind: 'building', name: '誠正大樓（B）', x: 0, z: 9.6, w: 10.4, d: 6.4, h: 8.4, color: '#E8A36A', icon: '🏢', desc: '校園核心大樓之一，包含圖書館、教務/學務/行政單位與幼兒教育學系等。', tags: ['圖書館', '行政核心'], units: ['圖書館（1-5樓）', '教務處/學務處/總務相關單位', '4F 幼兒教育學系', '國際會議廳'], collegeIds: ['edu'], deptIds: ['edu-ece'] },
-  { id: 'f-d', kind: 'building', name: '雅音樓（D）', x: -10.4, z: 20.4, w: 6.4, d: 5.2, h: 5.2, color: '#F48FB1', icon: '🎵', desc: '位於正門左側（西北側），音樂學系與藝術學院所在地。', tags: ['藝術', '音樂'], units: ['音樂學系', '雅音樓音樂廳', '藝術學院'], collegeIds: ['arts'], deptIds: ['art-music'] },
-  { id: 'f-c', kind: 'building', name: '格致樓（C）', x: -10.4, z: 10.4, w: 6.4, d: 5.2, h: 6.4, color: '#4DB6AC', icon: '🔬', desc: '理工學院相關空間，包含應用數學系、材料科學系與理工學院。', tags: ['理工'], units: ['1F 應用數學系', '2F 圖資處', '5F 材料科學系/理工學院'], collegeIds: ['science'], deptIds: ['sci-math', 'sci-mse'] },
-  { id: 'f-e', kind: 'building', name: '啟明苑（E）', x: 11, z: 20.4, w: 6, d: 4.8, h: 4.8, color: '#9575CD', icon: '🤝', desc: '位於正門右側，特殊教育學系與特殊教育中心、輔導中心等單位所在。', tags: ['特教', '輔導'], units: ['1F 啟明苑演講廳/輔導中心', '2F 特殊教育中心/特殊教育學系/視障教育與重建中心'], collegeIds: ['edu'], deptIds: ['edu-sped'] },
-  { id: 'f-f', kind: 'building', name: '思誠樓（F）', x: 11, z: 12.4, w: 5.6, d: 4.4, h: 4.8, color: '#4FC3F7', icon: '💻', desc: '數位學習科技學系使用空間之一。', tags: ['數位學習'], units: ['數位學習科技學系'], collegeIds: ['science'], deptIds: ['sci-ilt'] },
-  { id: 'f-g', kind: 'building', name: '文萃樓（G）', x: 11, z: 4.4, w: 6, d: 4.4, h: 4.8, color: '#81C784', icon: '🏃', desc: '體育學系與高教深耕辦公室等相關空間。', tags: ['體育'], units: ['1F 高教深耕辦公室', '2F 體育學系'], collegeIds: ['edu'], deptIds: ['edu-pe'] },
-  { id: 'f-h', kind: 'building', name: '美術館（H）', x: -10.4, z: 1.6, w: 6.8, d: 5.6, h: 4, color: '#F06292', icon: '🖼️', desc: '視覺藝術與設計學系所在地，鄰近操場。', tags: ['藝術', '設計'], units: ['視覺藝術與設計學系'], collegeIds: ['arts'], deptIds: ['art-vad'] },
-  { id: 'f-j', kind: 'building', name: '文薈樓（J）', x: -20.4, z: 9.6, w: 8.4, d: 6, h: 8, color: '#7986CB', icon: '📖', desc: '人文與管理相關系所聚集地，靠近慶中街側門。', tags: ['人文', '管理'], units: ['1F 教務處進修推廣組', '4F 人文學院/英語學系/國語文學系', '5F 文化與自然資源學系/行政管理學系'], collegeIds: ['humanities', 'mgmt'], deptIds: ['hum-culture', 'hum-chinese', 'hum-english', 'mgmt-pa'] },
-  { id: 'f-k', kind: 'building', name: '中山館（K）', x: 8.4, z: -3.6, w: 9.6, d: 6, h: 4.4, color: '#AED581', icon: '🏀', desc: '體育館與體育室所在，校內大型體育活動空間。', tags: ['體育館', '運動'], units: ['體育場館', '體育室'], collegeIds: ['edu'], deptIds: ['edu-pe'] },
-  { id: 'f-l', kind: 'building', name: '學生活動中心（L）', x: 4, z: -11.6, w: 7.6, d: 5.2, h: 5.2, color: '#FFD54F', icon: '🎪', desc: '學生活動與社團空間，連結中山館與南側宿舍區。', tags: ['社團', '學生活動'], units: ['1F 學生會', '2F 課外活動指導組', '2-3F 社團辦公室'], collegeIds: [], deptIds: [] },
-  { id: 'f-m', kind: 'building', name: '思源樓（M）', x: 3, z: -19.6, w: 6.4, d: 4.4, h: 4.4, color: '#4FC3F7', icon: '🧭', desc: '數位學習科技學系相關空間，位於活動中心南側。', tags: ['數位學習'], units: ['數位學習科技學系'], collegeIds: ['science'], deptIds: ['sci-ilt'] },
+  { id: 'f-a', kind: 'building', name: '紅樓（A）', x: 0, z: 46, w: 18, d: 12, h: 11, color: '#D96C5A', icon: '🏛️', desc: '歷史建築紅樓，位於正門正前方。校內重要行政與教育學院系所空間。', tags: ['歷史建築', '行政'], units: ['1F 人事室/主計室/校史陳列室/師資培育中心/總務處', '2F 教育學院/教育學系/諮商與輔導學系'], collegeIds: ['edu'], deptIds: ['edu-edu', 'edu-counsel'] },
+  { id: 'f-b', kind: 'building', name: '誠正大樓（B）', x: 0, z: 24, w: 26, d: 16, h: 21, color: '#E8A36A', icon: '🏢', desc: '校園核心大樓之一，包含圖書館、教務/學務/行政單位與幼兒教育學系等。', tags: ['圖書館', '行政核心'], units: ['圖書館（1-5樓）', '教務處/學務處/總務相關單位', '4F 幼兒教育學系', '國際會議廳'], collegeIds: ['edu'], deptIds: ['edu-ece'] },
+  { id: 'f-d', kind: 'building', name: '雅音樓（D）', x: -26, z: 51, w: 16, d: 13, h: 13, color: '#F48FB1', icon: '🎵', desc: '位於正門左側（西北側），音樂學系與藝術學院所在地。', tags: ['藝術', '音樂'], units: ['音樂學系', '雅音樓音樂廳', '藝術學院'], collegeIds: ['arts'], deptIds: ['art-music'] },
+  { id: 'f-c', kind: 'building', name: '格致樓（C）', x: -26, z: 26, w: 16, d: 13, h: 16, color: '#4DB6AC', icon: '🔬', desc: '理工學院相關空間，包含應用數學系、材料科學系與理工學院。', tags: ['理工'], units: ['1F 應用數學系', '2F 圖資處', '5F 材料科學系/理工學院'], collegeIds: ['science'], deptIds: ['sci-math', 'sci-mse'] },
+  { id: 'f-e', kind: 'building', name: '啟明苑（E）', x: 27.5, z: 51, w: 15, d: 12, h: 12, color: '#9575CD', icon: '🤝', desc: '位於正門右側，特殊教育學系與特殊教育中心、輔導中心等單位所在。', tags: ['特教', '輔導'], units: ['1F 啟明苑演講廳/輔導中心', '2F 特殊教育中心/特殊教育學系/視障教育與重建中心'], collegeIds: ['edu'], deptIds: ['edu-sped'] },
+  { id: 'f-f', kind: 'building', name: '思誠樓（F）', x: 27.5, z: 31, w: 14, d: 11, h: 12, color: '#4FC3F7', icon: '💻', desc: '數位學習科技學系使用空間之一。', tags: ['數位學習'], units: ['數位學習科技學系'], collegeIds: ['science'], deptIds: ['sci-ilt'] },
+  { id: 'f-g', kind: 'building', name: '文萃樓（G）', x: 27.5, z: 11, w: 15, d: 11, h: 12, color: '#81C784', icon: '🏃', desc: '體育學系與高教深耕辦公室等相關空間。', tags: ['體育'], units: ['1F 高教深耕辦公室', '2F 體育學系'], collegeIds: ['edu'], deptIds: ['edu-pe'] },
+  { id: 'f-h', kind: 'building', name: '美術館（H）', x: -26, z: 4, w: 17, d: 14, h: 10, color: '#F06292', icon: '🖼️', desc: '視覺藝術與設計學系所在地，鄰近操場。', tags: ['藝術', '設計'], units: ['視覺藝術與設計學系'], collegeIds: ['arts'], deptIds: ['art-vad'] },
+  { id: 'f-j', kind: 'building', name: '文薈樓（J）', x: -51, z: 24, w: 21, d: 15, h: 20, color: '#7986CB', icon: '📖', desc: '人文與管理相關系所聚集地，靠近慶中街側門。', tags: ['人文', '管理'], units: ['1F 教務處進修推廣組', '4F 人文學院/英語學系/國語文學系', '5F 文化與自然資源學系/行政管理學系'], collegeIds: ['humanities', 'mgmt'], deptIds: ['hum-culture', 'hum-chinese', 'hum-english', 'mgmt-pa'] },
+  { id: 'f-k', kind: 'building', name: '中山館（K）', x: 21, z: -9, w: 24, d: 15, h: 11, color: '#AED581', icon: '🏀', desc: '體育館與體育室所在，校內大型體育活動空間。', tags: ['體育館', '運動'], units: ['體育場館', '體育室'], collegeIds: ['edu'], deptIds: ['edu-pe'] },
+  { id: 'f-l', kind: 'building', name: '學生活動中心（L）', x: 10, z: -29, w: 19, d: 13, h: 13, color: '#FFD54F', icon: '🎪', desc: '學生活動與社團空間，連結中山館與南側宿舍區。', tags: ['社團', '學生活動'], units: ['1F 學生會', '2F 課外活動指導組', '2-3F 社團辦公室'], collegeIds: [], deptIds: [] },
+  { id: 'f-m', kind: 'building', name: '思源樓（M）', x: 7.5, z: -49, w: 16, d: 11, h: 11, color: '#4FC3F7', icon: '🧭', desc: '數位學習科技學系相關空間，位於活動中心南側。', tags: ['數位學習'], units: ['數位學習科技學系'], collegeIds: ['science'], deptIds: ['sci-ilt'] },
 
   // landmarks / outdoor
-  { id: 'f-playground', kind: 'landmark', name: '操場', x: 15.6, z: 8, w: 9.6, d: 14, h: 0.2, color: '#D96B5A', icon: '🏟️', desc: '位於誠正大樓東側的大型操場。', tags: ['運動場地'], units: ['田徑場/操場'], collegeIds: [], deptIds: [] },
-  { id: 'f-courts', kind: 'landmark', name: '球場區（網球/籃球/排球）', x: -21, z: 18.4, w: 9, d: 6.4, h: 0.2, color: '#7CC8F0', icon: '🎾', desc: '網球場位於東北角，籃排球場位於文薈樓東側一帶。', tags: ['運動場地'], units: ['網球場', '籃球場', '排球場'], collegeIds: [], deptIds: [] },
-  { id: 'f-dorm-south', kind: 'landmark', name: '南側宿舍區', x: -9, z: -21, w: 14, d: 9, h: 3.6, color: '#B0BEC5', icon: '🏠', desc: '包含靜敬齋、淑慎樓、懷遠齋等宿舍空間（以及五妃街南側宿舍群）。', tags: ['宿舍'], units: ['靜敬齋/淑慎樓', '懷遠齋', '寰宇齋/益友齋/輔仁齋（五妃街南側）'], collegeIds: [], deptIds: [] },
-  { id: 'f-art-area', kind: 'landmark', name: '南大柏楊文物館 / 藝術特區', x: -25, z: -23, w: 7, d: 5.2, h: 2.8, color: '#D7CCC8', icon: '🏺', desc: '位於校園西南角（慶中街與南門路口附近）的柏楊文物館與藝術特區。', tags: ['藝文', '文物館'], units: ['南大柏楊文物館(S)', '藝術特區(R)'], collegeIds: [], deptIds: [] },
-  { id: 'f-lake', kind: 'landmark', name: '中軸景觀帶', x: 0, z: 14, w: 4.4, d: 3.6, h: 0.2, color: '#8ED7E8', icon: '🌳', desc: '紅樓前方的校園中軸景觀區，連接正門與校園核心。', tags: ['景觀'], units: ['中軸步道'], collegeIds: [], deptIds: [] }
+  { id: 'f-playground', kind: 'landmark', name: '操場', x: 39, z: 20, w: 24, d: 35, h: 0.5, color: '#D96B5A', icon: '🏟️', desc: '位於誠正大樓東側的大型操場。', tags: ['運動場地'], units: ['田徑場/操場'], collegeIds: [], deptIds: [] },
+  { id: 'f-courts', kind: 'landmark', name: '球場區（網球/籃球/排球）', x: -52.5, z: 46, w: 22.5, d: 16, h: 0.5, color: '#7CC8F0', icon: '🎾', desc: '網球場位於東北角，籃排球場位於文薈樓東側一帶。', tags: ['運動場地'], units: ['網球場', '籃球場', '排球場'], collegeIds: [], deptIds: [] },
+  { id: 'f-dorm-south', kind: 'landmark', name: '南側宿舍區', x: -22.5, z: -52.5, w: 35, d: 22.5, h: 9, color: '#B0BEC5', icon: '🏠', desc: '包含靜敬齋、淑慎樓、懷遠齋等宿舍空間（以及五妃街南側宿舍群）。', tags: ['宿舍'], units: ['靜敬齋/淑慎樓', '懷遠齋', '寰宇齋/益友齋/輔仁齋（五妃街南側）'], collegeIds: [], deptIds: [] },
+  { id: 'f-art-area', kind: 'landmark', name: '南大柏楊文物館 / 藝術特區', x: -62.5, z: -57.5, w: 17.5, d: 13, h: 7, color: '#D7CCC8', icon: '🏺', desc: '位於校園西南角（慶中街與南門路口附近）的柏楊文物館與藝術特區。', tags: ['藝文', '文物館'], units: ['南大柏楊文物館(S)', '藝術特區(R)'], collegeIds: [], deptIds: [] },
+  { id: 'f-lake', kind: 'landmark', name: '中軸景觀帶', x: 0, z: 35, w: 11, d: 9, h: 0.5, color: '#8ED7E8', icon: '🌳', desc: '紅樓前方的校園中軸景觀區，連接正門與校園核心。', tags: ['景觀'], units: ['中軸步道'], collegeIds: [], deptIds: [] }
 ];
 
 // 榮譽校區建築（依官方平面圖相對位置配置）
 export const RONGYU_PLACES = [
-  { id: 'r-gate-main', kind: 'gate', name: '正門（榮譽街）', x: 0, z: 21, w: 5.6, d: 2.4, h: 2.4, color: '#E6D2A8', icon: '🚪', desc: '榮譽校區正門，位於南側榮譽街，設有警衛室。', tags: ['入口', '榮譽街'] },
-  { id: 'r-gate-side', kind: 'gate', name: '側門', x: 19.6, z: 10, w: 2.4, d: 4, h: 2.2, color: '#E6D2A8', icon: '🚪', desc: '東南側側門。', tags: ['入口'] },
+  { id: 'r-gate-main', kind: 'gate', name: '正門（榮譽街）', x: 0, z: 52.5, w: 14, d: 6, h: 6, color: '#E6D2A8', icon: '🚪', desc: '榮譽校區正門，位於南側榮譽街，設有警衛室。', tags: ['入口', '榮譽街'] },
+  { id: 'r-gate-side', kind: 'gate', name: '側門', x: 49, z: 25, w: 6, d: 10, h: 5.5, color: '#E6D2A8', icon: '🚪', desc: '東南側側門。', tags: ['入口'] },
 
-  { id: 'r-a', kind: 'building', name: 'A棟', x: -8.4, z: 12.4, w: 10.4, d: 5.2, h: 5.6, color: '#66BB6A', icon: '🌿', desc: '位於校區南側，環境與生態學院相關空間。', tags: ['環境生態'], units: ['A101 環境與生態學院'], collegeIds: ['env'], deptIds: [] },
-  { id: 'r-e', kind: 'building', name: 'E棟', x: -16, z: 3, w: 5.2, d: 15, h: 5.6, color: '#7CB342', icon: '🧪', desc: '位於西側，鄰近鐵路，包含生態暨環境資源學系、生物科技學系等空間。', tags: ['環境生態', '生技'], units: ['E101 收發室與水電室', 'E107 生態暨環境資源學系', 'E302 生物科技學系'], collegeIds: ['env'], deptIds: ['env-eco', 'env-bio'] },
-  { id: 'r-b', kind: 'building', name: 'B棟', x: -3, z: 2.4, w: 13.6, d: 6.4, h: 6, color: '#4DB6AC', icon: '🖥️', desc: '中庭後方大樓，包含經營與管理學系、資訊工程學系等。', tags: ['理工', '管理'], units: ['B101 科技管理研究所', 'B102 經營與管理學系', 'B107 資訊工程學系'], collegeIds: ['science', 'mgmt'], deptIds: ['sci-csie', 'mgmt-bm'] },
-  { id: 'r-c', kind: 'building', name: 'C棟', x: -5, z: -8.4, w: 14.4, d: 5.6, h: 6, color: '#26A69A', icon: '⚡', desc: '北側大樓，包含綠色能源科技學系、機電系統工程研究所、電機工程學系等。', tags: ['理工', '綠能', '電機'], units: ['C101 綠色能源科技學系', 'C102 機電系統工程研究所', 'C104 電機工程學系'], collegeIds: ['science', 'env'], deptIds: ['env-energy', 'sci-ime', 'sci-ee'] },
-  { id: 'r-f', kind: 'building', name: 'F棟', x: 11.6, z: -8.4, w: 6.4, d: 6.4, h: 5.6, color: '#80CBC4', icon: '🔧', desc: '位於東北角，與 C 棟相連，為理工相關實驗/研究空間。', tags: ['理工', '實驗室'], units: ['理工相關實驗與研究空間'], collegeIds: ['science'], deptIds: [] },
-  { id: 'r-d', kind: 'building', name: 'D棟', x: 13.6, z: 4, w: 6.4, d: 8.4, h: 5.6, color: '#F06292', icon: '🎭', desc: '位於東側，戲劇創作與應用學系所在地。', tags: ['藝術', '戲劇'], units: ['D104 戲劇創作與應用學系'], collegeIds: ['arts'], deptIds: ['art-drama'] },
-  { id: 'r-zhongxiao', kind: 'landmark', name: '忠孝堂（校區旁）', x: 20, z: 3, w: 4, d: 9, h: 3.2, color: '#D7CCC8', icon: '🏢', desc: '校區東側鄰近忠孝堂/榮民之家區域（校區外部地標）。', tags: ['周邊地標'], units: ['周邊地標'], collegeIds: [], deptIds: [] },
-  { id: 'r-rail', kind: 'landmark', name: '鐵路側景觀帶', x: -21, z: 0, w: 2.4, d: 36, h: 0.4, color: '#AAB4B8', icon: '🚆', desc: '校區西側緊鄰鐵路線。', tags: ['周邊'], units: ['鐵路'], collegeIds: [], deptIds: [] },
-  { id: 'r-yard', kind: 'landmark', name: '中庭廣場', x: -2, z: 8.4, w: 6.4, d: 4.4, h: 0.2, color: '#C9EBCB', icon: '🌳', desc: 'A棟與B棟之間的中庭廣場空間。', tags: ['景觀'], units: ['中庭廣場'], collegeIds: [], deptIds: [] }
+  { id: 'r-a', kind: 'building', name: 'A棟', x: -21, z: 31, w: 26, d: 13, h: 14, color: '#66BB6A', icon: '🌿', desc: '位於校區南側，環境與生態學院相關空間。', tags: ['環境生態'], units: ['A101 環境與生態學院'], collegeIds: ['env'], deptIds: [] },
+  { id: 'r-e', kind: 'building', name: 'E棟', x: -40, z: 7.5, w: 13, d: 37.5, h: 14, color: '#7CB342', icon: '🧪', desc: '位於西側，鄰近鐵路，包含生態暨環境資源學系、生物科技學系等空間。', tags: ['環境生態', '生技'], units: ['E101 收發室與水電室', 'E107 生態暨環境資源學系', 'E302 生物科技學系'], collegeIds: ['env'], deptIds: ['env-eco', 'env-bio'] },
+  { id: 'r-b', kind: 'building', name: 'B棟', x: -7.5, z: 6, w: 34, d: 16, h: 15, color: '#4DB6AC', icon: '🖥️', desc: '中庭後方大樓，包含經營與管理學系、資訊工程學系等。', tags: ['理工', '管理'], units: ['B101 科技管理研究所', 'B102 經營與管理學系', 'B107 資訊工程學系'], collegeIds: ['science', 'mgmt'], deptIds: ['sci-csie', 'mgmt-bm'] },
+  { id: 'r-c', kind: 'building', name: 'C棟', x: -12.5, z: -21, w: 36, d: 14, h: 15, color: '#26A69A', icon: '⚡', desc: '北側大樓，包含綠色能源科技學系、機電系統工程研究所、電機工程學系等。', tags: ['理工', '綠能', '電機'], units: ['C101 綠色能源科技學系', 'C102 機電系統工程研究所', 'C104 電機工程學系'], collegeIds: ['science', 'env'], deptIds: ['env-energy', 'sci-ime', 'sci-ee'] },
+  { id: 'r-f', kind: 'building', name: 'F棟', x: 29, z: -21, w: 16, d: 16, h: 14, color: '#80CBC4', icon: '🔧', desc: '位於東北角，與 C 棟相連，為理工相關實驗/研究空間。', tags: ['理工', '實驗室'], units: ['理工相關實驗與研究空間'], collegeIds: ['science'], deptIds: [] },
+  { id: 'r-d', kind: 'building', name: 'D棟', x: 34, z: 10, w: 16, d: 21, h: 14, color: '#F06292', icon: '🎭', desc: '位於東側，戲劇創作與應用學系所在地。', tags: ['藝術', '戲劇'], units: ['D104 戲劇創作與應用學系'], collegeIds: ['arts'], deptIds: ['art-drama'] },
+  { id: 'r-zhongxiao', kind: 'landmark', name: '忠孝堂（校區旁）', x: 50, z: 7.5, w: 10, d: 22.5, h: 8, color: '#D7CCC8', icon: '🏢', desc: '校區東側鄰近忠孝堂/榮民之家區域（校區外部地標）。', tags: ['周邊地標'], units: ['周邊地標'], collegeIds: [], deptIds: [] },
+  { id: 'r-rail', kind: 'landmark', name: '鐵路側景觀帶', x: -52.5, z: 0, w: 6, d: 90, h: 1, color: '#AAB4B8', icon: '🚆', desc: '校區西側緊鄰鐵路線。', tags: ['周邊'], units: ['鐵路'], collegeIds: [], deptIds: [] },
+  { id: 'r-yard', kind: 'landmark', name: '中庭廣場', x: -5, z: 21, w: 16, d: 11, h: 0.5, color: '#C9EBCB', icon: '🌳', desc: 'A棟與B棟之間的中庭廣場空間。', tags: ['景觀'], units: ['中庭廣場'], collegeIds: [], deptIds: [] }
 ];
 
 export function getAllPlaces() {
@@ -180,13 +180,13 @@ export function getAllDepts() {
 
 export const NPCS = {
   fucheng: [
-    { id: 'npc-f1', name: '校園嚮導 小南', x: 0, z: 22, color: '#FF7A59', dialog: '歡迎來到府城校區！我是小南，可以幫你認識南大。', tip: '靠近建築按 E 查看系所與空間介紹，記得收集探索徽章！' },
-    { id: 'npc-f2', name: '圖書館助理', x: -4, z: 10, color: '#4ECDC4', dialog: '誠正大樓有圖書館喔，學習、借書、討論都很方便。', tip: '府城校區聚集了教育、人文、藝術等多個學院。' },
-    { id: 'npc-f3', name: '體育場小幫手', x: 8, z: -4, color: '#FFC857', dialog: '這附近有中山館和操場，運動休息的好地方。', tip: '體育學系的空間分布在文萃樓與中山館周邊。' }
+    { id: 'npc-f1', name: '校園嚮導 小南', x: 0, z: 55, color: '#FF7A59', dialog: '歡迎來到府城校區！我是小南，可以幫你認識南大。', tip: '靠近建築按 E 查看系所與空間介紹，記得收集探索徽章！' },
+    { id: 'npc-f2', name: '圖書館助理', x: -10, z: 25, color: '#4ECDC4', dialog: '誠正大樓有圖書館喔，學習、借書、討論都很方便。', tip: '府城校區聚集了教育、人文、藝術等多個學院。' },
+    { id: 'npc-f3', name: '體育場小幫手', x: 20, z: -10, color: '#FFC857', dialog: '這附近有中山館和操場，運動休息的好地方。', tip: '體育學系的空間分布在文萃樓與中山館周邊。' }
   ],
   rongyu: [
-    { id: 'npc-r1', name: '榮譽導覽員', x: 0, z: 20, color: '#7E8CE0', dialog: '這裡是榮譽校區！理工、環境、生態與戲劇相關系所多在這裡。', tip: 'A、B、C、D、E、F 棟各有不同學院與系所。' },
-    { id: 'npc-r2', name: '實驗室學長', x: -6, z: 0, color: '#66BB6A', dialog: 'E 棟有生態與生物科技相關空間，動手做研究很有趣。', tip: '環境與生態學院主要在榮譽校區。' },
-    { id: 'npc-r3', name: '資工小夥伴', x: -2, z: 4, color: '#4DB6AC', dialog: 'B 棟有經營管理與資訊工程系的空間喔。', tip: '資訊工程學系在榮譽校區 B 棟。' }
+    { id: 'npc-r1', name: '榮譽導覽員', x: 0, z: 50, color: '#7E8CE0', dialog: '這裡是榮譽校區！理工、環境、生態與戲劇相關系所多在這裡。', tip: 'A、B、C、D、E、F 棟各有不同學院與系所。' },
+    { id: 'npc-r2', name: '實驗室學長', x: -15, z: 0, color: '#66BB6A', dialog: 'E 棟有生態與生物科技相關空間，動手做研究很有趣。', tip: '環境與生態學院主要在榮譽校區。' },
+    { id: 'npc-r3', name: '資工小夥伴', x: -5, z: 10, color: '#4DB6AC', dialog: 'B 棟有經營管理與資訊工程系的空間喔。', tip: '資訊工程學系在榮譽校區 B 棟。' }
   ]
 };
