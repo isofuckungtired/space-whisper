@@ -632,46 +632,38 @@ function createGame() {
 
   function buildBuilding(place) {
     const h = place.h || 2.5;
-    const geo = new THREE.BoxGeometry(place.w, h, place.d);
+    const radius = Math.min(place.w, place.d) * 0.42;
+    // main body (rounded cylinder) - "independent block"
+    const geo = new THREE.CylinderGeometry(radius, radius + 0.3, h, 20);
     const mat = new THREE.MeshToonMaterial({ color: place.color || '#CCCCCC' });
     const mesh = new THREE.Mesh(geo, mat);
-    mesh.position.set(place.x, h / 2 + 0.28, place.z);
+    mesh.position.set(place.x, h / 2 + 0.45, place.z);
     mesh.userData.placeId = place.id;
     buildingGroup.add(mesh);
     clickableMeshes.push(mesh);
 
-    // roof
-    const roofGeo = new THREE.BoxGeometry(place.w + 0.2, 0.22, place.d + 0.2);
-    const roofMat = new THREE.MeshToonMaterial({ color: shade(place.color || '#CCCCCC', -18) });
+    // roof (cone, rounded top feel)
+    const roofGeo = new THREE.ConeGeometry(radius + 0.5, 1.2, 20);
+    const roofMat = new THREE.MeshToonMaterial({ color: shade(place.color || '#CCCCCC', -25) });
     const roof = new THREE.Mesh(roofGeo, roofMat);
-    roof.position.set(place.x, h + 0.39, place.z);
+    roof.position.set(place.x, h + 1.15, place.z);
     roof.userData.placeId = place.id;
     buildingGroup.add(roof);
     clickableMeshes.push(roof);
 
-    // simple windows
-    const winMat = new THREE.MeshToonMaterial({ color: 0xF7FBFF });
-    const rows = Math.max(1, Math.floor(h / 1.2));
-    const cols = Math.max(1, Math.floor(place.w / 1.1));
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        if (Math.random() < 0.25) continue;
-        const wx = place.x - (cols - 1) * 0.55 + c * 1.1;
-        const wy = 0.9 + r * 1.0;
-        const wz = place.z + place.d / 2 + 0.01;
-        const wGeo = new THREE.BoxGeometry(0.45, 0.45, 0.04);
-        const win = new THREE.Mesh(wGeo, winMat);
-        win.position.set(wx, wy, wz);
-        buildingGroup.add(win);
-      }
-    }
-
-    // base/platform
-    const baseGeo = new THREE.BoxGeometry(place.w + 0.5, 0.18, place.d + 0.5);
-    const baseMat = new THREE.MeshToonMaterial({ color: 0xF3EAD6 });
+    // block platform/base (independent block look)
+    const baseGeo = new THREE.CylinderGeometry(radius + 1.2, radius + 1.5, 0.4, 24);
+    const baseMat = new THREE.MeshToonMaterial({ color: 0xFFF4D6 });
     const base = new THREE.Mesh(baseGeo, baseMat);
     base.position.set(place.x, 0.35, place.z);
     buildingGroup.add(base);
+    // outer ring
+    const ringGeo = new THREE.TorusGeometry(radius + 1.6, 0.15, 8, 24);
+    const ringMat = new THREE.MeshToonMaterial({ color: 0xFFD88A });
+    const ring = new THREE.Mesh(ringGeo, ringMat);
+    ring.rotation.x = -Math.PI / 2;
+    ring.position.set(place.x, 0.55, place.z);
+    buildingGroup.add(ring);
   }
 
   function buildGate(place) {
@@ -851,7 +843,7 @@ function createGame() {
   }
   function seeded(n){ let s=n>>>0; return function(){ s|=0; s=s+0x6D2B79F5|0; let t=Math.imul(s^s>>>15,1|s); t=t+Math.imul(t^t>>>7,61|t)^t; return ((t^t>>>14)>>>0)/4294967296; }; }
 
-  /* ---------------- player avatar ---------------- */
+  /* ---------------- player avatar (Q style) ---------------- */
   function buildPlayerAvatar() {
     if (player.mesh) {
       world.remove(player.mesh);
@@ -866,56 +858,64 @@ function createGame() {
     const pants = new THREE.MeshToonMaterial({ color: a.pants || '#3E4A61' });
     const shoe = new THREE.MeshToonMaterial({ color: 0x5A4A42 });
 
-    // legs
-    const legGeo = new THREE.BoxGeometry(0.22, 0.5, 0.22);
-    const legL = new THREE.Mesh(legGeo, pants); legL.position.set(-0.12, 0.25, 0); group.add(legL);
-    const legR = new THREE.Mesh(legGeo, pants); legR.position.set(0.12, 0.25, 0); group.add(legR);
-    const footGeo = new THREE.BoxGeometry(0.24, 0.12, 0.34);
-    const fL = new THREE.Mesh(footGeo, shoe); fL.position.set(-0.12, 0.06, 0.05); group.add(fL);
-    const fR = new THREE.Mesh(footGeo, shoe); fR.position.set(0.12, 0.06, 0.05); group.add(fR);
-    // body
-    const body = new THREE.Mesh(new THREE.BoxGeometry(0.62, 0.62, 0.34), shirt); body.position.set(0, 0.78, 0); group.add(body);
-    // arms
-    const armGeo = new THREE.BoxGeometry(0.18, 0.5, 0.18);
-    const armL = new THREE.Mesh(armGeo, shirt); armL.position.set(-0.42, 0.74, 0); group.add(armL);
-    const armR = new THREE.Mesh(armGeo, shirt); armR.position.set(0.42, 0.74, 0); group.add(armR);
-    const handGeo = new THREE.SphereGeometry(0.11, 10, 10);
-    const hL = new THREE.Mesh(handGeo, skin); hL.position.set(-0.42, 0.45, 0); group.add(hL);
-    const hR = new THREE.Mesh(handGeo, skin); hR.position.set(0.42, 0.45, 0); group.add(hR);
-    // neck/head
-    const neck = new THREE.Mesh(new THREE.BoxGeometry(0.18, 0.16, 0.18), skin); neck.position.set(0, 1.16, 0); group.add(neck);
-    const head = new THREE.Mesh(new THREE.BoxGeometry(0.52, 0.52, 0.48), skin); head.position.set(0, 1.46, 0); group.add(head);
-    // hair cap
-    const hairTop = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.22, 0.52), hair); hairTop.position.set(0, 1.72, 0); group.add(hairTop);
-    const hairBack = new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.38, 0.12), hair); hairBack.position.set(0, 1.52, -0.2); group.add(hairBack);
-    // eyes
-    const eyeGeo = new THREE.BoxGeometry(0.06, 0.06, 0.04);
-    const eyeMat = new THREE.MeshToonMaterial({ color: 0x333333 });
-    const eL = new THREE.Mesh(eyeGeo, eyeMat); eL.position.set(-0.1, 1.48, 0.25); group.add(eL);
-    const eR = new THREE.Mesh(eyeGeo, eyeMat); eR.position.set(0.1, 1.48, 0.25); group.add(eR);
+    // Q: big head, short body
+    const legGeo = new THREE.CylinderGeometry(0.14, 0.16, 0.35, 10);
+    const legL = new THREE.Mesh(legGeo, pants); legL.position.set(-0.18, 0.22, 0); group.add(legL);
+    const legR = new THREE.Mesh(legGeo, pants); legR.position.set(0.18, 0.22, 0); group.add(legR);
+    const footGeo = new THREE.CapsuleGeometry ? null : null;
+    const fL = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 10), shoe); fL.position.set(-0.18, 0.06, 0.08); fL.scale.set(1, 0.5, 1.3); group.add(fL);
+    const fR = new THREE.Mesh(new THREE.SphereGeometry(0.16, 10, 10), shoe); fR.position.set(0.18, 0.06, 0.08); fR.scale.set(1, 0.5, 1.3); group.add(fR);
+    // body (round)
+    const body = new THREE.Mesh(new THREE.CapsuleGeometry(0.38, 0.25, 8, 16) || new THREE.SphereGeometry(0.45, 14, 14), shirt);
+    // fallback if CapsuleGeometry not available
+    group.remove(body);
+    const body2 = new THREE.Mesh(new THREE.SphereGeometry(0.42, 16, 16), shirt);
+    body2.scale.set(0.85, 0.7, 0.65);
+    body2.position.set(0, 0.72, 0);
+    group.add(body2);
+    // arms (spheres)
+    const armL = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 12), shirt); armL.position.set(-0.52, 0.72, 0); group.add(armL);
+    const armR = new THREE.Mesh(new THREE.SphereGeometry(0.16, 12, 12), shirt); armR.position.set(0.52, 0.72, 0); group.add(armR);
+    const hL = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 10), skin); hL.position.set(-0.58, 0.55, 0); group.add(hL);
+    const hR = new THREE.Mesh(new THREE.SphereGeometry(0.12, 10, 10), skin); hR.position.set(0.58, 0.55, 0); group.add(hR);
+    // big head
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.62, 20, 20), skin); head.position.set(0, 1.35, 0); group.add(head);
+    // hair
+    const hairTop = new THREE.Mesh(new THREE.SphereGeometry(0.64, 18, 18), hair); hairTop.position.set(0, 1.55, -0.02); hairTop.scale.set(1, 0.55, 1); group.add(hairTop);
+    const hairSideL = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 12), hair); hairSideL.position.set(-0.52, 1.35, 0.05); group.add(hairSideL);
+    const hairSideR = new THREE.Mesh(new THREE.SphereGeometry(0.22, 12, 12), hair); hairSideR.position.set(0.52, 1.35, 0.05); group.add(hairSideR);
+    // big eyes
+    const eyeGeo = new THREE.SphereGeometry(0.1, 12, 12);
+    const eyeMat = new THREE.MeshToonMaterial({ color: 0x222222 });
+    const eL = new THREE.Mesh(eyeGeo, eyeMat); eL.position.set(-0.2, 1.4, 0.52); group.add(eL);
+    const eR = new THREE.Mesh(eyeGeo, eyeMat); eR.position.set(0.2, 1.4, 0.52); group.add(eR);
+    const eyeGlowL = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 8), new THREE.MeshToonMaterial({ color: 0xffffff })); eyeGlowL.position.set(-0.17, 1.44, 0.6); group.add(eyeGlowL);
+    const eyeGlowR = new THREE.Mesh(new THREE.SphereGeometry(0.035, 8, 8), new THREE.MeshToonMaterial({ color: 0xffffff })); eyeGlowR.position.set(0.23, 1.44, 0.6); group.add(eyeGlowR);
+    // blush
+    const blushMat = new THREE.MeshToonMaterial({ color: 0xFFAAAA, transparent: true, opacity: 0.7 });
+    const bL = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 10), blushMat); bL.position.set(-0.38, 1.22, 0.45); group.add(bL);
+    const bR = new THREE.Mesh(new THREE.SphereGeometry(0.1, 10, 10), blushMat); bR.position.set(0.38, 1.22, 0.45); group.add(bR);
     // smile
-    const smile = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.04, 0.04), new THREE.MeshToonMaterial({color:0xB86B6B}));
-    smile.position.set(0, 1.36, 0.25); group.add(smile);
+    const smile = new THREE.Mesh(new THREE.TorusGeometry(0.15, 0.04, 8, 16, Math.PI), new THREE.MeshToonMaterial({color:0xC07070}));
+    smile.position.set(0, 1.18, 0.5);
+    smile.rotation.x = Math.PI;
+    group.add(smile);
 
-    // accessory
     if (a.accessory === 'cap') {
-      const cap = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.16, 0.54), new THREE.MeshToonMaterial({ color: 0xFF7A59 }));
-      cap.position.set(0, 1.8, 0.02); group.add(cap);
-      const brim = new THREE.Mesh(new THREE.BoxGeometry(0.58, 0.06, 0.28), new THREE.MeshToonMaterial({ color: 0xE85D3A }));
-      brim.position.set(0, 1.74, 0.32); group.add(brim);
+      const cap = new THREE.Mesh(new THREE.SphereGeometry(0.65, 16, 16, 0, Math.PI*2, 0, Math.PI/2), new THREE.MeshToonMaterial({ color: 0xFF7A59 }));
+      cap.position.set(0, 1.55, 0); group.add(cap);
     } else if (a.accessory === 'backpack') {
-      const bag = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.42, 0.18), new THREE.MeshToonMaterial({ color: 0xFFB74D }));
-      bag.position.set(0, 0.82, -0.26); group.add(bag);
+      const bag = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.45, 0.25), new THREE.MeshToonMaterial({ color: 0xFFB74D }));
+      bag.position.set(0, 0.75, -0.42); group.add(bag);
     } else if (a.accessory === 'ribbon') {
       const rMat = new THREE.MeshToonMaterial({ color: 0xFF7AB5 });
-      const r1 = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.1, 0.08), rMat); r1.position.set(0.32, 1.76, -0.05); r1.rotation.z = 0.4; group.add(r1);
-      const r2 = new THREE.Mesh(new THREE.BoxGeometry(0.22, 0.1, 0.08), rMat); r2.position.set(0.44, 1.68, -0.05); r2.rotation.z = -0.3; group.add(r2);
+      const r1 = new THREE.Mesh(new THREE.SphereGeometry(0.18, 10, 10), rMat); r1.position.set(0.5, 1.75, 0); group.add(r1);
+      const r2 = new THREE.Mesh(new THREE.SphereGeometry(0.14, 10, 10), rMat); r2.position.set(0.68, 1.65, 0); group.add(r2);
     }
 
-    // name tag
     const tag = makeTextSprite(a.name || '玩家', { fontSize: 26, padding: 8, bg: 'rgba(255,255,255,0.95)', color: '#2C7A73' });
-    tag.position.set(0, 2.25, 0);
-    tag.scale.set(2.2, 0.8, 1);
+    tag.position.set(0, 2.5, 0);
+    tag.scale.set(2.4, 0.85, 1);
     group.add(tag);
 
     group.position.copy(player.pos);
