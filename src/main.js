@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { CAMPUSES, COLLEGES, FUCHENG_PLACES, RONGYU_PLACES, getAllDepts, getDeptById, getCollegeById } from './data.js';
+import { CAMPUSES, COLLEGES, FUCHENG_PLACES, RONGYU_PLACES, getAllPlaces, getAllDepts, getDeptById, getCollegeById } from './data.js';
 
 /* ----------------------------- utilities ----------------------------- */
 const $ = (id) => document.getElementById(id);
