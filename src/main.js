@@ -553,51 +553,59 @@ function createGame() {
     const b = campus.bounds;
     const w = (b.maxX - b.minX) + 10;
     const d = (b.maxZ - b.minZ) + 10;
+    const radius = Math.max(w, d) * 0.56;
 
-    // base
-    const baseGeo = new THREE.PlaneGeometry(w + 30, d + 30);
-    const baseMat = new THREE.MeshToonMaterial({ color: 0xA9E4F2 });
+    // sea (water)
+    const seaGeo = new THREE.CircleGeometry(radius + 80, 64);
+    const seaMat = new THREE.MeshToonMaterial({ color: 0x6ECBF5 });
+    const sea = new THREE.Mesh(seaGeo, seaMat);
+    sea.rotation.x = -Math.PI / 2;
+    sea.position.y = -0.35;
+    groundGroup.add(sea);
+
+    // island base (dirt)
+    const baseGeo = new THREE.CylinderGeometry(radius, radius + 2, 1.2, 48);
+    const baseMat = new THREE.MeshToonMaterial({ color: 0xC8A97E });
     const base = new THREE.Mesh(baseGeo, baseMat);
-    base.rotation.x = -Math.PI / 2;
-    base.position.y = -0.25;
+    base.position.y = -0.55;
     groundGroup.add(base);
 
-    // island ground
-    const groundGeo = new THREE.BoxGeometry(w, 0.5, d);
+    // island grass
+    const groundGeo = new THREE.CylinderGeometry(radius - 0.5, radius, 0.6, 48);
     const groundMat = new THREE.MeshToonMaterial({ color: campus.theme.ground });
     const ground = new THREE.Mesh(groundGeo, groundMat);
-    ground.position.y = -0.05;
+    ground.position.y = 0.05;
     groundGroup.add(ground);
 
-    // grass top
-    const topGeo = new THREE.BoxGeometry(w - 0.4, 0.12, d - 0.4);
+    // grass top layer
+    const topGeo = new THREE.CylinderGeometry(radius - 1.2, radius - 0.5, 0.15, 48);
     const topMat = new THREE.MeshToonMaterial({ color: campus.theme.grass });
     const top = new THREE.Mesh(topGeo, topMat);
-    top.position.y = 0.22;
+    top.position.y = 0.42;
     groundGroup.add(top);
 
-    // border/path ring
-    const borderGeo = new THREE.BoxGeometry(w - 0.8, 0.06, d - 0.8);
-    const borderMat = new THREE.MeshToonMaterial({ color: 0xCFF0D6 });
+    // soft border
+    const borderGeo = new THREE.RingGeometry(radius - 2.5, radius - 0.8, 48);
+    const borderMat = new THREE.MeshToonMaterial({ color: 0xDFF7E6 });
     const border = new THREE.Mesh(borderGeo, borderMat);
-    border.position.y = 0.29;
+    border.rotation.x = -Math.PI / 2;
+    border.position.y = 0.5;
     groundGroup.add(border);
 
     // main paths (cross)
-    addPath(0, 0, 2.2, d - 3, campus.theme.path);
-    addPath(0, 3.5, w - 4, 2.0, campus.theme.path);
+    addPath(0, 0, 5.5, d - 8, campus.theme.path);
+    addPath(0, 8, w - 10, 5, campus.theme.path);
     if (campus.id === 'fucheng') {
-      addPath(-5.2, 2.5, 2.0, 16, campus.theme.path);
-      addPath(5.5, 2.5, 2.0, 16, campus.theme.path);
-      addPath(0, -5.5, 16, 1.8, campus.theme.path);
-      addPath(-10.2, 5.5, 2.0, 8, campus.theme.path);
-      // plaza
-      addPath(0, 7.0, 5.5, 3.5, '#F7ECD5');
+      addPath(-13, 6, 5, 40, campus.theme.path);
+      addPath(14, 6, 5, 40, campus.theme.path);
+      addPath(0, -14, 40, 4.5, campus.theme.path);
+      addPath(-26, 14, 5, 20, campus.theme.path);
+      addPath(0, 17, 14, 9, '#F7ECD5');
     } else {
-      addPath(-2.0, 2.0, 10, 1.8, campus.theme.path);
-      addPath(-2.0, -1.5, 12, 1.8, campus.theme.path);
-      addPath(6.5, 1.5, 1.8, 10, campus.theme.path);
-      addPath(0, 4.2, 5.0, 3.0, '#F7ECD5'); // courtyard
+      addPath(-5, 5, 25, 4.5, campus.theme.path);
+      addPath(-5, -4, 30, 4.5, campus.theme.path);
+      addPath(16, 4, 4.5, 25, campus.theme.path);
+      addPath(0, 10, 12, 7, '#F7ECD5');
     }
   }
 
@@ -605,7 +613,7 @@ function createGame() {
     const geo = new THREE.BoxGeometry(w, 0.05, d);
     const mat = new THREE.MeshToonMaterial({ color });
     const mesh = new THREE.Mesh(geo, mat);
-    mesh.position.set(x, 0.31, z);
+    mesh.position.set(x, 0.48, z);
     groundGroup.add(mesh);
   }
 
