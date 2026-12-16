@@ -366,6 +366,8 @@ function openGame(user) {
     game.refreshAvatar();
     if (!keepCampus) game.loadCampus('fucheng');
   }
+  // ensure size correct after screen visible
+  setTimeout(() => { if (game && game.resize) game.resize(); }, 50);
   game.start();
 }
 
@@ -1414,8 +1416,9 @@ function createGame() {
 
   function getState() { return state; }
   function refreshAvatar() { buildPlayerAvatar(); }
+  function resize() { onResize(); }
 
-  return { init, start, stop, setUser, loadCampus, getState, refreshAvatar };
+  return { init, start, stop, setUser, loadCampus, getState, refreshAvatar, resize };
 }
 
 /* ----------------------------- boot ----------------------------- */
