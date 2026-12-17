@@ -812,6 +812,38 @@ function renderMap() {
   }
 }
 
+function getMapScreenPoint(mapX, mapY) {
+  const svg = $('map-svg');
+  if (!svg || typeof mapX !== 'number' || typeof mapY !== 'number') return null;
+  try {
+    const pt = svg.createSVGPoint();
+    pt.x = mapX; pt.y = mapY;
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return null;
+    const screen = pt.matrixTransform(ctm);
+    return { x: screen.x, y: screen.y };
+  } catch (e) { return null; }
+}
+
+function pulseMapSpot(mapX, mapY) {
+  const layer = $('map-pins-layer');
+  if (!layer || typeof mapX !== 'number' || typeof mapY !== 'number') return;
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  g.setAttribute('transform', `translate(${mapX}, ${mapY})`);
+  g.innerHTML = `
+    <circle r="10" fill="none" stroke="#7FAF9A" stroke-width="3" opacity="0.9">
+      <animate attributeName="r" from="10" to="54" dur="0.9s" fill="freeze" />
+      <animate attributeName="opacity" from="0.9" to="0" dur="0.9s" fill="freeze" />
+    </circle>
+    <circle r="6" fill="#BFE3D2" opacity="0.9">
+      <animate attributeName="r" from="6" to="28" dur="0.7s" fill="freeze" />
+      <animate attributeName="opacity" from="0.9" to="0" dur="0.7s" fill="freeze" />
+    </circle>
+  `;
+  layer.appendChild(g);
+  setTimeout(() => g.remove(), 1000);
+}
+
 function createSelectedSpotNode(spot) {
   const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
   g.classList.add('map-selected-spot');
@@ -1672,9 +1704,19 @@ function publishPost() {
   renderAll();
 
   toast(existing ? '已更新這則微語。' : (wiz.visibility === 'hidden' ? '已悄悄把分身藏在這裡。' : '你的微語已留在這個地方。'), 'mint');
-  const cx = window.innerWidth / 2;
-  const cy = window.innerHeight / 2;
-  burstAt(cx, cy, ['✨', '🍃', '💚', '🫧']);
+  // 發布成功特效：優先顯示在地圖上的實際放置位置
+  if (post.mapX != null && post.mapY != null) {
+    switchView('map');
+  }
+  requestAnimationFrame(() => {
+    const spot = getMapScreenPoint(post.mapX, post.mapY);
+    if (spot) {
+      burstAt(spot.x, spot.y, ['✨', '🍃', '💚', '🫧']);
+      pulseMapSpot(post.mapX, post.mapY);
+    } else {
+      burstAt(window.innerWidth / 2, window.innerHeight / 2, ['✨', '🍃', '💚', '🫧']);
+    }
+  });
 }
 
 function wireWizard() {
