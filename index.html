@@ -714,7 +714,7 @@
             </div>
             <div class="privacy-card">
               <h3 class="privacy-title">地理圍欄與安全</h3>
-              <p class="privacy-desc">系統會避開敏感區域（宿舍、廁所、馬路等）作為微語放置點。若定位落在敏感區，會要求你改用附近安全區或僅以地圖模擬模式發布。</p>
+              <p class="privacy-desc">系統會避開敏感區域（宿舍、廁所、馬路等）作為微語放置點。若定位落在敏感區，會要求你改用附近安全區或僅以地圖模擬模式發布。定位精度不足（預設 > 80m）時也會阻擋發布，可在 geofence-config.js 調整門檻與真實圍欄座標。</p>
               <p class="privacy-desc" id="geofence-status">目前狀態：尚未檢查。</p>
             </div>
           </div>
@@ -734,6 +734,7 @@
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
   <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
   <script defer src="firebase-config.js"></script>
+  <script defer src="geofence-config.js"></script>
   <script defer src="app.js"></script>
 </body>
 </html>

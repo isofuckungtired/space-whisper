@@ -547,12 +547,14 @@ let headingDeg = null; // 0-360, compass heading (0 = North)
 let headingSource = 'none';
 let sensorState = { camera: '未啟用', gps: '未啟用', compass: '未啟用', accuracy: '--' };
 
-const GEOFENCE_BLOCKS = [
-  // demo geofence zones (lat,lng,radiusMeters,label) - replace with real campus zones
-  { lat: 22.9990, lng: 120.2270, radius: 120, label: '宿舍區（示範）' },
-  { lat: 22.9965, lng: 120.2215, radius: 80,  label: '馬路/車道（示範）' },
-];
+// 地理圍欄與精度門檻（可由 geofence-config.js 覆寫）
+const _gfCfg = window.SPACEWHISPER_GEOFENCE_CONFIG || {};
+const GEOFENCE_BLOCKS = Array.isArray(_gfCfg.blocks) ? _gfCfg.blocks : [];
 const SAFE_FALLBACK_LOCATION = { name: '校園公共空間（模擬）', lat: 22.9975, lng: 120.2235 };
+
+// 定位精度門檻（公尺）：GPS 精度太差時禁止發布（避免位置亂飄）
+const PUBLISH_ACCURACY_LIMIT_M = Number(_gfCfg.publishAccuracyLimitM) || 80;   // 超過此值：禁止發布
+const PUBLISH_ACCURACY_WARN_M = Number(_gfCfg.publishAccuracyWarnM) || 40;    // 超過此值：提醒但可發布
 
 function toRad(d){ return d * Math.PI / 180; }
 function toDeg(r){ return r * 180 / Math.PI; }
@@ -1450,19 +1452,33 @@ function publishPost() {
     lat = userPos.lat;
     lng = userPos.lng;
     locationSource = 'gps';
+    const acc = Math.round(userPos.accuracy || 0);
+
+    // Accuracy threshold gate
+    if (acc && acc > PUBLISH_ACCURACY_LIMIT_M) {
+      toast(`定位精度不足（±${acc}m，需 ≤ ${PUBLISH_ACCURACY_LIMIT_M}m）。請到空曠處或稍等 GPS 穩定後再試。`);
+      $('geofence-status').textContent = `目前狀態：定位精度不足（±${acc}m），已阻擋發布。`;
+      return;
+    }
+
     const gf = checkGeofence(lat, lng);
     if (gf.blocked) {
       toast(`這裡是敏感區域（${gf.zone.label}），請移到附近公共空間再留下微語。`, '');
       $('geofence-status').textContent = `目前狀態：偵測到敏感區域「${gf.zone.label}」，已阻擋發布。`;
       return;
     }
-    $('geofence-status').textContent = '目前狀態：位置可用，已通過地理圍欄檢查。';
+
+    if (acc && acc > PUBLISH_ACCURACY_WARN_M) {
+      toast(`定位精度一般（±${acc}m），已允許發布但位置可能略有偏移。`);
+    }
+    const gfNote = GEOFENCE_BLOCKS.length === 0 ? '（尚未設定真實圍欄座標）' : '';
+    $('geofence-status').textContent = `目前狀態：位置可用（±${acc || '?'}m），已通過地理圍欄檢查${gfNote}。`;
   } else {
     // simulated fallback location with small jitter
     lat = SAFE_FALLBACK_LOCATION.lat + (Math.random() - 0.5) * 0.002;
     lng = SAFE_FALLBACK_LOCATION.lng + (Math.random() - 0.5) * 0.002;
     locationSource = 'simulated';
-    $('geofence-status').textContent = '目前狀態：使用模擬位置（未取得 GPS）。';
+    $('geofence-status').textContent = '目前狀態：使用模擬位置（未取得 GPS，未套用真實圍欄）。';
   }
 
   // Fuzzy for storage/display when enabled (keep real for own local distance calc)
