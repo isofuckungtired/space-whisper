@@ -802,6 +802,35 @@ function renderMap() {
       layer.appendChild(createClusterNode(cluster));
     }
   });
+
+  if (selectedMapSpot) {
+    layer.appendChild(createSelectedSpotNode(selectedMapSpot));
+  }
+}
+
+function createSelectedSpotNode(spot) {
+  const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
+  g.classList.add('map-selected-spot');
+  g.setAttribute('transform', `translate(${spot.x}, ${spot.y})`);
+  g.style.cursor = 'pointer';
+  g.innerHTML = `
+    <g>
+      <circle r="34" fill="#7FAF9A" opacity="0.12"/>
+      <circle r="22" fill="#7FAF9A" opacity="0.18"/>
+      <path d="M0 18 L-14 -4 C-18 -14 -10 -24 0 -26 C10 -24 18 -14 14 -4 Z" fill="#7FAF9A" stroke="#FFFFFF" stroke-width="2.5"/>
+      <circle cy="-5" r="6" fill="#F4F6F2"/>
+      <circle cy="-5" r="2.6" fill="#5E9480"/>
+      <g transform="translate(0, 42)">
+        <rect x="-52" y="-11" width="104" height="22" rx="11" fill="#FFFFFF" stroke="#BFD8CB" stroke-width="1.5"/>
+        <text x="0" y="4" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4F7C6A" font-family="'Noto Sans TC',sans-serif">📍 我選的放置點</text>
+      </g>
+    </g>
+  `;
+  g.addEventListener('click', (e) => {
+    e.stopPropagation();
+    toast('點選地圖其他位置可更換放置點。');
+  });
+  return g;
 }
 
 function getVisiblePosts() {
@@ -1497,7 +1526,7 @@ function renderPlacementSummary() {
   $('placement-pose').textContent = `${pose.label}${effect.id !== 'none' ? ' · ' + effect.label : ''}`;
   $('placement-tags').innerHTML = wiz.tags.map(t => `<span class="mini-tag">${escapeHtml(t)}</span>`).join('');
   $('placement-text').textContent = msg;
-  $('placement-loc-text').textContent = pickLocationName() + ' · 附近';
+  $('placement-loc-text').textContent = selectedMapSpot ? `${selectedMapSpot.label}（地圖放置點）` : (pickLocationName() + ' · 附近');
 }
 
 function pickLocationName() {
@@ -1505,6 +1534,32 @@ function pickLocationName() {
   const names = ['圖書館附近', '草地旁', '湖畔邊', '小徑轉角', '樹下長椅旁', '活動中心附近'];
   // deterministic-ish by time so it feels stable within a session
   return names[Math.floor((Date.now() / 600000) % names.length)];
+}
+
+function mapXYToLatLng(x, y) {
+  // demo mapping: map viewBox 1000x700 -> campus-like lat/lng range
+  const lat = 22.9995 - (y / 700) * 0.006;   // top ~22.9995, bottom ~22.9935
+  const lng = 120.2200 + (x / 1000) * 0.010; // left ~120.2200, right ~120.2300
+  return { lat, lng };
+}
+
+function nearestLocationName(x, y) {
+  let best = null, bestD = Infinity;
+  MAP_LOCATIONS.forEach(l => {
+    const d = Math.hypot(l.x - x, l.y - y);
+    if (d < bestD) { bestD = d; best = l; }
+  });
+  return best ? best.name : '校園角落';
+}
+
+function setSelectedMapSpot(x, y) {
+  x = Math.max(20, Math.min(980, x));
+  y = Math.max(20, Math.min(680, y));
+  const { lat, lng } = mapXYToLatLng(x, y);
+  selectedMapSpot = { x, y, lat, lng, label: nearestLocationName(x, y), pickedAt: nowISO() };
+  renderMap();
+  renderPlacementSummary();
+  toast(`已選擇放置點：${selectedMapSpot.label}`, 'mint');
 }
 
 function checkGeofence(lat, lng) {
@@ -1522,10 +1577,17 @@ function publishPost() {
   const msg = wiz.aiText || (fill ? `把分身放在這裡，是因為此刻覺得${fill}。` : '');
   const loc = pickLocationName();
 
-  // Determine coordinates: use real GPS if available, else fallback simulated coords near campus.
-  let lat, lng, locationSource;
+  // Determine coordinates: prefer user-picked map spot (demo mode), else real GPS, else fallback.
+  let lat, lng, locationSource, forcedMapX, forcedMapY;
   const privacy = getPrivacySettings();
-  if (userPos) {
+  if (selectedMapSpot) {
+    lat = selectedMapSpot.lat;
+    lng = selectedMapSpot.lng;
+    locationSource = 'map_pick';
+    forcedMapX = selectedMapSpot.x;
+    forcedMapY = selectedMapSpot.y;
+    $('geofence-status').textContent = `目前狀態：使用地圖點選放置點（${selectedMapSpot.label}），不檢查定位精度/圍欄。`;
+  } else if (userPos) {
     lat = userPos.lat;
     lng = userPos.lng;
     locationSource = 'gps';
@@ -1562,9 +1624,11 @@ function publishPost() {
   const storeLat = privacy.fuzzyLocation ? fuzzyCoord(lat) : lat;
   const storeLng = privacy.fuzzyLocation ? fuzzyCoord(lng) : lng;
 
-  // Place near center-ish on map with slight randomness
+  // Place near center-ish on map with slight randomness, unless map spot picked
   const base = MAP_LOCATIONS[Math.floor(Math.random() * MAP_LOCATIONS.length)];
   const jitter = () => (Math.random() - 0.5) * 40;
+  const finalMapX = forcedMapX != null ? forcedMapX : Math.max(80, Math.min(920, base.x + jitter()));
+  const finalMapY = forcedMapY != null ? forcedMapY : Math.max(100, Math.min(620, base.y + jitter()));
   const existing = wiz.editingPostId ? state.posts.find(p => p.id === wiz.editingPostId) : null;
   const post = {
     id: existing ? existing.id : makeId(),
@@ -1576,12 +1640,12 @@ function publishPost() {
     fillInText: fill,
     message: msg,
     isHiddenMode: wiz.visibility === 'hidden',
-    locationName: existing ? (existing.locationName || loc) : loc,
+    locationName: selectedMapSpot ? selectedMapSpot.label : (existing ? (existing.locationName || loc) : loc),
     lat: existing && typeof existing.lat === 'number' ? existing.lat : storeLat,
     lng: existing && typeof existing.lng === 'number' ? existing.lng : storeLng,
     locationSource: existing ? (existing.locationSource || locationSource) : locationSource,
-    mapX: existing ? existing.mapX : Math.max(80, Math.min(920, base.x + jitter())),
-    mapY: existing ? existing.mapY : Math.max(100, Math.min(620, base.y + jitter())),
+    mapX: existing && !selectedMapSpot ? existing.mapX : finalMapX,
+    mapY: existing && !selectedMapSpot ? existing.mapY : finalMapY,
     ar: existing ? existing.ar : { x: 30 + Math.random() * 40, y: 40 + Math.random() * 25, dist: 5 + Math.round(Math.random() * 20) },
     createdAt: existing ? existing.createdAt : nowISO(),
     updatedAt: nowISO(),
@@ -1834,6 +1898,8 @@ function sendReply() {
 
 /* ==================== PROFILE / WARDROBE ==================== */
 let currentPTab = 'wardrobe';
+// 展示用：使用者在地圖上點選的化身放置點（無真實定位時使用）
+let selectedMapSpot = null; // { x, y, lat, lng, label, pickedAt }
 
 function openProfile(tab = 'wardrobe') {
   currentPTab = tab;
@@ -2188,9 +2254,26 @@ function wireUI() {
     }
   });
 
-  // prevent map/svg click from doing odd things
-  $('map-canvas-wrap').addEventListener('click', (e) => {
-    // no-op; pins handle themselves
+  // 展示用：地圖點選放置點（無真實定位）
+  const mapSvg = $('map-svg');
+  if (mapSvg) {
+    mapSvg.addEventListener('click', (e) => {
+      // if clicked on a pin, pin handler stops propagation
+      const pt = mapSvg.createSVGPoint();
+      pt.x = e.clientX;
+      pt.y = e.clientY;
+      const ctm = mapSvg.getScreenCTM();
+      if (!ctm) return;
+      const loc = pt.matrixTransform(ctm.inverse());
+      setSelectedMapSpot(loc.x, loc.y);
+    });
+  }
+  const clearSpotBtn = $('btn-clear-spot');
+  if (clearSpotBtn) clearSpotBtn.addEventListener('click', () => {
+    selectedMapSpot = null;
+    renderMap();
+    renderPlacementSummary();
+    toast('已清除放置點。');
   });
 }
 
