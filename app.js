@@ -647,6 +647,8 @@ async function syncPostToCloud(post) {
       nickname: post.nickname,
       location: { lat: post.lat, lng: post.lng },
       locationName: post.locationName || '',
+      mapX: typeof post.mapX === 'number' ? post.mapX : null,
+      mapY: typeof post.mapY === 'number' ? post.mapY : null,
       poseId: post.poseId,
       effectId: post.effectId,
       semanticTags: post.semanticTags || [],
@@ -710,11 +712,13 @@ function subscribeCloudPosts() {
             locationName: d.locationName || '附近',
             lat: d.location && typeof d.location.lat === 'number' ? d.location.lat : undefined,
             lng: d.location && typeof d.location.lng === 'number' ? d.location.lng : undefined,
-            mapX: 200 + ((doc.id.charCodeAt(0) || 50) * 7 % 650),
-            mapY: 150 + ((doc.id.charCodeAt(1) || 30) * 11 % 380),
+            locationSource: d.locationSource || ((state.posts.find(p=>p.id===doc.id)||{}).locationSource) || 'unknown',
+            // Prefer stored map coords (map-pick demo mode). Fallback to local existing, then deterministic.
+            mapX: typeof d.mapX === 'number' ? d.mapX : (((state.posts.find(p=>p.id===doc.id)||{}).mapX) ?? (200 + ((doc.id.charCodeAt(0) || 50) * 7 % 650))),
+            mapY: typeof d.mapY === 'number' ? d.mapY : (((state.posts.find(p=>p.id===doc.id)||{}).mapY) ?? (150 + ((doc.id.charCodeAt(1) || 30) * 11 % 380))),
             ar: { x: 25 + ((doc.id.charCodeAt(0)||20) % 55), y: 42 + ((doc.id.charCodeAt(1)||10) % 25), dist: 10 + ((doc.id.charCodeAt(2)||10) % 80) },
             createdAt: (d.createdAt && d.createdAt.toDate) ? d.createdAt.toDate().toISOString() : (d.clientCreatedAt || nowISO()),
-            reactions: [],
+            reactions: ((state.posts.find(p=>p.id===doc.id)||{}).reactions) || [],
             avatar: d.avatar || { body:'sit', hair:'hair_01', outfit:'hoodie', acc:'none' },
           });
         });
