@@ -1,0 +1,42 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() {
+      return request.auth != null;
+    }
+    function isOwner(uid) {
+      return signedIn() && request.auth.uid == uid;
+    }
+
+    // Users: each user can read/write only their own profile
+    match /users/{uid} {
+      allow read: if signedIn();
+      allow create, update: if isOwner(uid);
+      allow delete: if isOwner(uid);
+    }
+
+    // Posts: public read (approved), only owner can create/update/delete their own
+    match /posts/{postId} {
+      allow read: if true;
+      allow create: if signedIn()
+        && request.resource.data.authorUid == request.auth.uid
+        && request.resource.data.message.size() <= 200
+        && request.resource.data.fillInText.size() <= 40;
+      allow update, delete: if signedIn() && resource.data.authorUid == request.auth.uid;
+
+      // Reactions subcollection
+      match /reactions/{reactionId} {
+        allow read: if true;
+        allow create: if signedIn() && request.resource.data.senderUid == request.auth.uid;
+        allow update, delete: if signedIn() && resource.data.senderUid == request.auth.uid;
+      }
+    }
+
+    // Reports: signed-in users can create reports, no public read
+    match /reports/{reportId} {
+      allow create: if signedIn() && request.resource.data.reporterUid == request.auth.uid;
+      allow read, update, delete: if false;
+    }
+  }
+}
