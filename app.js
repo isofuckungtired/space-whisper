@@ -1198,6 +1198,7 @@ function detachOrientation(){
   orientationHandler = null;
 }
 /* ==================== EXPRESS WIZARD ==================== */
+const DRAFT_KEY = 'spacewhisper_draft_v1';
 let wiz = {
   step: 1,
   poseId: 'crouch',
@@ -1207,11 +1208,31 @@ let wiz = {
   customFill: '',
   aiText: '',
   visibility: 'public',
+  quickMode: false,
+  editingPostId: null,
 };
 
-function openExpress() {
-  // reset to defaults but keep some personality
-  wiz = {
+function saveDraft() {
+  try {
+    const data = { ...wiz, savedAt: nowISO() };
+    // don't persist editingPostId as draft? keep it so edit draft survives refresh
+    localStorage.setItem(DRAFT_KEY, JSON.stringify(data));
+  } catch (e) {}
+}
+function loadDraft() {
+  try {
+    const raw = localStorage.getItem(DRAFT_KEY);
+    if (!raw) return null;
+    return JSON.parse(raw);
+  } catch (e) { return null; }
+}
+function clearDraft() {
+  try { localStorage.removeItem(DRAFT_KEY); } catch(e) {}
+}
+
+function openExpress(prefillPost = null) {
+  const draft = loadDraft();
+  const base = {
     step: 1,
     poseId: 'crouch',
     effectId: 'cloud',
@@ -1220,15 +1241,50 @@ function openExpress() {
     customFill: '',
     aiText: '',
     visibility: 'public',
+    quickMode: false,
+    editingPostId: null,
   };
-  $('custom-fill').value = '';
-  $('fill-count').textContent = '0';
-  $('ai-suggestions').innerHTML = '<p class="ai-placeholder">點擊「生成建議」，看看哪一句比較像此刻的你。</p>';
+
+  if (prefillPost) {
+    wiz = {
+      ...base,
+      poseId: prefillPost.poseId || 'crouch',
+      effectId: prefillPost.effectId || 'none',
+      tags: [...(prefillPost.semanticTags || [])],
+      fillIn: (prefillPost.fillInText && FILLIN_OPTIONS.includes(prefillPost.fillInText)) ? prefillPost.fillInText : '',
+      customFill: (prefillPost.fillInText && !FILLIN_OPTIONS.includes(prefillPost.fillInText)) ? prefillPost.fillInText : '',
+      aiText: prefillPost.message || '',
+      visibility: prefillPost.isHiddenMode ? 'hidden' : 'public',
+      editingPostId: prefillPost.id,
+    };
+    toast('正在編輯這則微語。', 'mint');
+  } else if (draft && (draft.poseId || (draft.tags && draft.tags.length) || draft.customFill || draft.fillIn || draft.aiText)) {
+    wiz = { ...base, ...draft, tags: Array.isArray(draft.tags) ? draft.tags : [] };
+    toast('已恢復上次草稿。', 'mint');
+  } else {
+    wiz = { ...base };
+  }
+
+  $('custom-fill').value = wiz.customFill || '';
+  $('fill-count').textContent = String(($('custom-fill').value || '').length);
+  $('ai-suggestions').innerHTML = wiz.aiText
+    ? `<button class="ai-suggestion selected" data-ai="${escapeHtml(wiz.aiText)}"><span class="ai-suggestion-radio"></span><span class="ai-suggestion-text">${escapeHtml(wiz.aiText)}</span></button><button class="ai-skip" id="btn-ai-skip" type="button">這次不留文字，也沒關係</button>`
+    : '<p class="ai-placeholder">點擊「生成建議」，看看哪一句比較像此刻的你。</p>';
   // reset visibility radios
-  $$('input[name="visibility"]').forEach(r => { r.checked = (r.value === 'public'); });
+  $$('input[name="visibility"]').forEach(r => { r.checked = (r.value === wiz.visibility); });
   renderWizard();
   show($('modal-express'));
   document.body.style.overflow = 'hidden';
+}
+
+function openEditPost(postId) {
+  const post = state.posts.find(p => p.id === postId);
+  if (!post) return;
+  if (post.authorUid !== state.user.uid && !(state.myPostIds||[]).includes(post.id)) {
+    toast('只能編輯自己的微語。');
+    return;
+  }
+  openExpress(post);
 }
 
 function closeModal(id) {
@@ -1249,6 +1305,8 @@ function renderWizard() {
   renderWizardPreview();
   renderPlacementSummary();
   syncWizardStep();
+  syncQuickModeUI();
+  saveDraft();
 }
 
 function renderWizardStepper() {
@@ -1269,6 +1327,21 @@ function syncWizardStep() {
   // scroll modal body to top
   const body = document.querySelector('#modal-express .modal-body');
   if (body) body.scrollTop = 0;
+}
+
+function syncQuickModeUI() {
+  const toggle = $('quick-mode-toggle');
+  if (toggle) toggle.checked = !!wiz.quickMode;
+  const quickBtn = $('wiz-quick-publish');
+  if (quickBtn) quickBtn.textContent = wiz.editingPostId ? '儲存變更' : '快速發布';
+  const nextBtn = $('wiz-next');
+  if (nextBtn && wiz.step === 3) nextBtn.textContent = wiz.editingPostId ? '儲存變更' : '留在這裡';
+}
+
+function quickPublish() {
+  // quick publish uses current selections; jump to publish directly
+  if (!wiz.poseId) wiz.poseId = 'sit';
+  publishPost();
 }
 
 function renderPoseGrid() {
@@ -1333,6 +1406,7 @@ function renderTagPool() {
       else { toast('最多選 4 個關鍵字就很夠了。'); return; }
       renderTagPool();
       renderPlacementSummary();
+      saveDraft();
     });
   });
 }
@@ -1350,6 +1424,7 @@ function renderFillinChips() {
       if (wiz.fillIn) { wiz.customFill = ''; $('custom-fill').value = ''; $('fill-count').textContent = '0'; }
       renderFillinChips();
       renderPlacementSummary();
+      saveDraft();
     });
   });
 }
@@ -1395,6 +1470,7 @@ function generateAISuggestions() {
       // re-render selection state
       container.querySelectorAll('.ai-suggestion').forEach(b => b.classList.toggle('selected', b.dataset.ai === wiz.aiText));
       renderPlacementSummary();
+      saveDraft();
     });
   });
   const skip = $('btn-ai-skip');
@@ -1402,6 +1478,7 @@ function generateAISuggestions() {
     wiz.aiText = '';
     container.querySelectorAll('.ai-suggestion').forEach(b => b.classList.remove('selected'));
     renderPlacementSummary();
+    saveDraft();
     toast('已選擇不留文字。');
   });
 }
@@ -1488,8 +1565,9 @@ function publishPost() {
   // Place near center-ish on map with slight randomness
   const base = MAP_LOCATIONS[Math.floor(Math.random() * MAP_LOCATIONS.length)];
   const jitter = () => (Math.random() - 0.5) * 40;
+  const existing = wiz.editingPostId ? state.posts.find(p => p.id === wiz.editingPostId) : null;
   const post = {
-    id: makeId(),
+    id: existing ? existing.id : makeId(),
     authorUid: state.user.uid,
     nickname: state.user.nickname || '匿名分身',
     poseId: wiz.poseId,
@@ -1498,48 +1576,74 @@ function publishPost() {
     fillInText: fill,
     message: msg,
     isHiddenMode: wiz.visibility === 'hidden',
-    locationName: loc,
-    lat: storeLat,
-    lng: storeLng,
-    locationSource,
-    mapX: Math.max(80, Math.min(920, base.x + jitter())),
-    mapY: Math.max(100, Math.min(620, base.y + jitter())),
-    ar: { x: 30 + Math.random() * 40, y: 40 + Math.random() * 25, dist: 5 + Math.round(Math.random() * 20) },
-    createdAt: nowISO(),
-    reactions: [],
-    reports: [],
+    locationName: existing ? (existing.locationName || loc) : loc,
+    lat: existing && typeof existing.lat === 'number' ? existing.lat : storeLat,
+    lng: existing && typeof existing.lng === 'number' ? existing.lng : storeLng,
+    locationSource: existing ? (existing.locationSource || locationSource) : locationSource,
+    mapX: existing ? existing.mapX : Math.max(80, Math.min(920, base.x + jitter())),
+    mapY: existing ? existing.mapY : Math.max(100, Math.min(620, base.y + jitter())),
+    ar: existing ? existing.ar : { x: 30 + Math.random() * 40, y: 40 + Math.random() * 25, dist: 5 + Math.round(Math.random() * 20) },
+    createdAt: existing ? existing.createdAt : nowISO(),
+    updatedAt: nowISO(),
+    reactions: existing ? (existing.reactions || []) : [],
+    reports: existing ? (existing.reports || []) : [],
     avatar: { ...state.user.avatar }
   };
 
-  state.posts.unshift(post);
-  state.myPostIds.unshift(post.id);
+  if (existing) {
+    state.posts = state.posts.map(p => p.id === existing.id ? post : p);
+  } else {
+    state.posts.unshift(post);
+    state.myPostIds.unshift(post.id);
+  }
   saveState();
   syncPostToCloud(post).catch(console.warn);
+  clearDraft();
 
   closeModal('modal-express');
   renderAll();
 
-  toast(wiz.visibility === 'hidden' ? '已悄悄把分身藏在這裡。' : '你的微語已留在這個地方。', 'mint');
+  toast(existing ? '已更新這則微語。' : (wiz.visibility === 'hidden' ? '已悄悄把分身藏在這裡。' : '你的微語已留在這個地方。'), 'mint');
   const cx = window.innerWidth / 2;
   const cy = window.innerHeight / 2;
   burstAt(cx, cy, ['✨', '🍃', '💚', '🫧']);
 }
 
 function wireWizard() {
-  $('btn-open-express').addEventListener('click', openExpress);
+  $('btn-open-express').addEventListener('click', () => openExpress(null));
 
   $('wiz-back').addEventListener('click', () => {
-    if (wiz.step > 1) { wiz.step--; renderWizardStepper(); syncWizardStep(); renderPlacementSummary(); }
+    if (wiz.step > 1) { wiz.step--; renderWizardStepper(); syncWizardStep(); renderPlacementSummary(); saveDraft(); }
   });
   $('wiz-next').addEventListener('click', () => {
+    if (wiz.quickMode && wiz.step === 1) { quickPublish(); return; }
     if (wiz.step < 3) {
       wiz.step++;
       renderWizardStepper();
       syncWizardStep();
       renderPlacementSummary();
+      saveDraft();
     } else {
       publishPost();
     }
+  });
+
+  const quickBtn = $('wiz-quick-publish');
+  if (quickBtn) quickBtn.addEventListener('click', () => quickPublish());
+
+  const quickToggle = $('quick-mode-toggle');
+  if (quickToggle) quickToggle.addEventListener('change', (e) => {
+    wiz.quickMode = !!e.target.checked;
+    saveDraft();
+    syncQuickModeUI();
+    toast(wiz.quickMode ? '快速模式：選好姿態/氣場後可直接發布。' : '已關閉快速模式。');
+  });
+
+  const clearDraftBtn = $('btn-clear-draft');
+  if (clearDraftBtn) clearDraftBtn.addEventListener('click', () => {
+    clearDraft();
+    openExpress(null);
+    toast('已清除草稿。');
   });
 
   // stepper clickable (backwards or to done steps)
@@ -1551,6 +1655,7 @@ function wireWizard() {
         renderWizardStepper();
         syncWizardStep();
         renderPlacementSummary();
+        saveDraft();
       }
     });
   });
@@ -1563,6 +1668,7 @@ function wireWizard() {
     $('fill-count').textContent = String(v.length);
     if (v.trim()) { wiz.fillIn = ''; renderFillinChips(); }
     renderPlacementSummary();
+    saveDraft();
   });
 
   // AI generate
@@ -1575,6 +1681,7 @@ function wireWizard() {
     r.addEventListener('change', () => {
       wiz.visibility = r.value;
       renderPlacementSummary();
+      saveDraft();
     });
   });
 }
@@ -1849,10 +1956,43 @@ function renderFootprints() {
           <p class="footprint-msg">${escapeHtml(msg)}</p>
           ${tags ? `<div class="footprint-tags">${tags}</div>` : ''}
           ${reactionSummary ? `<div class="footprint-reactions">${reactionSummary}</div>` : '<p style="font-size:12px;color:#9AA5A0;">還沒有收到共鳴，這也沒關係。</p>'}
+          <div class="footprint-actions">
+            <button class="btn-small btn-small-ghost" data-edit-post="${p.id}" type="button">編輯</button>
+            <button class="btn-small btn-small-danger" data-delete-post="${p.id}" type="button">刪除</button>
+          </div>
         </div>
       </div>
     `;
   }).join('');
+
+  list.querySelectorAll('[data-edit-post]').forEach(btn => {
+    btn.addEventListener('click', (e) => { e.stopPropagation(); openEditPost(btn.dataset.editPost); });
+  });
+  list.querySelectorAll('[data-delete-post]').forEach(btn => {
+    btn.addEventListener('click', (e) => { e.stopPropagation(); deleteMyPost(btn.dataset.deletePost); });
+  });
+}
+
+function deleteMyPost(postId) {
+  const post = state.posts.find(p => p.id === postId);
+  if (!post) return;
+  if (post.authorUid !== state.user.uid && !(state.myPostIds||[]).includes(postId)) {
+    toast('只能刪除自己的微語。'); return;
+  }
+  if (!confirm('確定要刪除這則微語嗎？此動作無法復原。')) return;
+  state.posts = state.posts.filter(p => p.id !== postId);
+  state.myPostIds = (state.myPostIds||[]).filter(id => id !== postId);
+  saveState();
+  deletePostFromCloud(postId).catch(console.warn);
+  renderAll();
+  toast('微語已刪除。', 'mint');
+}
+
+async function deletePostFromCloud(postId) {
+  if (!fb.enabled || !fb.user) return;
+  try {
+    await fb.db.collection('posts').doc(postId).delete();
+  } catch (e) { console.warn('deletePostFromCloud failed', e); }
 }
 
 function summarizeReactions(reactions) {

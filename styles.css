@@ -1852,3 +1852,15 @@ input, button, select, textarea { font-size: 16px; }
 @supports (font-size: 16px) {
   .custom-input { font-size: 16px; } /* prevent iOS zoom on focus */
 }
+
+/* Quick mode / draft */
+.stepper-wrap { padding: 0 28px 8px; }
+.stepper-wrap .stepper { padding: 8px 0 10px; }
+.quick-mode-row { display:flex; align-items:center; justify-content:space-between; gap:12px; padding: 0 0 10px; flex-wrap:wrap; }
+.quick-mode-toggle { display:inline-flex; align-items:center; gap:8px; font-size:13px; color:#5E6D68; font-weight:700; cursor:pointer; }
+.quick-mode-toggle input { width:16px; height:16px; accent-color:#7FAF9A; }
+.btn-ghost-small { padding: 8px 10px; min-height: 36px; font-size: 13px; }
+
+/* Footprint actions */
+.footprint-actions { display:flex; gap:8px; flex-wrap:wrap; margin-top:10px; }
+.btn-small-ghost { background:transparent; }

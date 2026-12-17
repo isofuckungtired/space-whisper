@@ -395,12 +395,18 @@
       </div>
 
       <!-- stepper -->
-      <div class="stepper">
-        <button class="stepper-step stepper-active" data-step="1"><span class="step-num">1</span><span class="step-label">姿態與氣場</span></button>
-        <span class="stepper-line"></span>
-        <button class="stepper-step" data-step="2"><span class="step-num">2</span><span class="step-label">語意積木</span></button>
-        <span class="stepper-line"></span>
-        <button class="stepper-step" data-step="3"><span class="step-num">3</span><span class="step-label">放置方式</span></button>
+      <div class="stepper-wrap">
+        <div class="stepper">
+          <button class="stepper-step stepper-active" data-step="1"><span class="step-num">1</span><span class="step-label">姿態與氣場</span></button>
+          <span class="stepper-line"></span>
+          <button class="stepper-step" data-step="2"><span class="step-num">2</span><span class="step-label">語意積木</span></button>
+          <span class="stepper-line"></span>
+          <button class="stepper-step" data-step="3"><span class="step-num">3</span><span class="step-label">放置方式</span></button>
+        </div>
+        <div class="quick-mode-row">
+          <label class="quick-mode-toggle"><input type="checkbox" id="quick-mode-toggle"><span>快速模式</span></label>
+          <button id="btn-clear-draft" class="btn-ghost btn-ghost-small" type="button">清除草稿</button>
+        </div>
       </div>
 
       <div class="modal-body">
@@ -544,6 +550,7 @@
         <button id="wiz-back" class="btn-ghost" disabled>上一步</button>
         <div class="modal-footer-right">
           <span id="wiz-step-indicator" class="step-indicator">1 / 3</span>
+          <button id="wiz-quick-publish" class="btn-secondary btn-primary-compact" type="button">快速發布</button>
           <button id="wiz-next" class="btn-primary btn-primary-compact">下一步</button>
         </div>
       </div>
