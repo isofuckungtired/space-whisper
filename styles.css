@@ -1807,3 +1807,48 @@ ul { list-style: none; margin: 0; padding: 0; }
     scroll-behavior: auto !important;
   }
 }
+
+/* ==================== SENSOR / PRIVACY / REPORT (MVP+) ==================== */
+.ar-sensor-card { padding: 16px 18px; }
+.sensor-list { display: flex; flex-direction: column; gap: 8px; margin: 10px 0 12px; }
+.sensor-row { display: flex; justify-content: space-between; gap: 12px; font-size: 13px; }
+.sensor-name { color: #6F7C77; }
+.sensor-val { color: #4E6F62; font-weight: 700; text-align: right; }
+.sensor-val.is-ok { color: #5E9480; }
+.sensor-val.is-warn { color: #C89B63; }
+.sensor-val.is-bad { color: #C96F6F; }
+.sensor-actions { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; }
+.sensor-tip { font-size: 11px; color: #8A9591; line-height: 1.7; }
+
+.report-block { margin-top: 10px; padding-top: 14px; border-top: 1px dashed #E6ECE8; }
+.btn-ghost-danger { color: #C96F6F; }
+.btn-ghost-danger:hover { background: #FBF2F2; color: #B85F5F; }
+.report-note { font-size: 11px; color: #96A29D; margin-top: 6px; line-height: 1.7; }
+
+.privacy-panel { display: flex; flex-direction: column; gap: 14px; padding-top: 6px; }
+.privacy-card { background: #FFFFFF; border: 1px solid #E6ECE8; border-radius: 18px; padding: 18px; }
+.privacy-title { font-size: 16px; font-weight: 800; color: #43504B; margin-bottom: 6px; }
+.privacy-desc { font-size: 13px; color: #75837E; line-height: 1.8; margin-bottom: 10px; }
+.setting-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 10px 0; border-bottom: 1px solid #F0F4F2; font-size: 14px; color: #556460; }
+.setting-row:last-of-type { border-bottom: none; }
+.setting-row input[type="checkbox"] { width: 18px; height: 18px; accent-color: #7FAF9A; }
+.privacy-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 8px; }
+.btn-small-danger { color: #C96F6F; border-color: #F0DADA; background: #FFF9F9; }
+.btn-small-danger:hover { background: #FBF2F2; }
+
+/* Safe area / mobile compatibility */
+body { padding-bottom: env(safe-area-inset-bottom, 0px); }
+.topbar { padding-top: env(safe-area-inset-top, 0px); height: calc(68px + env(safe-area-inset-top, 0px)); }
+.bottom-nav { bottom: calc(18px + env(safe-area-inset-bottom, 0px)); }
+.modal { padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px)); }
+@media (max-width: 720px) {
+  .topbar { height: calc(64px + env(safe-area-inset-top, 0px)); }
+  .main-area { padding-bottom: calc(110px + env(safe-area-inset-bottom, 0px)); }
+}
+
+/* Touch targets */
+button, .option-card, .tag-chip, .fillin-chip, .nearby-card, .ar-nearby-item, .reaction-btn { -webkit-tap-highlight-color: transparent; }
+input, button, select, textarea { font-size: 16px; }
+@supports (font-size: 16px) {
+  .custom-input { font-size: 16px; } /* prevent iOS zoom on focus */
+}

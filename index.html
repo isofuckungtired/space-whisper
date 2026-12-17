@@ -2,8 +2,12 @@
 <html lang="zh-Hant">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#F4F6F2" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
   <meta name="description" content="空間微語 SpaceWhisper — 面向低語義表達者的 WebAR 多模態空間社交應用。用分身、姿態與環境，替你說出此刻的感受。" />
   <title>空間微語 SpaceWhisper</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -262,7 +266,7 @@
       <section id="view-ar" class="view" aria-label="WebAR 相機視角">
         <div class="ar-stage">
           <div class="ar-viewport" id="ar-viewport">
-            <video id="ar-video" class="ar-video" autoplay playsinline muted></video>
+            <video id="ar-video" class="ar-video" autoplay playsinline webkit-playsinline muted></video>
             <div id="ar-fallback" class="ar-fallback">
               <div class="ar-fallback-bg">
                 <div class="ar-fallback-sky"></div>
@@ -333,6 +337,21 @@
                 <p class="ar-note-desc">分身所在的地方，就是故事的一部分。不用解釋太多。</p>
               </div>
             </div>
+
+          <div class="ar-side-card ar-sensor-card">
+            <p class="ar-side-kicker">感測器狀態</p>
+            <div class="sensor-list">
+              <div class="sensor-row"><span class="sensor-name">相機</span><span id="sensor-camera" class="sensor-val">未啟用</span></div>
+              <div class="sensor-row"><span class="sensor-name">定位</span><span id="sensor-gps" class="sensor-val">未啟用</span></div>
+              <div class="sensor-row"><span class="sensor-name">羅盤</span><span id="sensor-compass" class="sensor-val">未啟用</span></div>
+              <div class="sensor-row"><span class="sensor-name">精度</span><span id="sensor-accuracy" class="sensor-val">--</span></div>
+            </div>
+            <div class="sensor-actions">
+              <button id="btn-request-sensors" class="btn-small btn-small-mint" type="button">啟用感測器</button>
+              <button id="btn-recalibrate" class="btn-small" type="button">校正方位</button>
+            </div>
+            <p id="sensor-tip" class="sensor-tip">提示：在 iOS 上需點按按鈕允許方向感測器；建議使用 HTTPS。</p>
+          </div>
           </div>
         </div>
       </section>
@@ -582,6 +601,11 @@
             <button id="btn-send-reply" class="btn-small btn-small-mint">送出</button>
           </div>
         </div>
+
+        <div class="report-block">
+          <button id="btn-report" class="btn-ghost btn-ghost-danger" type="button">檢舉這則微語</button>
+          <p class="report-note">若內容讓你不舒服，你可以檢舉。系統會隱藏並送交審查（原型為本機模擬）。</p>
+        </div>
       </div>
     </div>
   </div>
@@ -606,6 +630,7 @@
         <button class="profile-tab profile-tab-active" data-ptab="wardrobe">分身衣櫃</button>
         <button class="profile-tab" data-ptab="footprints">我的足跡</button>
         <button class="profile-tab" data-ptab="inbox">收到的共鳴 <span id="inbox-count" class="tab-count">0</span></button>
+        <button class="profile-tab" data-ptab="privacy">隱私設定</button>
       </div>
 
       <div class="modal-body">
@@ -667,6 +692,33 @@
             <p class="empty-desc">當有人對你的微語送出小道具，會在這裡出現。</p>
           </div>
         </div>
+
+        <!-- Privacy -->
+        <div class="ptab-panel" data-ptab="privacy">
+          <div class="privacy-panel">
+            <div class="privacy-card">
+              <h3 class="privacy-title">位置與隱私</h3>
+              <p class="privacy-desc">你的相機畫面僅在本機顯示，不會上傳。位置資訊只用於附近微語顯示與地理圍欄檢查；公開顯示時會做模糊化處理。</p>
+              <label class="setting-row"><span>顯示模糊位置（建議）</span><input type="checkbox" id="setting-fuzzy-location" checked></label>
+              <label class="setting-row"><span>隱藏我的精確距離</span><input type="checkbox" id="setting-hide-distance" checked></label>
+              <label class="setting-row"><span>允許接收共鳴通知（原型本機）</span><input type="checkbox" id="setting-notify" checked></label>
+            </div>
+            <div class="privacy-card">
+              <h3 class="privacy-title">資料控制</h3>
+              <p class="privacy-desc">你可以匯出或清除本機資料。若已連接 Firebase，清除本機不會刪除雲端資料（可另做刪除請求）。</p>
+              <div class="privacy-actions">
+                <button id="btn-export-data" class="btn-small" type="button">匯出我的資料</button>
+                <button id="btn-clear-data" class="btn-small btn-small-danger" type="button">清除本機資料</button>
+              </div>
+              <p id="privacy-msg" class="save-msg"></p>
+            </div>
+            <div class="privacy-card">
+              <h3 class="privacy-title">地理圍欄與安全</h3>
+              <p class="privacy-desc">系統會避開敏感區域（宿舍、廁所、馬路等）作為微語放置點。若定位落在敏感區，會要求你改用附近安全區或僅以地圖模擬模式發布。</p>
+              <p class="privacy-desc" id="geofence-status">目前狀態：尚未檢查。</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
@@ -677,6 +729,11 @@
   <!-- Floating reaction burst layer -->
   <div id="burst-layer" class="burst-layer" aria-hidden="true"></div>
 
-  <script src="app.js"></script>
+  <!-- Firebase (optional, for sync/auth). Leave config empty to use local mode. -->
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js"></script>
+  <script defer src="https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore-compat.js"></script>
+  <script defer src="firebase-config.js"></script>
+  <script defer src="app.js"></script>
 </body>
 </html>

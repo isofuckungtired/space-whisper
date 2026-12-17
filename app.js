@@ -93,7 +93,7 @@ const DEFAULT_POSTS = [
     id: 'seed1', authorUid: 'u2', nickname: '小雨', poseId: 'crouch', effectId: 'cloud',
     semanticTags: ['#今天好累', '#想靜靜'], fillInText: '需要充個電',
     message: '把分身放在這裡，是因為此刻覺得需要充個電。',
-    isHiddenMode: false, locationName: '圖書館角落', mapX: 210, mapY: 235,
+    isHiddenMode: false, locationName: '圖書館角落', mapX: 210, mapY: 235, lat: 22.9984, lng: 120.2222,
     ar: { x: 28, y: 52, dist: 18 }, createdAt: minutesAgo(12),
     reactions: [{ type: 'bubble_tea', by: 'u3' }, { type: 'pat', by: 'u4' }],
     avatar: { body: 'sit', hair: 'hair_02', outfit: 'hoodie', acc: 'headphone' }
@@ -102,7 +102,7 @@ const DEFAULT_POSTS = [
     id: 'seed2', authorUid: 'u3', nickname: '阿哲', poseId: 'sit', effectId: 'music',
     semanticTags: ['#放空中', '#不想說話'], fillInText: '想安靜待一下',
     message: '耳機裡循環著同一首歌，先這樣待著就好。',
-    isHiddenMode: false, locationName: '草地樹下', mapX: 350, mapY: 295,
+    isHiddenMode: false, locationName: '草地樹下', mapX: 350, mapY: 295, lat: 22.9980, lng: 120.2232,
     ar: { x: 68, y: 58, dist: 32 }, createdAt: minutesAgo(38),
     reactions: [{ type: 'coffee', by: 'u2' }],
     avatar: { body: 'sit', hair: 'hair_01', outfit: 'tee', acc: 'headphone' }
@@ -111,7 +111,7 @@ const DEFAULT_POSTS = [
     id: 'seed3', authorUid: 'u4', nickname: 'Nana', poseId: 'lie', effectId: 'lowbat',
     semanticTags: ['#需要充電', '#今天撐住了'], fillInText: '今天有點撐不住',
     message: '',
-    isHiddenMode: false, locationName: '湖畔長椅', mapX: 735, mapY: 235,
+    isHiddenMode: false, locationName: '湖畔長椅', mapX: 735, mapY: 235, lat: 22.9978, lng: 120.2250,
     ar: { x: 78, y: 46, dist: 55 }, createdAt: minutesAgo(65),
     reactions: [{ type: 'blanket', by: 'u2' }, { type: 'flower', by: 'u5' }, { type: 'pat', by: 'u6' }],
     avatar: { body: 'sit', hair: 'hair_03', outfit: 'sweater', acc: 'none' }
@@ -120,7 +120,7 @@ const DEFAULT_POSTS = [
     id: 'seed4', authorUid: 'u5', nickname: '匿名分身', poseId: 'peek', effectId: 'question',
     semanticTags: ['#求陪伴', '#有點焦慮'], fillInText: '其實想有人在附近',
     message: '不太會開口，但如果有人也在這裡，會安心一點。',
-    isHiddenMode: true, locationName: '小徑轉角', mapX: 520, mapY: 450,
+    isHiddenMode: true, locationName: '小徑轉角', mapX: 520, mapY: 450, lat: 22.9971, lng: 120.2238,
     ar: { x: 48, y: 66, dist: 12 }, createdAt: minutesAgo(8),
     reactions: [{ type: 'flower', by: 'u2' }],
     avatar: { body: 'sit', hair: 'hair_04', outfit: 'jacket', acc: 'none' }
@@ -129,7 +129,7 @@ const DEFAULT_POSTS = [
     id: 'seed5', authorUid: 'u6', nickname: '阿鹿', poseId: 'sign', effectId: 'stars',
     semanticTags: ['#小小開心', '#今天撐住了'], fillInText: '',
     message: '今天把很難的報告交出去了，想默默舉個牌。',
-    isHiddenMode: false, locationName: '活動中心旁', mapX: 470, mapY: 600,
+    isHiddenMode: false, locationName: '活動中心旁', mapX: 470, mapY: 600, lat: 22.9966, lng: 120.2234,
     ar: { x: 18, y: 62, dist: 74 }, createdAt: minutesAgo(120),
     reactions: [{ type: 'flag', by: 'u2' }, { type: 'bubble_tea', by: 'u3' }],
     avatar: { body: 'sit', hair: 'hair_05', outfit: 'dress', acc: 'bag' }
@@ -138,7 +138,7 @@ const DEFAULT_POSTS = [
     id: 'seed6', authorUid: 'u7', nickname: 'Momo', poseId: 'sit', effectId: 'zzz',
     semanticTags: ['#想找個角落', '#只想待著'], fillInText: '腦袋轉不動了',
     message: '',
-    isHiddenMode: false, locationName: '樹下長椅', mapX: 800, mapY: 545,
+    isHiddenMode: false, locationName: '樹下長椅', mapX: 800, mapY: 545, lat: 22.9968, lng: 120.2252,
     ar: { x: 58, y: 44, dist: 41 }, createdAt: minutesAgo(25),
     reactions: [],
     avatar: { body: 'sit', hair: 'hair_02', outfit: 'hoodie', acc: 'glasses' }
@@ -540,6 +540,207 @@ function renderAcc(accId, headY) {
 let currentView = 'map';
 let currentPostId = null;
 
+/* ==================== SENSOR / GEO STATE ==================== */
+let geoWatchId = null;
+let userPos = null; // {lat, lng, accuracy, ts}
+let headingDeg = null; // 0-360, compass heading (0 = North)
+let headingSource = 'none';
+let sensorState = { camera: '未啟用', gps: '未啟用', compass: '未啟用', accuracy: '--' };
+
+const GEOFENCE_BLOCKS = [
+  // demo geofence zones (lat,lng,radiusMeters,label) - replace with real campus zones
+  { lat: 22.9990, lng: 120.2270, radius: 120, label: '宿舍區（示範）' },
+  { lat: 22.9965, lng: 120.2215, radius: 80,  label: '馬路/車道（示範）' },
+];
+const SAFE_FALLBACK_LOCATION = { name: '校園公共空間（模擬）', lat: 22.9975, lng: 120.2235 };
+
+function toRad(d){ return d * Math.PI / 180; }
+function toDeg(r){ return r * 180 / Math.PI; }
+function haversineMeters(a,b){
+  const R=6371000;
+  const dLat=toRad(b.lat-a.lat), dLng=toRad(b.lng-a.lng);
+  const s1=Math.sin(dLat/2), s2=Math.sin(dLng/2);
+  const h=s1*s1 + Math.cos(toRad(a.lat))*Math.cos(toRad(b.lat))*s2*s2;
+  return 2*R*Math.asin(Math.min(1, Math.sqrt(h)));
+}
+function bearingDeg(a,b){
+  const y=Math.sin(toRad(b.lng-a.lng))*Math.cos(toRad(b.lat));
+  const x=Math.cos(toRad(a.lat))*Math.sin(toRad(b.lat)) - Math.sin(toRad(a.lat))*Math.cos(toRad(b.lat))*Math.cos(toRad(b.lng-a.lng));
+  return (toDeg(Math.atan2(y,x))+360)%360;
+}
+function normalizeDeg(d){ return ((d%360)+360)%360; }
+function shortestAngleDiff(from,to){ let d=normalizeDeg(to)-normalizeDeg(from); if(d>180)d-=360; if(d<-180)d+=360; return d; }
+function fuzzyCoord(v){ return Math.round(v*1000)/1000; } // ~100m-ish display fuzz
+function getPrivacySettings(){
+  return {
+    fuzzyLocation: $('setting-fuzzy-location') ? $('setting-fuzzy-location').checked : true,
+    hideDistance: $('setting-hide-distance') ? $('setting-hide-distance').checked : true,
+    notify: $('setting-notify') ? $('setting-notify').checked : true,
+  };
+}
+
+/* ==================== FIREBASE (OPTIONAL SYNC) ==================== */
+let fb = { enabled: false, app: null, auth: null, db: null, user: null, unsubPosts: null };
+
+function getFirebaseConfig() {
+  const c = window.SPACEWHISPER_FIREBASE_CONFIG || {};
+  return (c && c.apiKey && c.projectId) ? c : null;
+}
+
+async function initFirebase() {
+  const cfg = getFirebaseConfig();
+  if (!cfg) {
+    console.info('[SpaceWhisper] Firebase config not set, using local mode.');
+    return;
+  }
+  if (!window.firebase) {
+    console.warn('[SpaceWhisper] Firebase SDK not loaded.');
+    return;
+  }
+  try {
+    fb.app = firebase.apps && firebase.apps.length ? firebase.app() : firebase.initializeApp(cfg);
+    fb.auth = firebase.auth();
+    fb.db = firebase.firestore();
+    fb.enabled = true;
+
+    // Anonymous auth
+    fb.auth.onAuthStateChanged(async (user) => {
+      if (user) {
+        fb.user = user;
+        state.user.uid = user.uid;
+        // keep local nickname/avatar but bind uid
+        saveState();
+        updateSensorUI();
+        subscribeCloudPosts();
+        await upsertUserProfile();
+      }
+    });
+    const cred = await fb.auth.signInAnonymously();
+    fb.user = cred.user;
+    console.info('[SpaceWhisper] Firebase anonymous auth ready.');
+    toast('已連線雲端同步（匿名登入）。', 'mint');
+  } catch (e) {
+    console.warn('[SpaceWhisper] Firebase init failed, fallback to local mode.', e);
+    fb.enabled = false;
+  }
+}
+
+async function upsertUserProfile() {
+  if (!fb.enabled || !fb.user) return;
+  try {
+    await fb.db.collection('users').doc(fb.user.uid).set({
+      nickname: state.user.nickname || '匿名分身',
+      avatarConfig: { ...state.user.avatar },
+      updatedAt: firebase.firestore.FieldValue.serverTimestamp(),
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+    }, { merge: true });
+  } catch (e) { console.warn('upsertUserProfile failed', e); }
+}
+
+async function syncPostToCloud(post) {
+  if (!fb.enabled || !fb.user) return;
+  try {
+    const payload = {
+      authorUid: fb.user.uid,
+      nickname: post.nickname,
+      location: { lat: post.lat, lng: post.lng },
+      locationName: post.locationName || '',
+      poseId: post.poseId,
+      effectId: post.effectId,
+      semanticTags: post.semanticTags || [],
+      fillInText: post.fillInText || '',
+      message: post.message || '',
+      isHiddenMode: !!post.isHiddenMode,
+      locationSource: post.locationSource || 'unknown',
+      approved: true,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      clientCreatedAt: post.createdAt,
+      avatar: post.avatar || {},
+    };
+    await fb.db.collection('posts').doc(post.id).set(payload, { merge: true });
+  } catch (e) { console.warn('syncPostToCloud failed', e); }
+}
+
+async function syncReactionToCloud(postId, reaction) {
+  if (!fb.enabled || !fb.user) return;
+  try {
+    await fb.db.collection('posts').doc(postId).collection('reactions').add({
+      senderUid: fb.user.uid,
+      itemType: reaction.type,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+    });
+  } catch (e) { console.warn('syncReactionToCloud failed', e); }
+}
+
+async function syncReportToCloud(postId, reason) {
+  if (!fb.enabled || !fb.user) return;
+  try {
+    await fb.db.collection('reports').add({
+      postId,
+      reporterUid: fb.user.uid,
+      reason,
+      createdAt: firebase.firestore.FieldValue.serverTimestamp(),
+      status: 'open'
+    });
+  } catch (e) { console.warn('syncReportToCloud failed', e); }
+}
+
+function subscribeCloudPosts() {
+  if (!fb.enabled || !fb.db || fb.unsubPosts) return;
+  try {
+    fb.unsubPosts = fb.db.collection('posts')
+      .orderBy('createdAt', 'desc')
+      .limit(50)
+      .onSnapshot((snap) => {
+        const cloudPosts = [];
+        snap.forEach(doc => {
+          const d = doc.data() || {};
+          cloudPosts.push({
+            id: doc.id,
+            authorUid: d.authorUid || 'cloud',
+            nickname: d.nickname || '匿名分身',
+            poseId: d.poseId || 'sit',
+            effectId: d.effectId || 'none',
+            semanticTags: d.semanticTags || [],
+            fillInText: d.fillInText || '',
+            message: d.message || '',
+            isHiddenMode: !!d.isHiddenMode,
+            locationName: d.locationName || '附近',
+            lat: d.location && typeof d.location.lat === 'number' ? d.location.lat : undefined,
+            lng: d.location && typeof d.location.lng === 'number' ? d.location.lng : undefined,
+            mapX: 200 + ((doc.id.charCodeAt(0) || 50) * 7 % 650),
+            mapY: 150 + ((doc.id.charCodeAt(1) || 30) * 11 % 380),
+            ar: { x: 25 + ((doc.id.charCodeAt(0)||20) % 55), y: 42 + ((doc.id.charCodeAt(1)||10) % 25), dist: 10 + ((doc.id.charCodeAt(2)||10) % 80) },
+            createdAt: (d.createdAt && d.createdAt.toDate) ? d.createdAt.toDate().toISOString() : (d.clientCreatedAt || nowISO()),
+            reactions: [],
+            avatar: d.avatar || { body:'sit', hair:'hair_01', outfit:'hoodie', acc:'none' },
+          });
+        });
+        // Merge: keep local posts that are not in cloud (e.g. local-only) and prefer cloud for synced ones
+        const cloudIds = new Set(cloudPosts.map(p=>p.id));
+        const localOnly = state.posts.filter(p => !cloudIds.has(p.id) && p.authorUid === state.user.uid && !p._cloudSynced);
+        state.posts = [...cloudPosts, ...localOnly].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
+        saveState();
+        renderAll();
+      }, (err) => console.warn('posts snapshot error', err));
+  } catch (e) { console.warn('subscribeCloudPosts failed', e); }
+}
+function updateSensorUI(){
+  const set = (id, val, cls) => { const el=$(id); if(!el) return; el.textContent=val; el.className='sensor-val '+(cls||''); };
+  set('sensor-camera', sensorState.camera, sensorState.camera.includes('啟用')?'is-ok':(sensorState.camera.includes('拒絕')||sensorState.camera.includes('不可')?'is-bad':'is-warn'));
+  set('sensor-gps', sensorState.gps, sensorState.gps.includes('啟用')||sensorState.gps.includes('定位中')||sensorState.gps.includes('已')?'is-ok':(sensorState.gps.includes('拒絕')||sensorState.gps.includes('不可')?'is-bad':'is-warn'));
+  set('sensor-compass', sensorState.compass, sensorState.compass.includes('啟用')?'is-ok':(sensorState.compass.includes('不可')||sensorState.compass.includes('拒絕')?'is-bad':'is-warn'));
+  set('sensor-accuracy', sensorState.accuracy, '');
+  const tip = $('sensor-tip');
+  if(tip){
+    if(sensorState.compass.includes('拒絕')) tip.textContent='方向感測器被拒絕：AR 仍可用，但分身位置會以模擬方位顯示。請到瀏覽器設定允許「動作與方向」。';
+    else if(sensorState.gps.includes('拒絕')) tip.textContent='定位被拒絕：可使用模擬位置瀏覽，但無法精準計算距離。';
+    else if(location.protocol !== 'https:' && location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') tip.textContent='目前非 HTTPS/localhost，部分手機瀏覽器會封鎖相機/定位/羅盤。請用 HTTPS 開啟。';
+    else tip.textContent='提示：在 iOS 上需點按按鈕允許方向感測器；手機轉動時分身會依方位更新。';
+  }
+}
+
+
 function enterApp(view = 'map') {
   hide($('screen-onboarding'));
   show($('app-shell'));
@@ -602,8 +803,11 @@ function renderMap() {
 }
 
 function getVisiblePosts() {
-  // In the demo, show all posts (hidden ones appear as hidden pins)
-  return state.posts.slice().sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+  // Hide posts reported by current user locally; hidden-mode posts still shown but styled as hidden.
+  return state.posts
+    .filter(p => !p.hiddenByReport)
+    .slice()
+    .sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
 }
 
 function clusterPosts(posts, threshold) {
@@ -725,19 +929,45 @@ function renderAR() {
   renderARNearbyList();
 }
 
+function projectPostToAR(post, idx) {
+  // If we have user position + post lat/lng + heading, compute real relative position.
+  if (userPos && typeof post.lat === 'number' && typeof post.lng === 'number') {
+    const dist = haversineMeters(userPos, {lat: post.lat, lng: post.lng});
+    const bearing = bearingDeg(userPos, {lat: post.lat, lng: post.lng});
+    const heading = headingDeg != null ? headingDeg : 0;
+    const rel = shortestAngleDiff(heading, bearing); // -180..180
+    // Map relative angle to x (0..100). Keep within FOV-ish (-70..70)
+    const fov = 70;
+    const clamped = Math.max(-fov, Math.min(fov, rel));
+    const x = 50 + (clamped / fov) * 42; // 8%..92%
+    // Distance to y: nearer = lower, farther = higher
+    const d = Math.max(2, Math.min(200, dist));
+    const y = 68 - Math.min(30, (d / 200) * 30) - (post.isHiddenMode ? 2 : 0);
+    const visible = Math.abs(rel) <= 90; // front hemisphere
+    return { x, y, dist: Math.round(d), visible, rel };
+  }
+  // fallback mock
+  const ar = post.ar || { x: 30 + (idx*13)%60, y: 45 + (idx*9)%25, dist: 20 + idx*10 };
+  return { x: ar.x, y: ar.y, dist: ar.dist, visible: true, rel: 0 };
+}
+
 function renderARAvatars() {
   const layer = $('ar-avatars-layer');
   const posts = getVisiblePosts();
-  layer.innerHTML = posts.map((p, idx) => {
-    const pose = getPose(p.poseId);
-    const effect = getEffect(p.effectId);
-    const ar = p.ar || { x: 30 + (idx*13)%60, y: 45 + (idx*9)%25, dist: 20 + idx*10 };
-    const label = (p.semanticTags && p.semanticTags[0]) ? p.semanticTags[0] : pose.label;
-    const hiddenClass = p.isHiddenMode ? ' is-hidden-avatar' : '';
-    const size = p.isHiddenMode ? 0.85 : 1;
+  const projected = posts.map((p, idx) => ({ post: p, idx, p: projectPostToAR(p, idx) }));
+  const visible = projected.filter(o => o.p.visible);
+  const hiddenOffscreen = projected.filter(o => !o.p.visible);
+
+  layer.innerHTML = visible.map(({post: p0, idx, p: ar}) => {
+    const pose = getPose(p0.poseId);
+    const effect = getEffect(p0.effectId);
+    const label = (p0.semanticTags && p0.semanticTags[0]) ? p0.semanticTags[0] : pose.label;
+    const hiddenClass = p0.isHiddenMode ? ' is-hidden-avatar' : '';
     const delay = (idx * 0.6) % 3;
+    const privacy = getPrivacySettings();
+    const distLabel = privacy.hideDistance ? '附近' : `${ar.dist}m`;
     return `
-      <div class="ar-avatar-bubble" data-post-id="${p.id}" style="left:${ar.x}%; top:${ar.y}%; animation-delay:${delay}s;">
+      <div class="ar-avatar-bubble" data-post-id="${p0.id}" style="left:${ar.x}%; top:${ar.y}%;">
         <div class="ar-bubble-float" style="animation-delay:${delay}s;">
           <div class="ar-bubble-avatar${hiddenClass}">
             <span>${pose.emoji}</span>
@@ -745,7 +975,7 @@ function renderARAvatars() {
           </div>
         </div>
         <div class="ar-bubble-tag">${escapeHtml(label)}</div>
-        <div class="ar-bubble-dist">${ar.dist}m · ${escapeHtml(p.locationName || '附近')}</div>
+        <div class="ar-bubble-dist">${distLabel} · ${escapeHtml(p0.locationName || '附近')}</div>
       </div>
     `;
   }).join('');
@@ -757,12 +987,17 @@ function renderARAvatars() {
     });
   });
 
-  // edge indicators (simple static hints for demo)
+  // edge indicators
   const indicators = $('ar-edge-indicators');
-  indicators.innerHTML = `
-    <div class="edge-indicator" style="left:10px; top:50%; transform:translateY(-50%);">◀ ${Math.min(...posts.map(p=>(p.ar&&p.ar.dist)||30))}m</div>
-    <div class="edge-indicator" style="right:10px; top:42%;">${posts.length} 則附近 ▶</div>
-  `;
+  const left = hiddenOffscreen.filter(o => o.p.rel < 0).length;
+  const right = hiddenOffscreen.filter(o => o.p.rel > 0).length;
+  const nearest = visible.length ? Math.min(...visible.map(o => o.p.dist)) : (posts[0] ? 20 : 0);
+  const parts = [];
+  if (left > 0) parts.push(`<div class="edge-indicator" style="left:10px; top:50%; transform:translateY(-50%);">◀ 左側 ${left} 則</div>`);
+  if (right > 0) parts.push(`<div class="edge-indicator" style="right:10px; top:42%;">右側 ${right} 則 ▶</div>`);
+  if (parts.length === 0) parts.push(`<div class="edge-indicator" style="right:10px; top:42%;">${posts.length} 則附近</div>`);
+  if (visible.length > 0) parts.push(`<div class="edge-indicator" style="left:10px; bottom:82px;">最近 ${nearest}m</div>`);
+  indicators.innerHTML = parts.join('');
 }
 
 function renderARNearbyList() {
@@ -810,13 +1045,16 @@ async function startCamera() {
     fallback.classList.add('hidden');
     $('ar-mode-label').textContent = 'AR 實景視角';
     $('ar-hint-text').textContent = '慢慢轉動手機，尋找附近留下的微語分身';
+    sensorState.camera = '已啟用';
+    updateSensorUI();
     toast('相機已啟用，相片不會上傳。', 'mint');
   } catch (err) {
     // Graceful fallback
     fallback.classList.remove('hidden');
     $('ar-mode-label').textContent = 'AR 模擬實景';
     $('ar-hint-text').textContent = '目前為模擬實景模式，仍可點擊分身互動';
-    // Keep the fallback visible but don't be annoying
+    sensorState.camera = (err && (err.name === 'NotAllowedError' || err.name === 'PermissionDeniedError')) ? '已拒絕權限' : '不可用（模擬）';
+    updateSensorUI();
     console.warn('Camera unavailable:', err);
   }
 }
@@ -830,21 +1068,60 @@ function stopCamera() {
   if (video) video.srcObject = null;
   const fallback = $('ar-fallback');
   if (fallback) fallback.classList.remove('hidden');
+  sensorState.camera = '未啟用';
+  updateSensorUI();
 }
 
 async function requestLocation() {
   const gpsText = $('ar-gps-text');
   if (!navigator.geolocation) {
     gpsText.textContent = '定位不可用（使用模擬位置）';
+    sensorState.gps = '不可用（模擬）';
+    sensorState.accuracy = '--';
+    updateSensorUI();
     return;
   }
+  sensorState.gps = '請求權限中…';
+  updateSensorUI();
   try {
-    await new Promise((resolve, reject) => {
-      navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout: 8000, maximumAge: 60000 });
+    const pos = await new Promise((resolve, reject) => {
+      navigator.geolocation.getCurrentPosition(resolve, reject, { enableHighAccuracy: true, timeout: 10000, maximumAge: 15000 });
     });
-    gpsText.textContent = '已定位附近區域';
+    applyUserPosition(pos);
+    startGeoWatch();
   } catch (e) {
     gpsText.textContent = '使用模擬位置';
+    sensorState.gps = (e && e.code === 1) ? '已拒絕（模擬）' : '定位失敗（模擬）';
+    sensorState.accuracy = '--';
+    updateSensorUI();
+    console.warn('Geolocation error:', e);
+  }
+}
+
+function applyUserPosition(pos) {
+  const c = pos.coords;
+  userPos = { lat: c.latitude, lng: c.longitude, accuracy: c.accuracy || 0, ts: Date.now() };
+  const acc = Math.round(userPos.accuracy);
+  $('ar-gps-text').textContent = acc ? `已定位（±${acc}m）` : '已定位附近區域';
+  sensorState.gps = '已啟用';
+  sensorState.accuracy = acc ? `±${acc}m` : '未知';
+  updateSensorUI();
+  renderAR();
+}
+
+function startGeoWatch() {
+  if (geoWatchId != null || !navigator.geolocation) return;
+  geoWatchId = navigator.geolocation.watchPosition((pos) => {
+    applyUserPosition(pos);
+  }, (err) => {
+    console.warn('watchPosition error', err);
+  }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 10000 });
+}
+
+function stopGeoWatch() {
+  if (geoWatchId != null && navigator.geolocation) {
+    navigator.geolocation.clearWatch(geoWatchId);
+    geoWatchId = null;
   }
 }
 
@@ -852,30 +1129,71 @@ async function requestOrientationPermission() {
   // iOS 13+ requires user gesture to call requestPermission
   try {
     if (typeof DeviceOrientationEvent !== 'undefined' && typeof DeviceOrientationEvent.requestPermission === 'function') {
+      sensorState.compass = '請求權限中…';
+      updateSensorUI();
       const res = await DeviceOrientationEvent.requestPermission();
-      if (res === 'granted') attachOrientation();
+      if (res === 'granted') {
+        attachOrientation();
+      } else {
+        sensorState.compass = '已拒絕';
+        updateSensorUI();
+      }
     } else if (typeof DeviceOrientationEvent !== 'undefined') {
       attachOrientation();
+    } else {
+      sensorState.compass = '裝置不支援';
+      updateSensorUI();
     }
   } catch (e) {
-    // ignore
+    console.warn('Orientation permission error', e);
+    sensorState.compass = '啟用失敗';
+    updateSensorUI();
   }
 }
 
 function attachOrientation() {
   if (orientationHandler) return;
   orientationHandler = (e) => {
-    if (typeof e.alpha === 'number') {
-      currentHeading = e.alpha;
-      // subtle parallax: shift avatar layer slightly based on heading
-      const layer = $('ar-avatars-layer');
-      if (layer) {
-        const shift = ((currentHeading % 60) - 30) * 0.3;
-        layer.style.transform = `translateX(${shift}px)`;
-      }
+    let heading = null;
+    // iOS Safari: webkitCompassHeading (degrees from North)
+    if (typeof e.webkitCompassHeading === 'number' && !Number.isNaN(e.webkitCompassHeading)) {
+      heading = e.webkitCompassHeading;
+      headingSource = 'webkit';
+    } else if (typeof e.alpha === 'number' && !Number.isNaN(e.alpha)) {
+      // alpha: 0..360 (device-dependent). Use as approximate heading.
+      heading = (360 - e.alpha) % 360;
+      headingSource = 'alpha';
+    }
+    if (heading == null) return;
+    headingDeg = normalizeDeg(heading);
+    sensorState.compass = '已啟用';
+    updateSensorUI();
+    // subtle parallax for fallback mode
+    const layer = $('ar-avatars-layer');
+    if (layer && !userPos) {
+      const shift = ((headingDeg % 60) - 30) * 0.3;
+      layer.style.transform = `translateX(${shift}px)`;
+    } else if (layer) {
+      layer.style.transform = '';
+    }
+    // throttle render by small movement
+    if (!attachOrientation._last || Math.abs(shortestAngleDiff(attachOrientation._last, headingDeg)) > 3) {
+      attachOrientation._last = headingDeg;
+      renderARAvatars();
     }
   };
   window.addEventListener('deviceorientation', orientationHandler, true);
+  // also support absolute orientation where available
+  window.addEventListener('deviceorientationabsolute', orientationHandler, true);
+  sensorState.compass = '等待感測器…';
+  updateSensorUI();
+}
+
+function detachOrientation(){
+  if (!orientationHandler) return;
+  window.removeEventListener('deviceorientation', orientationHandler, true);
+  window.removeEventListener('deviceorientationabsolute', orientationHandler, true);
+  orientationHandler = null;
 }
 /* ==================== EXPRESS WIZARD ==================== */
 let wiz = {
@@ -1110,12 +1428,46 @@ function pickLocationName() {
   return names[Math.floor((Date.now() / 600000) % names.length)];
 }
 
+function checkGeofence(lat, lng) {
+  for (const z of GEOFENCE_BLOCKS) {
+    const d = haversineMeters({lat,lng}, {lat:z.lat, lng:z.lng});
+    if (d <= z.radius) return { blocked: true, zone: z, distance: Math.round(d) };
+  }
+  return { blocked: false };
+}
+
 function publishPost() {
   const pose = getPose(wiz.poseId);
   const effect = getEffect(wiz.effectId);
   const fill = getFinalFillIn();
   const msg = wiz.aiText || (fill ? `把分身放在這裡，是因為此刻覺得${fill}。` : '');
   const loc = pickLocationName();
+
+  // Determine coordinates: use real GPS if available, else fallback simulated coords near campus.
+  let lat, lng, locationSource;
+  const privacy = getPrivacySettings();
+  if (userPos) {
+    lat = userPos.lat;
+    lng = userPos.lng;
+    locationSource = 'gps';
+    const gf = checkGeofence(lat, lng);
+    if (gf.blocked) {
+      toast(`這裡是敏感區域（${gf.zone.label}），請移到附近公共空間再留下微語。`, '');
+      $('geofence-status').textContent = `目前狀態：偵測到敏感區域「${gf.zone.label}」，已阻擋發布。`;
+      return;
+    }
+    $('geofence-status').textContent = '目前狀態：位置可用，已通過地理圍欄檢查。';
+  } else {
+    // simulated fallback location with small jitter
+    lat = SAFE_FALLBACK_LOCATION.lat + (Math.random() - 0.5) * 0.002;
+    lng = SAFE_FALLBACK_LOCATION.lng + (Math.random() - 0.5) * 0.002;
+    locationSource = 'simulated';
+    $('geofence-status').textContent = '目前狀態：使用模擬位置（未取得 GPS）。';
+  }
+
+  // Fuzzy for storage/display when enabled (keep real for own local distance calc)
+  const storeLat = privacy.fuzzyLocation ? fuzzyCoord(lat) : lat;
+  const storeLng = privacy.fuzzyLocation ? fuzzyCoord(lng) : lng;
 
   // Place near center-ish on map with slight randomness
   const base = MAP_LOCATIONS[Math.floor(Math.random() * MAP_LOCATIONS.length)];
@@ -1131,25 +1483,27 @@ function publishPost() {
     message: msg,
     isHiddenMode: wiz.visibility === 'hidden',
     locationName: loc,
+    lat: storeLat,
+    lng: storeLng,
+    locationSource,
     mapX: Math.max(80, Math.min(920, base.x + jitter())),
     mapY: Math.max(100, Math.min(620, base.y + jitter())),
     ar: { x: 30 + Math.random() * 40, y: 40 + Math.random() * 25, dist: 5 + Math.round(Math.random() * 20) },
     createdAt: nowISO(),
     reactions: [],
+    reports: [],
     avatar: { ...state.user.avatar }
   };
 
   state.posts.unshift(post);
   state.myPostIds.unshift(post.id);
   saveState();
+  syncPostToCloud(post).catch(console.warn);
 
   closeModal('modal-express');
   renderAll();
 
-  // switch to the view that matches visibility? keep current view.
   toast(wiz.visibility === 'hidden' ? '已悄悄把分身藏在這裡。' : '你的微語已留在這個地方。', 'mint');
-
-  // gentle burst
   const cx = window.innerWidth / 2;
   const cy = window.innerHeight / 2;
   burstAt(cx, cy, ['✨', '🍃', '💚', '🫧']);
@@ -1311,6 +1665,7 @@ function sendReaction(postId, reactionId, evt) {
   });
 
   saveState();
+  syncReactionToCloud(postId, r).catch(console.warn);
   renderDetail(post);
   renderMap();
   renderNearbyList();
@@ -1453,7 +1808,7 @@ function saveAvatar() {
 function renderFootprints() {
   const list = $('footprints-list');
   const empty = $('footprints-empty');
-  const mine = state.posts.filter(p => p.authorUid === state.user.uid).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
+  const mine = state.posts.filter(p => p.authorUid === state.user.uid || (state.myPostIds || []).includes(p.id)).sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
   if (mine.length === 0) {
     list.innerHTML = '';
     show(empty);
@@ -1525,6 +1880,48 @@ function renderInbox() {
       </div>
     `;
   }).join('');
+}
+
+/* ==================== REPORT / PRIVACY ACTIONS ==================== */
+function reportCurrentPost() {
+  const post = state.posts.find(p => p.id === currentPostId);
+  if (!post) return;
+  const reason = prompt('請簡短描述檢舉原因（例如：不當內容、騷擾、垃圾訊息）：', '不當內容');
+  if (reason === null) return;
+  const trimmed = (reason || '').trim().slice(0, 120) || '不當內容';
+  post.reports = post.reports || [];
+  post.reports.push({ by: state.user.uid, reason: trimmed, at: nowISO() });
+  post.hiddenByReport = true; // hide locally for demo safety
+  state.inbox.unshift({ id: makeId(), type:'report', message:`你已檢舉一則微語（原因：${trimmed}）。我們已在本機隱藏該內容。`, createdAt: nowISO(), read:false });
+  saveState();
+  syncReportToCloud(post.id, trimmed).catch(console.warn);
+  closeModal('modal-detail');
+  renderAll();
+  toast('已收到檢舉，該內容已在本機隱藏。', 'mint');
+}
+
+function exportMyData() {
+  const data = {
+    exportedAt: nowISO(),
+    user: state.user,
+    myPosts: state.posts.filter(p => p.authorUid === state.user.uid),
+    inbox: state.inbox,
+  };
+  const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = 'spacewhisper-my-data.json'; a.click();
+  URL.revokeObjectURL(url);
+  toast('已匯出你的資料。', 'mint');
+}
+
+function clearMyData() {
+  if (!confirm('確定要清除本機資料嗎？這會移除本機的分身、足跡與設定。')) return;
+  localStorage.removeItem(STORAGE_KEY);
+  state = loadState();
+  renderAll();
+  closeModal('modal-profile');
+  toast('已清除本機資料。', 'mint');
 }
 
 /* ==================== WIRING & INIT ==================== */
@@ -1602,6 +1999,30 @@ function wireUI() {
     await startCamera();
   });
 
+  // sensor buttons
+  const reqBtn = $('btn-request-sensors');
+  if (reqBtn) reqBtn.addEventListener('click', async () => {
+    await requestOrientationPermission();
+    await startCamera();
+    await requestLocation();
+    toast('已嘗試啟用感測器。', 'mint');
+  });
+  const recalBtn = $('btn-recalibrate');
+  if (recalBtn) recalBtn.addEventListener('click', async () => {
+    await requestOrientationPermission();
+    toast('請將手機緩慢畫 8 字以校正羅盤（若裝置支援）。');
+  });
+
+  // report
+  const reportBtn = $('btn-report');
+  if (reportBtn) reportBtn.addEventListener('click', () => reportCurrentPost());
+
+  // privacy
+  const exportBtn = $('btn-export-data');
+  if (exportBtn) exportBtn.addEventListener('click', exportMyData);
+  const clearBtn = $('btn-clear-data');
+  if (clearBtn) clearBtn.addEventListener('click', clearMyData);
+
   // Global escape to close modals
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape') {
@@ -1640,8 +2061,9 @@ function init() {
   wireUI();
   seedInboxIfNeeded();
   renderAll();
+  updateSensorUI();
+  initFirebase().catch(console.warn);
   // show onboarding by default; app shell hidden (as in HTML)
-  // But if user previously used the app, we could skip. For demo, always show onboarding.
 }
 
 document.addEventListener('DOMContentLoaded', init);
