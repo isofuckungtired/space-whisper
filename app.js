@@ -537,6 +537,7 @@ function renderAcc(accId, headY) {
   return '';
 }
 /* ==================== NAV & SCREENS ==================== */
+const AR_ENABLED = false; // 無 AR 展示版：隱藏 AR 入口
 let currentView = 'map';
 let currentPostId = null;
 
@@ -755,16 +756,19 @@ function enterApp(view = 'map') {
 }
 
 function switchView(view) {
+  if (view === 'ar' && !AR_ENABLED) {
+    toast('目前版本為無 AR 展示版，請使用地圖模式。');
+    view = 'map';
+  }
   currentView = view;
   $$('.view').forEach(v => v.classList.toggle('view-active', v.id === `view-${view}`));
   $$('.nav-btn[data-view]').forEach(btn => btn.classList.toggle('nav-active', btn.dataset.view === view));
   const status = $('status-text');
   if (view === 'map') {
-    status.textContent = '地圖探索中';
+    status.textContent = '地圖探索中（展示模式）';
     stopCamera();
   } else {
     status.textContent = 'AR 實景中';
-    // camera may already be running; if not, we show fallback (user can retry)
   }
 }
 
@@ -772,6 +776,8 @@ function renderAll() {
   renderTopbarAvatar();
   renderMap();
   renderNearbyList();
+  renderTimeline();
+  renderDemoPanel();
   renderAR();
   renderProfile();
   updateNotifBadge();
@@ -952,6 +958,77 @@ function createClusterNode(cluster) {
     openDetail(latest.id);
   });
   return g;
+}
+
+function renderDemoPanel() {
+  const el = $('demo-point-value');
+  if (el) {
+    el.textContent = selectedMapSpot
+      ? `${selectedMapSpot.label}（X:${Math.round(selectedMapSpot.x)}, Y:${Math.round(selectedMapSpot.y)}）`
+      : '尚未選擇（將使用預設位置）';
+  }
+  const banner = $('map-pick-banner');
+  if (banner) {
+    banner.innerHTML = selectedMapSpot
+      ? `<strong>已選放置點：${escapeHtml(selectedMapSpot.label)}</strong><span>發布微語時會放在這個位置。點地圖其他地方可更換。</span>`
+      : `<strong>尚未選擇放置點</strong><span>點地圖空白處即可設定化身位置（展示模式）。</span>`;
+  }
+}
+
+function renderTimeline() {
+  const list = $('timeline-list');
+  const countEl = $('timeline-count');
+  if (!list) return;
+  const posts = getVisiblePosts().slice().sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt)).slice(0, 8);
+  if (countEl) countEl.textContent = posts.length + ' 則';
+  list.innerHTML = posts.map(p => {
+    const pose = getPose(p.poseId);
+    const msg = p.message || (p.fillInText ? `此刻覺得${p.fillInText}` : '留下一個沒有文字的微語');
+    return `
+      <div class="nearby-card" data-timeline-post-id="${p.id}" role="button" tabindex="0">
+        <div class="nearby-avatar"><span>${pose.emoji}</span></div>
+        <div class="nearby-body">
+          <div class="nearby-top">
+            <span class="nearby-name">${escapeHtml(p.nickname || '匿名分身')}</span>
+            <span class="nearby-time">${timeAgo(p.createdAt)}</span>
+          </div>
+          <p class="nearby-msg">${escapeHtml(msg)}</p>
+          <div class="timeline-meta">📍 ${escapeHtml(p.locationName || '校園角落')}${p.locationSource === 'map_pick' ? ' · 地圖選點' : ''}</div>
+        </div>
+      </div>`;
+  }).join('') || '<p style="font-size:12px;color:#9AA5A0;padding:8px 0;">目前還沒有微語。</p>';
+
+  list.querySelectorAll('[data-timeline-post-id]').forEach(card => {
+    const open = () => {
+      const id = card.dataset.timelinePostId;
+      const post = state.posts.find(x=>x.id===id);
+      if (post && typeof post.mapX === 'number') {
+        switchView('map');
+        pulseMapSpot(post.mapX, post.mapY);
+        const spot = getMapScreenPoint(post.mapX, post.mapY);
+        if (spot) burstAt(spot.x, spot.y, ['✨','🫧','💚']);
+      }
+      openDetail(id);
+    };
+    card.addEventListener('click', open);
+    card.addEventListener('keydown', (e)=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
+  });
+}
+
+function resetDemoData() {
+  if (!confirm('確定要重置展示資料嗎？這會清除本機微語、草稿與放置點。')) return;
+  try {
+    localStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(DRAFT_KEY);
+  } catch(e) {}
+  selectedMapSpot = null;
+  state = loadState();
+  seedInboxIfNeeded();
+  closeModal('modal-profile');
+  closeModal('modal-express');
+  closeModal('modal-detail');
+  renderAll();
+  toast('展示資料已重置。', 'mint');
 }
 
 function renderNearbyList() {
@@ -1595,6 +1672,7 @@ function setSelectedMapSpot(x, y) {
   selectedMapSpot = { x, y, lat, lng, label: nearestLocationName(x, y), pickedAt: nowISO() };
   renderMap();
   renderPlacementSummary();
+  renderDemoPanel();
   toast(`已選擇放置點：${selectedMapSpot.label}`, 'mint');
 }
 
@@ -2196,13 +2274,17 @@ function clearMyData() {
 function wireUI() {
   // Onboarding
   $('btn-start-ar').addEventListener('click', async () => {
-    enterApp('ar');
-    await requestOrientationPermission();
-    await startCamera();
-    await requestLocation();
+    // 無 AR 展示版：改為進入地圖模式
+    enterApp('map');
+    toast('目前版本為無 AR 展示版，已帶你進入地圖模式。', 'mint');
   });
   $('btn-start-map').addEventListener('click', async () => {
     enterApp('map');
+    if (!AR_ENABLED) {
+      // 展示模式不強制要求定位
+      $('demo-point-value') && renderDemoPanel();
+      return;
+    }
     await requestLocation();
   });
 
@@ -2319,6 +2401,7 @@ function wireUI() {
     selectedMapSpot = null;
     renderMap();
     renderPlacementSummary();
+    renderDemoPanel();
     toast('已清除放置點。');
   });
 }
@@ -2345,6 +2428,22 @@ function seedInboxIfNeeded() {
 function init() {
   wireUI();
   seedInboxIfNeeded();
+  // No-AR demo mode UI adjustments
+  const nav = document.querySelector('.bottom-nav');
+  if (nav) nav.classList.toggle('no-ar', !AR_ENABLED);
+  if (!AR_ENABLED) {
+    const camBtn = $('btn-request-sensors');
+    // keep sensors card hidden in AR section; no-op in map mode
+  }
+  const demoReset = $('btn-demo-reset');
+  if (demoReset) demoReset.addEventListener('click', resetDemoData);
+  const demoPick = $('btn-demo-pick-hint');
+  if (demoPick) demoPick.addEventListener('click', () => {
+    switchView('map');
+    const map = $('map-canvas-wrap');
+    if (map) map.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    toast('請直接點擊地圖空白處，設定化身放置點。', 'mint');
+  });
   renderAll();
   updateSensorUI();
   initFirebase().catch(console.warn);
