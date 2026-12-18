@@ -258,9 +258,9 @@
           <div class="demo-panel">
             <div class="nearby-panel-head">
               <h3>展示模式（無 AR）</h3>
-              <span class="nearby-count">DEMO</span>
+              <span id="sync-status-badge" class="nearby-count">本機模式</span>
             </div>
-            <p class="demo-panel-desc">目前版本以地圖互動為主：點地圖空白處選位置，再發布微語。</p>
+            <p class="demo-panel-desc">目前版本以地圖互動為主：點地圖空白處選位置，再發布微語。放置點可拖曳微調（靠近地標會自動吸附）。</p>
             <div class="demo-point-row">
               <span class="demo-point-label">目前放置點</span>
               <span id="demo-point-value" class="demo-point-value">尚未選擇（將使用預設位置）</span>
@@ -268,7 +268,17 @@
             <div class="demo-actions">
               <button id="btn-demo-pick-hint" class="btn-small btn-small-mint" type="button">去地圖選點</button>
               <button id="btn-demo-reset" class="btn-small" type="button">重置展示資料</button>
+              <button id="btn-admin-toggle" class="btn-small" type="button">管理模式：關</button>
             </div>
+          </div>
+
+          <!-- emotion / tag stats -->
+          <div class="nearby-panel stats-panel">
+            <div class="nearby-panel-head">
+              <h3>情緒分佈小統計</h3>
+              <span id="stats-total" class="nearby-count">0 則</span>
+            </div>
+            <div id="stats-bars" class="stats-bars"></div>
           </div>
 
           <!-- recent timeline (2D replacement for AR discovery) -->

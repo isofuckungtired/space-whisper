@@ -205,6 +205,26 @@ function timeAgo(iso) {
   return day + ' 天前';
 }
 
+function setSyncStatus(text, cls='') {
+  SYNC_STATUS = { text, cls };
+  const el = $('sync-status-badge');
+  if (!el) return;
+  el.textContent = text;
+  el.className = 'nearby-count ' + (cls || '');
+}
+
+function isPostHiddenByAdmin(post) {
+  return !!(post && post.adminHidden);
+}
+function toggleAdminHidePost(postId) {
+  const post = state.posts.find(p => p.id === postId);
+  if (!post) return;
+  post.adminHidden = !post.adminHidden;
+  saveState();
+  renderAll();
+  toast(post.adminHidden ? '已在展示畫面隱藏此微語（本機管理）。' : '已取消隱藏此微語。', 'mint');
+}
+
 function toast(msg, tone='') {
   const wrap = $('toast-container');
   const el = document.createElement('div');
@@ -538,6 +558,8 @@ function renderAcc(accId, headY) {
 }
 /* ==================== NAV & SCREENS ==================== */
 const AR_ENABLED = false; // 無 AR 展示版：隱藏 AR 入口
+let ADMIN_MODE = new URLSearchParams(location.search).get('admin') === '1';
+let SYNC_STATUS = { text: '本機模式', cls: '' };
 let currentView = 'map';
 let currentPostId = null;
 
@@ -594,13 +616,16 @@ async function initFirebase() {
   const cfg = getFirebaseConfig();
   if (!cfg) {
     console.info('[SpaceWhisper] Firebase config not set, using local mode.');
+    setSyncStatus('本機模式', '');
     return;
   }
   if (!window.firebase) {
     console.warn('[SpaceWhisper] Firebase SDK not loaded.');
+    setSyncStatus('Firebase SDK 未載入', 'sync-bad');
     return;
   }
   try {
+    setSyncStatus('Firebase 連線中…', 'sync-warn');
     fb.app = firebase.apps && firebase.apps.length ? firebase.app() : firebase.initializeApp(cfg);
     fb.auth = firebase.auth();
     fb.db = firebase.firestore();
@@ -614,6 +639,7 @@ async function initFirebase() {
         // keep local nickname/avatar but bind uid
         saveState();
         updateSensorUI();
+        setSyncStatus('已連線 Firebase', 'sync-ok');
         subscribeCloudPosts();
         await upsertUserProfile();
       }
@@ -625,6 +651,7 @@ async function initFirebase() {
   } catch (e) {
     console.warn('[SpaceWhisper] Firebase init failed, fallback to local mode.', e);
     fb.enabled = false;
+    setSyncStatus('Firebase 連線失敗（已改本機）', 'sync-bad');
   }
 }
 
@@ -729,7 +756,11 @@ function subscribeCloudPosts() {
         state.posts = [...cloudPosts, ...localOnly].sort((a,b)=>new Date(b.createdAt)-new Date(a.createdAt));
         saveState();
         renderAll();
-      }, (err) => console.warn('posts snapshot error', err));
+        setSyncStatus('雲端已同步', 'sync-ok');
+      }, (err) => {
+        console.warn('posts snapshot error', err);
+        setSyncStatus('雲端同步異常（顯示本機資料）', 'sync-warn');
+      });
   } catch (e) { console.warn('subscribeCloudPosts failed', e); }
 }
 function updateSensorUI(){
@@ -777,10 +808,13 @@ function renderAll() {
   renderMap();
   renderNearbyList();
   renderTimeline();
+  renderStats();
   renderDemoPanel();
   renderAR();
   renderProfile();
   updateNotifBadge();
+  const adminBtn = $('btn-admin-toggle');
+  if (adminBtn) adminBtn.textContent = ADMIN_MODE ? '管理模式：開' : '管理模式：關';
 }
 
 /* ==================== TOP BAR ==================== */
@@ -854,7 +888,7 @@ function createSelectedSpotNode(spot) {
   const g = document.createElementNS('http://www.w3.org/2000/svg', 'g');
   g.classList.add('map-selected-spot');
   g.setAttribute('transform', `translate(${spot.x}, ${spot.y})`);
-  g.style.cursor = 'pointer';
+  g.style.cursor = 'grab';
   g.innerHTML = `
     <g>
       <circle r="34" fill="#7FAF9A" opacity="0.12"/>
@@ -863,15 +897,67 @@ function createSelectedSpotNode(spot) {
       <circle cy="-5" r="6" fill="#F4F6F2"/>
       <circle cy="-5" r="2.6" fill="#5E9480"/>
       <g transform="translate(0, 42)">
-        <rect x="-52" y="-11" width="104" height="22" rx="11" fill="#FFFFFF" stroke="#BFD8CB" stroke-width="1.5"/>
-        <text x="0" y="4" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4F7C6A" font-family="'Noto Sans TC',sans-serif">📍 我選的放置點</text>
+        <rect x="-58" y="-11" width="116" height="22" rx="11" fill="#FFFFFF" stroke="#BFD8CB" stroke-width="1.5"/>
+        <text x="0" y="4" text-anchor="middle" font-size="10.5" font-weight="800" fill="#4F7C6A" font-family="'Noto Sans TC',sans-serif">📍 拖曳可微調位置</text>
       </g>
     </g>
   `;
-  g.addEventListener('click', (e) => {
+
+  let dragging = false;
+  let moved = false;
+  let startPt = null;
+
+  const toSvgPoint = (clientX, clientY) => {
+    const svg = $('map-svg');
+    if (!svg) return null;
+    const pt = svg.createSVGPoint();
+    pt.x = clientX; pt.y = clientY;
+    const ctm = svg.getScreenCTM();
+    if (!ctm) return null;
+    const p = pt.matrixTransform(ctm.inverse());
+    return { x: Math.max(20, Math.min(980, p.x)), y: Math.max(20, Math.min(680, p.y)) };
+  };
+
+  g.addEventListener('pointerdown', (e) => {
     e.stopPropagation();
-    toast('點選地圖其他位置可更換放置點。');
+    e.preventDefault();
+    dragging = true; moved = false;
+    startPt = toSvgPoint(e.clientX, e.clientY);
+    g.setPointerCapture && g.setPointerCapture(e.pointerId);
+    g.style.cursor = 'grabbing';
   });
+  g.addEventListener('pointermove', (e) => {
+    if (!dragging) return;
+    const p = toSvgPoint(e.clientX, e.clientY);
+    if (!p) return;
+    if (startPt && Math.hypot(p.x-startPt.x, p.y-startPt.y) > 3) moved = true;
+    selectedMapSpot = { ...selectedMapSpot, x: p.x, y: p.y, ...mapXYToLatLng(p.x,p.y), label: nearestLocationName(p.x,p.y) };
+    g.setAttribute('transform', `translate(${p.x}, ${p.y})`);
+  });
+  const finish = (e) => {
+    if (!dragging) return;
+    dragging = false;
+    g.style.cursor = 'grab';
+    if (moved && selectedMapSpot) {
+      // snap to nearest landmark if close
+      const near = MAP_LOCATIONS.map(l => ({...l, d: Math.hypot(l.x-selectedMapSpot.x, l.y-selectedMapSpot.y)})).sort((a,b)=>a.d-b.d)[0];
+      if (near && near.d < 70) {
+        selectedMapSpot = { ...selectedMapSpot, x: near.x, y: near.y, ...mapXYToLatLng(near.x, near.y), label: near.name, snappedTo: near.name };
+        toast(`已吸附到地標：${near.name}`, 'mint');
+      } else {
+        toast(`已更新放置點：${selectedMapSpot.label}`, 'mint');
+      }
+      renderMap();
+      renderPlacementSummary();
+      renderDemoPanel();
+    } else {
+      // click without drag
+      // ignore; map click handler won't fire because we stopped propagation on down
+    }
+  };
+  g.addEventListener('pointerup', finish);
+  g.addEventListener('pointercancel', finish);
+  g.addEventListener('click', (e) => { e.stopPropagation(); }); // prevent map click
   return g;
 }
 
@@ -879,6 +965,7 @@ function getVisiblePosts() {
   // Hide posts reported by current user locally; hidden-mode posts still shown but styled as hidden.
   return state.posts
     .filter(p => !p.hiddenByReport)
+    .filter(p => ADMIN_MODE ? true : !p.adminHidden)
     .slice()
     .sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
 }
@@ -973,6 +1060,29 @@ function renderDemoPanel() {
       ? `<strong>已選放置點：${escapeHtml(selectedMapSpot.label)}</strong><span>發布微語時會放在這個位置。點地圖其他地方可更換。</span>`
       : `<strong>尚未選擇放置點</strong><span>點地圖空白處即可設定化身位置（展示模式）。</span>`;
   }
+}
+
+function renderStats() {
+  const wrap = $('stats-bars');
+  const totalEl = $('stats-total');
+  if (!wrap) return;
+  const posts = getVisiblePosts();
+  if (totalEl) totalEl.textContent = posts.length + ' 則';
+  const counts = new Map();
+  posts.forEach(p => {
+    const tags = (p.semanticTags && p.semanticTags.length ? p.semanticTags : ['未標記']).slice(0,2);
+    tags.forEach(t => counts.set(t, (counts.get(t) || 0) + 1));
+  });
+  const rows = [...counts.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5);
+  const max = Math.max(1, ...rows.map(r=>r[1]));
+  if (!rows.length) { wrap.innerHTML = '<p class="stats-empty">尚無資料</p>'; return; }
+  wrap.innerHTML = rows.map(([label, count]) => `
+    <div class="stat-row">
+      <span class="stat-label" title="${escapeHtml(label)}">${escapeHtml(label)}</span>
+      <div class="stat-track"><div class="stat-fill" style="width:${Math.round((count/max)*100)}%"></div></div>
+      <span class="stat-count">${count}</span>
+    </div>
+  `).join('');
 }
 
 function renderTimeline() {
@@ -1879,8 +1989,26 @@ function openDetail(postId) {
   if (!post) return;
   currentPostId = postId;
   renderDetail(post);
+  renderDetailAdminActions(post);
   show($('modal-detail'));
   document.body.style.overflow = 'hidden';
+}
+
+function renderDetailAdminActions(post) {
+  const host = $('detail-reply') || $('modal-detail');
+  if (!host) return;
+  let box = $('detail-admin-actions');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'detail-admin-actions';
+    box.style.marginTop = '10px';
+    host.appendChild(box);
+  }
+  if (!ADMIN_MODE) { box.innerHTML = ''; box.style.display = 'none'; return; }
+  box.style.display = 'block';
+  box.innerHTML = `<button class="admin-hide-btn" id="btn-admin-hide-post" type="button">${post.adminHidden ? '取消隱藏此微語（管理）' : '隱藏此微語（管理）'}</button>`;
+  const btn = $('btn-admin-hide-post');
+  if (btn) btn.onclick = () => { toggleAdminHidePost(post.id); closeModal('modal-detail'); };
 }
 
 function renderDetail(post) {
@@ -2443,6 +2571,15 @@ function init() {
     const map = $('map-canvas-wrap');
     if (map) map.scrollIntoView({ behavior: 'smooth', block: 'center' });
     toast('請直接點擊地圖空白處，設定化身放置點。', 'mint');
+  });
+  const adminBtn = $('btn-admin-toggle');
+  if (adminBtn) adminBtn.addEventListener('click', () => {
+    ADMIN_MODE = !ADMIN_MODE;
+    const url = new URL(location.href);
+    if (ADMIN_MODE) url.searchParams.set('admin','1'); else url.searchParams.delete('admin');
+    history.replaceState({}, '', url);
+    renderAll();
+    toast(ADMIN_MODE ? '管理模式已開啟（可隱藏不當微語）。' : '管理模式已關閉。', 'mint');
   });
   renderAll();
   updateSensorUI();
