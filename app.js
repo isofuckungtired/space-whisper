@@ -164,6 +164,8 @@ function loadState() {
         posts: Array.isArray(parsed.posts) && parsed.posts.length ? parsed.posts : structuredClone(DEFAULT_POSTS),
         inbox: Array.isArray(parsed.inbox) ? parsed.inbox : [],
         myPostIds: Array.isArray(parsed.myPostIds) ? parsed.myPostIds : [],
+        savedPostIds: Array.isArray(parsed.savedPostIds) ? parsed.savedPostIds : [],
+        activityLog: Array.isArray(parsed.activityLog) ? parsed.activityLog : [],
       };
     }
   } catch (e) { /* ignore */ }
@@ -172,10 +174,26 @@ function loadState() {
     posts: structuredClone(DEFAULT_POSTS),
     inbox: [],
     myPostIds: [],
+    savedPostIds: [],
+    activityLog: [],
   };
 }
 function saveState() {
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) { /* ignore */ }
+}
+
+function logActivity(type, text, meta = {}) {
+  if (!Array.isArray(state.activityLog)) state.activityLog = [];
+  state.activityLog.unshift({
+    id: 'a_' + Math.random().toString(36).slice(2,9),
+    type, text, meta,
+    createdAt: nowISO()
+  });
+  state.activityLog = state.activityLog.slice(0, 60);
+}
+function ensureCollections() {
+  if (!Array.isArray(state.savedPostIds)) state.savedPostIds = [];
+  if (!Array.isArray(state.activityLog)) state.activityLog = [];
 }
 
 /* ==================== DOM HELPERS ==================== */
@@ -1885,6 +1903,7 @@ function publishPost() {
     state.myPostIds.unshift(post.id);
   }
   saveState();
+  logActivity(existing ? 'edit' : 'publish', existing ? '編輯了一則微語' : '發布了一則微語', { postId: post.id });
   syncPostToCloud(post).catch(console.warn);
   clearDraft();
 
@@ -2004,11 +2023,53 @@ function renderDetailAdminActions(post) {
     box.style.marginTop = '10px';
     host.appendChild(box);
   }
-  if (!ADMIN_MODE) { box.innerHTML = ''; box.style.display = 'none'; return; }
+  const saved = (state.savedPostIds || []).includes(post.id);
+  const adminHtml = ADMIN_MODE ? `<button class="admin-hide-btn" id="btn-admin-hide-post" type="button">${post.adminHidden ? '取消隱藏此微語（管理）' : '隱藏此微語（管理）'}</button>` : '';
   box.style.display = 'block';
-  box.innerHTML = `<button class="admin-hide-btn" id="btn-admin-hide-post" type="button">${post.adminHidden ? '取消隱藏此微語（管理）' : '隱藏此微語（管理）'}</button>`;
-  const btn = $('btn-admin-hide-post');
-  if (btn) btn.onclick = () => { toggleAdminHidePost(post.id); closeModal('modal-detail'); };
+  box.innerHTML = `
+    <div class="social-action-row">
+      <button class="social-btn ${saved ? 'is-active' : ''}" id="btn-save-post" type="button">${saved ? '🔖 已珍藏' : '🔖 珍藏'}</button>
+      <button class="social-btn" id="btn-copy-link" type="button">🔗 複製此微語連結</button>
+      ${adminHtml}
+    </div>
+  `;
+  const saveBtn = $('btn-save-post');
+  if (saveBtn) saveBtn.onclick = () => toggleSavePost(post.id);
+  const copyBtn = $('btn-copy-link');
+  if (copyBtn) copyBtn.onclick = () => copyPostLink(post.id);
+  const adminBtn = $('btn-admin-hide-post');
+  if (adminBtn) adminBtn.onclick = () => { toggleAdminHidePost(post.id); closeModal('modal-detail'); };
+}
+
+function toggleSavePost(postId) {
+  ensureCollections();
+  const idx = state.savedPostIds.indexOf(postId);
+  if (idx >= 0) {
+    state.savedPostIds.splice(idx, 1);
+    logActivity('unsave', '取消珍藏一則微語', { postId });
+    toast('已取消珍藏。');
+  } else {
+    state.savedPostIds.unshift(postId);
+    logActivity('save', '珍藏了一則微語', { postId });
+    toast('已加入珍藏。', 'mint');
+  }
+  saveState();
+  const post = state.posts.find(p=>p.id===postId);
+  if (post) renderDetailAdminActions(post);
+  renderProfile();
+}
+
+async function copyPostLink(postId) {
+  const url = new URL(location.href);
+  url.searchParams.set('post', postId);
+  try {
+    await navigator.clipboard.writeText(url.toString());
+    logActivity('copy', '複製了一則微語連結', { postId });
+    saveState();
+    toast('連結已複製。', 'mint');
+  } catch (e) {
+    toast('此瀏覽器不支援自動複製，請手動複製網址。');
+  }
 }
 
 function renderDetail(post) {
@@ -2072,6 +2133,7 @@ function sendReaction(postId, reactionId, evt) {
   const existingIdx = post.reactions.findIndex(x => x.type === reactionId && x.by === state.user.uid);
   if (existingIdx >= 0) {
     post.reactions.splice(existingIdx, 1);
+    logActivity('reaction', '取消了一個共鳴', { postId, reactionId });
     saveState();
     renderDetail(post);
     renderMap();
@@ -2081,6 +2143,7 @@ function sendReaction(postId, reactionId, evt) {
     return;
   }
   post.reactions.push({ type: reactionId, by: state.user.uid, at: nowISO() });
+  logActivity('reaction', '送出了一個共鳴', { postId, reactionId });
 
   // Add to inbox if it's someone else's post (or also if it's own for demo visibility)
   if (post.authorUid !== state.user.uid) {
@@ -2171,7 +2234,60 @@ function renderProfile() {
 
   renderWardrobe();
   renderFootprints();
+  renderSaved();
+  renderActivity();
   renderInbox();
+}
+
+function renderSaved() {
+  const list = $('saved-list');
+  const empty = $('saved-empty');
+  if (!list) return;
+  ensureCollections();
+  const posts = state.savedPostIds.map(id => state.posts.find(p=>p.id===id)).filter(Boolean);
+  if (empty) empty.classList.toggle('hidden', posts.length > 0);
+  list.innerHTML = posts.map(p => {
+    const emoji = getPose(p.poseId).emoji;
+    const msg = p.message || (p.fillInText ? `此刻覺得${p.fillInText}` : '留下一個沒有文字的微語');
+    return `
+      <div class="saved-card" data-saved-post-id="${p.id}">
+        <span class="saved-emoji">${emoji}</span>
+        <div class="saved-main">
+          <div class="saved-name">${escapeHtml(p.nickname || '匿名分身')} · ${escapeHtml(p.locationName || '校園角落')}</div>
+          <div class="saved-msg">${escapeHtml(msg)}</div>
+          <div class="saved-time">${timeAgo(p.createdAt)}</div>
+        </div>
+        <button class="social-btn" data-unsave-id="${p.id}" type="button">取消珍藏</button>
+      </div>`;
+  }).join('') || '';
+  list.querySelectorAll('[data-saved-post-id]').forEach(card => {
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('[data-unsave-id]')) return;
+      openDetail(card.dataset.savedPostId);
+    });
+  });
+  list.querySelectorAll('[data-unsave-id]').forEach(btn => {
+    btn.addEventListener('click', (e) => { e.stopPropagation(); toggleSavePost(btn.dataset.unsaveId); renderSaved(); });
+  });
+}
+
+function renderActivity() {
+  const list = $('activity-list');
+  const empty = $('activity-empty');
+  if (!list) return;
+  ensureCollections();
+  const items = state.activityLog.slice(0, 40);
+  if (empty) empty.classList.toggle('hidden', items.length > 0);
+  const iconMap = { publish:'✍️', edit:'🪄', delete:'🗑️', save:'🔖', unsave:'📤', reaction:'💚', copy:'🔗', report:'🚩' };
+  list.innerHTML = items.map(a => `
+    <div class="activity-item">
+      <div class="activity-icon">${iconMap[a.type] || '•'}</div>
+      <div class="activity-main">
+        <div class="activity-text">${escapeHtml(a.text || a.type)}</div>
+        <div class="activity-time">${timeAgo(a.createdAt)}</div>
+      </div>
+    </div>
+  `).join('') || '';
 }
 
 function renderWardrobe() {
@@ -2300,6 +2416,9 @@ function deleteMyPost(postId) {
   if (!confirm('確定要刪除這則微語嗎？此動作無法復原。')) return;
   state.posts = state.posts.filter(p => p.id !== postId);
   state.myPostIds = (state.myPostIds||[]).filter(id => id !== postId);
+  state.savedPostIds = (state.savedPostIds||[]).filter(id => id !== postId);
+  state.inbox = (state.inbox||[]).filter(n => n.postId !== postId);
+  logActivity('delete', '刪除了一則微語', { postId });
   saveState();
   deletePostFromCloud(postId).catch(console.warn);
   renderAll();
@@ -2365,6 +2484,7 @@ function reportCurrentPost() {
   const trimmed = (reason || '').trim().slice(0, 120) || '不當內容';
   post.reports = post.reports || [];
   post.reports.push({ by: state.user.uid, reason: trimmed, at: nowISO() });
+  logActivity('report', '回報了一則微語', { postId: post.id });
   post.hiddenByReport = true; // hide locally for demo safety
   state.inbox.unshift({ id: makeId(), type:'report', message:`你已檢舉一則微語（原因：${trimmed}）。我們已在本機隱藏該內容。`, createdAt: nowISO(), read:false });
   saveState();
@@ -2554,6 +2674,7 @@ function seedInboxIfNeeded() {
 }
 
 function init() {
+  ensureCollections();
   wireUI();
   seedInboxIfNeeded();
   // No-AR demo mode UI adjustments
@@ -2584,6 +2705,11 @@ function init() {
   renderAll();
   updateSensorUI();
   initFirebase().catch(console.warn);
+  // deep link: ?post=xxx 直接開啟微語
+  const deepPost = new URLSearchParams(location.search).get('post');
+  if (deepPost && state.posts.some(p=>p.id===deepPost)) {
+    setTimeout(() => { enterApp('map'); openDetail(deepPost); }, 300);
+  }
   // show onboarding by default; app shell hidden (as in HTML)
 }
 

@@ -679,7 +679,9 @@
       <div class="profile-tabs">
         <button class="profile-tab profile-tab-active" data-ptab="wardrobe">分身衣櫃</button>
         <button class="profile-tab" data-ptab="footprints">我的足跡</button>
-        <button class="profile-tab" data-ptab="inbox">收到的共鳴 <span id="inbox-count" class="tab-count">0</span></button>
+        <button class="profile-tab" data-ptab="saved">珍藏</button>
+        <button class="profile-tab" data-ptab="activity">歷程記錄</button>
+                <button class="profile-tab" data-ptab="inbox">收到的共鳴 <span id="inbox-count" class="tab-count">0</span></button>
         <button class="profile-tab" data-ptab="privacy">隱私設定</button>
       </div>
 
@@ -728,6 +730,26 @@
             <div class="empty-illust">🍃</div>
             <p class="empty-title">還沒有留下足跡</p>
             <p class="empty-desc">去某個地方，留下一則屬於此刻的小微語吧。</p>
+          </div>
+        </div>
+
+        <!-- Saved -->
+        <div class="ptab-panel" data-ptab="saved">
+          <div id="saved-list" class="footprints-list"></div>
+          <div id="saved-empty" class="empty-state hidden">
+            <div class="empty-illust">🔖</div>
+            <p class="empty-title">還沒有珍藏的微語</p>
+            <p class="empty-desc">點開喜歡的微語，按「珍藏」就能在這裡找回它。</p>
+          </div>
+        </div>
+
+        <!-- Activity -->
+        <div class="ptab-panel" data-ptab="activity">
+          <div id="activity-list" class="activity-list"></div>
+          <div id="activity-empty" class="empty-state hidden">
+            <div class="empty-illust">🕰️</div>
+            <p class="empty-title">還沒有歷程記錄</p>
+            <p class="empty-desc">發布、共鳴、珍藏等操作都會記錄在這裡。</p>
           </div>
         </div>
 
