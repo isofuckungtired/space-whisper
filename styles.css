@@ -1924,3 +1924,24 @@ input, button, select, textarea { font-size: 16px; }
 .saved-name { font-size:13px; font-weight:800; color:#4F7C6A; }
 .saved-msg { font-size:12px; color:#6E7C77; margin-top:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
 .saved-time { font-size:11px; color:#9AA5A0; margin-top:3px; }
+
+/* personalized feed */
+.pref-tags { display:flex; flex-wrap:wrap; gap:8px; margin:10px 0 12px; }
+.pref-tag { border:1px solid #DCE7E1; background:#F8FBFA; color:#5E6D68; border-radius:999px; padding:7px 10px; font-size:12px; font-weight:700; cursor:pointer; }
+.pref-tag:hover { background:#EDF6F1; }
+.pref-tag.is-followed { background:#7FAF9A; color:#fff; border-color:#7FAF9A; }
+.weekly-card { background:linear-gradient(140deg,#F3FAF6,#EAF5EF); border:1px solid #D7E8DF; border-radius:18px; padding:18px; margin-bottom:16px; }
+.weekly-kicker { font-size:11px; letter-spacing:.08em; color:#5E9480; font-weight:800; }
+.weekly-title { font-size:18px; color:#3F6B59; margin:6px 0 10px; }
+.weekly-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+.weekly-stat { background:rgba(255,255,255,.75); border-radius:14px; padding:12px 8px; text-align:center; }
+.weekly-stat-num { font-size:22px; font-weight:900; color:#4F7C6A; }
+.weekly-stat-label { font-size:11px; color:#6E7C77; margin-top:3px; }
+.weekly-top-tag { font-size:13px; color:#4F7C6A; font-weight:700; margin-top:12px; }
+.reply-thread { margin-top:12px; border-top:1px dashed #DCE7E1; padding-top:10px; }
+.reply-thread-title { font-size:12px; color:#5E9480; font-weight:800; margin-bottom:8px; }
+.reply-item { display:flex; gap:8px; padding:8px 10px; background:#F7FAF8; border-radius:12px; margin-bottom:6px; }
+.reply-icon { font-size:16px; }
+.reply-text { font-size:13px; color:#4B5B55; line-height:1.5; }
+.reply-meta { font-size:10px; color:#9AA5A0; margin-top:3px; }
+.reply-empty { font-size:12px; color:#9AA5A0; }

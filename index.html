@@ -254,7 +254,20 @@
             </div>
           </div>
 
-                    <!-- demo / no-AR helper panel -->
+                    <!-- personalized feed -->
+          <div class="nearby-panel pref-panel">
+            <div class="nearby-panel-head">
+              <h3>客製首頁 · 喜歡的標籤</h3>
+              <span id="pref-count" class="nearby-count">0 個</span>
+            </div>
+            <p class="demo-panel-desc">追蹤標籤後，可只顯示你關心的微語（Threads/IG 的客製首頁概念）。</p>
+            <div id="pref-tags" class="pref-tags"></div>
+            <div class="demo-actions">
+              <button id="btn-custom-feed" class="btn-small" type="button">客製首頁：關</button>
+            </div>
+          </div>
+
+<!-- demo / no-AR helper panel -->
           <div class="demo-panel">
             <div class="nearby-panel-head">
               <h3>展示模式（無 AR）</h3>
@@ -652,6 +665,8 @@
           </div>
         </div>
 
+        <div id="reply-thread" class="reply-thread"></div>
+
         <div class="report-block">
           <button id="btn-report" class="btn-ghost btn-ghost-danger" type="button">檢舉這則微語</button>
           <p class="report-note">若內容讓你不舒服，你可以檢舉。系統會隱藏並送交審查（原型為本機模擬）。</p>
@@ -681,6 +696,7 @@
         <button class="profile-tab" data-ptab="footprints">我的足跡</button>
         <button class="profile-tab" data-ptab="saved">珍藏</button>
         <button class="profile-tab" data-ptab="activity">歷程記錄</button>
+        <button class="profile-tab" data-ptab="weekly">每週回顧</button>
                 <button class="profile-tab" data-ptab="inbox">收到的共鳴 <span id="inbox-count" class="tab-count">0</span></button>
         <button class="profile-tab" data-ptab="privacy">隱私設定</button>
       </div>
@@ -753,7 +769,13 @@
           </div>
         </div>
 
-        <!-- Inbox -->
+        <!-- Weekly recap -->
+        <div class="ptab-panel" data-ptab="weekly">
+          <div id="weekly-card" class="weekly-card"></div>
+          <div id="weekly-note" class="demo-panel-desc">只根據本機近 7 天資料產生，不做評分。</div>
+        </div>
+
+<!-- Inbox -->
         <div class="ptab-panel" data-ptab="inbox">
           <div id="inbox-list" class="inbox-list">
             <!-- injected by JS -->

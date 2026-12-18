@@ -166,6 +166,8 @@ function loadState() {
         myPostIds: Array.isArray(parsed.myPostIds) ? parsed.myPostIds : [],
         savedPostIds: Array.isArray(parsed.savedPostIds) ? parsed.savedPostIds : [],
         activityLog: Array.isArray(parsed.activityLog) ? parsed.activityLog : [],
+        followedTags: Array.isArray(parsed.followedTags) ? parsed.followedTags : [],
+        customFeedEnabled: !!parsed.customFeedEnabled,
       };
     }
   } catch (e) { /* ignore */ }
@@ -176,6 +178,8 @@ function loadState() {
     myPostIds: [],
     savedPostIds: [],
     activityLog: [],
+    followedTags: [],
+    customFeedEnabled: false,
   };
 }
 function saveState() {
@@ -194,6 +198,8 @@ function logActivity(type, text, meta = {}) {
 function ensureCollections() {
   if (!Array.isArray(state.savedPostIds)) state.savedPostIds = [];
   if (!Array.isArray(state.activityLog)) state.activityLog = [];
+  if (!Array.isArray(state.followedTags)) state.followedTags = [];
+  if (typeof state.customFeedEnabled !== 'boolean') state.customFeedEnabled = false;
 }
 
 /* ==================== DOM HELPERS ==================== */
@@ -827,6 +833,7 @@ function renderAll() {
   renderNearbyList();
   renderTimeline();
   renderStats();
+  renderPrefTags();
   renderDemoPanel();
   renderAR();
   renderProfile();
@@ -984,6 +991,10 @@ function getVisiblePosts() {
   return state.posts
     .filter(p => !p.hiddenByReport)
     .filter(p => ADMIN_MODE ? true : !p.adminHidden)
+    .filter(p => {
+      if (!state.customFeedEnabled || !state.followedTags || !state.followedTags.length) return true;
+      return (p.semanticTags || []).some(t => state.followedTags.includes(t));
+    })
     .slice()
     .sort((a,b) => new Date(b.createdAt) - new Date(a.createdAt));
 }
@@ -1063,6 +1074,31 @@ function createClusterNode(cluster) {
     openDetail(latest.id);
   });
   return g;
+}
+
+function renderPrefTags() {
+  const wrap = $('pref-tags');
+  const count = $('pref-count');
+  const btn = $('btn-custom-feed');
+  if (!wrap) return;
+  ensureCollections();
+  const tags = SEMANTIC_TAGS.slice();
+  wrap.innerHTML = tags.map(t => `
+    <button class="pref-tag ${state.followedTags.includes(t) ? 'is-followed' : ''}" data-follow-tag="${escapeHtml(t)}" type="button">${escapeHtml(t)}</button>
+  `).join('');
+  if (count) count.textContent = state.followedTags.length + ' 個';
+  if (btn) btn.textContent = state.customFeedEnabled ? '客製首頁：開' : '客製首頁：關';
+  wrap.querySelectorAll('[data-follow-tag]').forEach(b => {
+    b.addEventListener('click', () => {
+      const tag = b.dataset.followTag;
+      const idx = state.followedTags.indexOf(tag);
+      if (idx >= 0) { state.followedTags.splice(idx,1); toast(`已取消追蹤 ${tag}`); }
+      else { state.followedTags.push(tag); logActivity('follow', `追蹤了標籤 ${tag}`, { tag }); toast(`已追蹤 ${tag}`, 'mint'); }
+      saveState();
+      renderPrefTags();
+      renderAll();
+    });
+  });
 }
 
 function renderDemoPanel() {
@@ -2097,6 +2133,25 @@ function renderDetail(post) {
 
   // reply
   $('reply-input').value = '';
+  renderReplyThread(post);
+}
+
+function renderReplyThread(post) {
+  const host = $('reply-thread');
+  if (!host) return;
+  const replies = (post.replies || []).slice();
+  host.innerHTML = `
+    <div class="reply-thread-title">💬 安心回覆串（${replies.length}）</div>
+    ${replies.length ? replies.map(r => `
+      <div class="reply-item">
+        <span class="reply-icon">${r.by === state.user.uid ? '🙂' : '🌿'}</span>
+        <div>
+          <div class="reply-text">${escapeHtml(r.text)}</div>
+          <div class="reply-meta">${r.by === state.user.uid ? '我' : '匿名分身'} · ${timeAgo(r.at)}</div>
+        </div>
+      </div>
+    `).join('') : '<p class="reply-empty">還沒有人回覆，留下第一句溫柔的話吧。</p>'}
+  `;
 }
 
 function renderReactionGrid(post) {
@@ -2191,6 +2246,7 @@ function sendReply() {
 
   post.replies = post.replies || [];
   post.replies.push({ by: state.user.uid, text, at: nowISO() });
+  logActivity('reply', '留下了一句安心回覆', { postId: post.id });
 
   state.inbox.unshift({
     id: makeId(),
@@ -2204,6 +2260,7 @@ function sendReply() {
 
   saveState();
   input.value = '';
+  renderReplyThread(post);
   updateNotifBadge();
   toast('已輕輕留下一句話。', 'mint');
 
@@ -2236,6 +2293,7 @@ function renderProfile() {
   renderFootprints();
   renderSaved();
   renderActivity();
+  renderWeekly();
   renderInbox();
 }
 
@@ -2278,7 +2336,7 @@ function renderActivity() {
   ensureCollections();
   const items = state.activityLog.slice(0, 40);
   if (empty) empty.classList.toggle('hidden', items.length > 0);
-  const iconMap = { publish:'✍️', edit:'🪄', delete:'🗑️', save:'🔖', unsave:'📤', reaction:'💚', copy:'🔗', report:'🚩' };
+  const iconMap = { publish:'✍️', edit:'🪄', delete:'🗑️', save:'🔖', unsave:'📤', reaction:'💚', copy:'🔗', report:'🚩', reply:'💬', follow:'#️⃣', feed:'🏠' };
   list.innerHTML = items.map(a => `
     <div class="activity-item">
       <div class="activity-icon">${iconMap[a.type] || '•'}</div>
@@ -2288,6 +2346,34 @@ function renderActivity() {
       </div>
     </div>
   `).join('') || '';
+}
+
+function renderWeekly() {
+  const card = $('weekly-card');
+  if (!card) return;
+  const now = Date.now();
+  const weekMs = 7 * 24 * 60 * 60 * 1000;
+  const recent = state.posts.filter(p => {
+    const t = new Date(p.createdAt).getTime();
+    return !isNaN(t) && (now - t) <= weekMs;
+  });
+  const mine = recent.filter(p => p.authorUid === state.user.uid || (state.myPostIds||[]).includes(p.id));
+  const tagCounts = new Map();
+  recent.forEach(p => (p.semanticTags||[]).forEach(t => tagCounts.set(t, (tagCounts.get(t)||0)+1)));
+  const top = [...tagCounts.entries()].sort((a,b)=>b[1]-a[1])[0];
+  const reactions = recent.reduce((sum,p)=>sum + (p.reactions||[]).length, 0);
+  const saves = (state.savedPostIds||[]).length;
+  card.innerHTML = `
+    <div class="weekly-kicker">THIS WEEK · 近 7 天</div>
+    <h3 class="weekly-title">你的校園心情小結</h3>
+    <div class="weekly-grid">
+      <div class="weekly-stat"><div class="weekly-stat-num">${mine.length}</div><div class="weekly-stat-label">我留下的微語</div></div>
+      <div class="weekly-stat"><div class="weekly-stat-num">${recent.length}</div><div class="weekly-stat-label">Their moments</div></div>
+      <div class="weekly-stat"><div class="weekly-stat-num">${reactions}</div><div class="weekly-stat-label">收到的共鳴</div></div>
+    </div>
+    <div class="weekly-top-tag">${top ? `本週最常出現的標籤：${escapeHtml(top[0])}（${top[1]} 次）` : '本週還沒有標籤資料，沒關係。'}</div>
+    <div class="weekly-top-tag">珍藏的微語：${saves} 則 · 這只是一張回顧卡，不為心情打分數。</div>
+  `;
 }
 
 function renderWardrobe() {
@@ -2692,6 +2778,17 @@ function init() {
     const map = $('map-canvas-wrap');
     if (map) map.scrollIntoView({ behavior: 'smooth', block: 'center' });
     toast('請直接點擊地圖空白處，設定化身放置點。', 'mint');
+  });
+  const customFeedBtn = $('btn-custom-feed');
+  if (customFeedBtn) customFeedBtn.addEventListener('click', () => {
+    ensureCollections();
+    if (!state.followedTags.length) { toast('先追蹤至少一個標籤，再開啟客製首頁。'); return; }
+    state.customFeedEnabled = !state.customFeedEnabled;
+    saveState();
+    logActivity('feed', state.customFeedEnabled ? '開啟客製首頁' : '關閉客製首頁');
+    saveState();
+    renderAll();
+    toast(state.customFeedEnabled ? '已切換到客製首頁（只顯示追蹤標籤）。' : '已關閉客製首頁。', 'mint');
   });
   const adminBtn = $('btn-admin-toggle');
   if (adminBtn) adminBtn.addEventListener('click', () => {
